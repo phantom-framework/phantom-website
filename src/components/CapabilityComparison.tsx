@@ -96,6 +96,16 @@ const comparisons = [
     ],
   },
   {
+    capability: "USER-DEFINED REFLECTIVE LOADER (UDRL)",
+    phantom: [
+      "Operators can supply their own reflective loader to control how the agent is mapped and executed in memory, replacing the default loading flow.",
+      "Loader logic is decoupled from the agent build, so custom allocation, relocation, and entry-point handling can be tailored per engagement without forking the implant.",
+    ],
+    other: [
+      "Reflective loading is typically a fixed, vendor-provided implementation. Custom loaders usually require patching framework internals or maintaining a private fork.",
+    ],
+  },
+  {
     capability: "MODULE STOMPING",
     phantom: [
       "Shellcode is planted into a legitimate module's memory range rather than privately allocated regions.",
