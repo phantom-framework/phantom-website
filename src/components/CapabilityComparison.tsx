@@ -491,8 +491,7 @@ export function CapabilityComparison() {
           <div className="mt-5 flex flex-col gap-2 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
             <span>PHANTOM C2 BY HERCULES SUITE</span>
             <span>
-              Comparative descriptions reflect the supplied product
-              comparison document.
+              Comparative descriptions.
             </span>
           </div>
         </div>
