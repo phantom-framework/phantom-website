@@ -20,11 +20,6 @@ const productImages = [
     label: "Extensible User-Defined C2 Channels: Implement custom communication channels using operator-developed COFF objects on Windows or ELF objects on Linux, built against Phantom's User-Defined C2 ABI.",
   },
   {
-    src: "/assets/product/phantom-icmp-udc2.png",
-    alt: "Runtime loading of a custom ICMP C2 channel",
-    label: "Runtime C2 Channel Extension: Load User-Defined C2 channel implementations through BOF or ELF modules at Beacon runtime, extending communication capabilities without requiring a complete agent rebuild.",
-  },
-  {
     src: "/assets/product/phantom-sc.png",
     alt: "Clean call stack spoofing",
     label: "Clean Call Stack Spoofing: Apply stack spoofing techniques to reduce the visibility of identifiable call-chain patterns during supported operations.",
