@@ -5,9 +5,14 @@ import { siteConfig } from "@/lib/site-config";
 
 const productImages = [
   {
+    src: siteConfig.assets.dashboardOverview || "/assets/product/phantom-0.1.png",
+    alt: "Phantom C2 dashboard overview",
+    label: "Centralised Operations Dashboard with Dock Layout selection",
+  },
+  {
     src: siteConfig.assets.dashboardOverview || "/assets/product/phantom-dashboard.png",
     alt: "Phantom C2 dashboard overview",
-    label: "Centralised Operations Dashboard",
+    label: "Multi-Pivot Chains",
   },
   {
     src: "/assets/product/phantom-udc2-channel2.png",
