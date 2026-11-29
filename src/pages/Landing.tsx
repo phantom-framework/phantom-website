@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { lazy, Suspense, useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronRight, Fingerprint, Globe2, Layers3, LockKeyhole, Menu, Network, ShieldCheck, Users, X, Activity, Crosshair } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Fingerprint, Globe2, Headphones, Layers3, LockKeyhole, Menu, Network, ShieldCheck, Users, X, Activity, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { PhantomBrand } from "@/components/PhantomBrand";
@@ -66,7 +66,7 @@ export default function Landing() {
         </section>
 
         <section className="border-y border-border">
-          <div className="site-container py-6 flex flex-wrap items-center justify-between gap-5 text-[12px] text-muted-foreground"><span className="text-foreground font-medium">Built for legitimate security practitioners</span><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />Authorised operations</span><span className="flex items-center gap-2"><Globe2 className="h-4 w-4 text-info" />Global South perspective</span><span className="flex items-center gap-2"><Fingerprint className="h-4 w-4" />Independent development</span></div>
+          <div className="site-container py-6 flex flex-wrap items-center justify-between gap-5 text-[12px] text-muted-foreground"><span className="text-foreground font-medium">Built for legitimate security practitioners</span><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />Authorised operations</span><span className="flex items-center gap-2"><Globe2 className="h-4 w-4 text-info" />Global South perspective</span><span className="flex items-center gap-2"><Fingerprint className="h-4 w-4" />Independent development</span><span className="flex items-center gap-2"><Headphones className="h-4 w-4 text-primary" />24/7 support</span></div>
         </section>
 
         <section id="access-gap" className="section-space border-b border-border">
