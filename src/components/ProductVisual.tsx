@@ -25,11 +25,6 @@ const productImages = [
     label: "Runtime C2 Channel Extension: Load User-Defined C2 channel implementations through BOF or ELF modules at Beacon runtime, extending communication capabilities without requiring a complete agent rebuild.",
   },
   {
-    src: "/assets/product/phantom-vm.png",
-    alt: "RISC-V bytecode virtual machine execution",
-    label: "RISC-V Bytecode Virtual Machine: Execute supported bytecode through an integrated virtual machine, providing an additional execution environment for supported operations.",
-  },
-  {
     src: "/assets/product/phantom-sc.png",
     alt: "Clean call stack spoofing",
     label: "Clean Call Stack Spoofing: Apply stack spoofing techniques to reduce the visibility of identifiable call-chain patterns during supported operations.",
