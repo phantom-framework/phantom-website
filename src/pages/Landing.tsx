@@ -71,7 +71,7 @@ export default function Landing() {
               <p className="mt-6 text-[11px] text-muted-foreground">A Hercules Suite product. <span className="mx-2 text-border">/</span> For authorised security operations.</p>
             </div>
           </div>
-          <div className="site-container relative pb-5 flex justify-end"><span className="text-[10px] text-muted-foreground font-mono">PHANTOM / INDEPENDENT OFFENSIVE SECURITY</span></div>
+          <div className="site-container relative pb-5 flex justify-end"><span className="text-[10px] text-muted-foreground font-mono">PHANTOM / PURPOSE-BUILT FOR MODERN TRADECRAFT</span></div>
         </section>
 
         <section className="border-y border-border">
