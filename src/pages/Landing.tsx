@@ -49,7 +49,16 @@ export default function Landing() {
           <div className="hero-scene absolute inset-0" aria-hidden="true">
             <div className="scene-grid absolute inset-0" />
             <div className="hero-geometry absolute">
-              {siteConfig.assets.heroVisual && !heroFailed ? <img src={siteConfig.assets.heroVisual} alt="" className="w-full h-full object-contain" onError={() => setHeroFailed(true)} /> : <Suspense fallback={null}><Logo3D /></Suspense>}
+            <video
+             className="w-full h-full object-contain"
+             autoPlay
+             muted
+             loop
+             playsInline
+             preload="metadata"
+             >
+             <source src="/assets/product/phantom-demo.mp4" type="video/mp4" />
+            </video>
             </div>
           </div>
           <div className="site-container relative pointer-events-none py-16 md:py-24">
