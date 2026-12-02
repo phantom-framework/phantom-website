@@ -109,7 +109,7 @@ const comparisons = [
     capability: "MODULE STOMPING",
     phantom: [
       "Shellcode is planted into a legitimate module's memory range rather than privately allocated regions.",
-      "Execution originates from a signed module, blending into normal process memory layout.",
+      "BOF execution originates from a signed module, blending into normal process memory layout.",
     ],
     other: [
       "Shellcode typically runs from privately allocated RWX memory, which is more visible to memory scanners and ETW telemetry.",
@@ -190,12 +190,12 @@ const comparisons = [
   {
     capability: "EXTENSION SYSTEM",
     phantom: [
-      "JavaScript scripting engine with sandboxed execution, import system, and typed command definitions.",
-      "Pre-hook argument parsing, BOF/VM parameter packing, and post-hook credential extraction.",
+      "JavaScript scripting engine with sandboxed execution, import system, typed command definitions.",
+      "Supports pre-hook argument parsing, agent automation, BOF/VM parameter packing, post-hook operations, eventing, teamserver control, scheduled jobs, dispatch commands to beacons en-masse.",
       "Hot-loadable extension packs with platform and agent-type filtering.",
     ],
     other: [
-      "Lack runtime loading and typed argument support.",
+      "Lack runtime loading and a dedicated extension API support.",
     ],
   },
   {
