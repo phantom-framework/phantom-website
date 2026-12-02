@@ -109,7 +109,7 @@ const comparisons = [
     capability: "MODULE STOMPING",
     phantom: [
       "Shellcode is planted into a legitimate module's memory range rather than privately allocated regions.",
-      "Execution originates from a signed module, blending into normal process memory layout.",
+      "BOF execution originates from a signed module, blending into normal process memory layout.",
     ],
     other: [
       "Shellcode typically runs from privately allocated RWX memory, which is more visible to memory scanners and ETW telemetry.",
