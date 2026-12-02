@@ -1,6 +1,11 @@
 
 import { useState } from "react";
 import { siteConfig } from "@/lib/site-config";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 
 const productImages = [
@@ -33,6 +38,8 @@ const productImages = [
 
 export function ProductVisual() {
   const [current, setCurrent] = useState(0);
+  const [selectedImage, setSelectedImage] =
+    useState<typeof productImages[number] | null>(null);
 
   const previous = () => {
     setCurrent((index) =>
@@ -49,6 +56,7 @@ export function ProductVisual() {
   const image = productImages[current];
 
   return (
+  <>
     <figure className="product-visual mt-12 w-full overflow-hidden rounded-md border border-border bg-[#0b0f14]">
 
       <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3 text-[11px] font-mono text-muted-foreground">
@@ -59,11 +67,12 @@ export function ProductVisual() {
       <div className="relative group">
 
         <img
-          key={image.src}
-          src={image.src}
-          alt={image.alt}
-          loading="lazy"
-          className="block w-full h-auto object-contain"
+        key={image.src}
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+        onClick={() => setSelectedImage(image)}
+        className="block w-full h-auto object-contain cursor-zoom-in"
         />
 
         {/* Previous image */}
@@ -99,5 +108,28 @@ export function ProductVisual() {
       </figcaption>
 
     </figure>
+    <Dialog
+  open={selectedImage !== null}
+  onOpenChange={(open) => {
+    if (!open) setSelectedImage(null);
+  }}
+>
+  <DialogContent className="w-[96vw] max-w-[96vw] h-[92vh] max-h-[92vh] p-3 bg-[#08090c] border border-white/15">
+    <DialogTitle className="sr-only">
+      {selectedImage?.alt || "Product screenshot"}
+    </DialogTitle>
+
+    {selectedImage && (
+      <div className="flex items-center justify-center w-full h-full overflow-hidden">
+        <img
+          src={selectedImage.src}
+          alt={selectedImage.alt}
+          className="max-w-full max-h-full object-contain"
+        />
+      </div>
+    )}
+  </DialogContent>
+  </Dialog>
+  </>
   );
 }
