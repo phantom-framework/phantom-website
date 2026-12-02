@@ -190,12 +190,12 @@ const comparisons = [
   {
     capability: "EXTENSION SYSTEM",
     phantom: [
-      "JavaScript scripting engine with sandboxed execution, import system, and typed command definitions.",
-      "Pre-hook argument parsing, BOF/VM parameter packing, and post-hook credential extraction.",
+      "JavaScript scripting engine with sandboxed execution, import system, typed command definitions.",
+      "Supports pre-hook argument parsing, agent automation, BOF/VM parameter packing, post-hook operations, eventing, teamserver control, scheduled jobs.",
       "Hot-loadable extension packs with platform and agent-type filtering.",
     ],
     other: [
-      "Lack runtime loading and typed argument support.",
+      "Lack runtime loading and a dedicated extension API support.",
     ],
   },
   {
