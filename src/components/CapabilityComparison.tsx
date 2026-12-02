@@ -305,6 +305,16 @@ const comparisons = [
     ],
   },
   {
+    capability: "AUDIT TRAIL & OPERATOR ACCOUNTABILITY",
+    phantom: [
+      "Maintains a tamper-evident, real-time, append-only audit log of every operator action and command sent to beacons. Each record captures the full command, execution output, operator identity, associated agent, and timestamp.",
+      "External integrations, including Ghostwriter and generic webhooks, consume sealed audit records.",
+    ],
+    other: [
+      "Audit logging capabilities, coverage, integrity protections, and external telemetry dependencies vary across competing frameworks.",
+    ],
+  },
+  {
     capability: "SECURITY TELEMETRY",
     phantom: [
       "Agents report target security posture on check-in: CFG, HVCI, DSE, Secure Boot, test signing, debug mode.",
