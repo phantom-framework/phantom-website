@@ -34,6 +34,11 @@ const productImages = [
     alt: "Tamper-evident audit trail",
     label: "Tamper-Evident Audit Trails: Export structured audit records that help preserve operational accountability, support activity reviews, and provide evidence for security assessments.",
   },
+  {
+    src: "/assets/product/phantom-local-terminal.png",
+    alt: "Pseudo-Terminal in-broswer for executing on teamserver host",
+    label: "Pseudo-Terminal in-broswer for executing on teamserver host.",
+  },
 ];
 
 export function ProductVisual() {
