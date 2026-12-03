@@ -177,3 +177,38 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+@layer components {
+  .blog-prose {
+    @apply prose prose-invert max-w-none;
+    @apply prose-headings:font-medium prose-headings:tracking-normal;
+    @apply prose-headings:text-foreground;
+    @apply prose-p:text-muted-foreground prose-p:leading-[1.9];
+    @apply prose-a:text-primary prose-a:no-underline hover:prose-a:underline;
+    @apply prose-strong:text-foreground;
+    @apply prose-blockquote:border-primary prose-blockquote:text-muted-foreground;
+    @apply prose-code:text-primary;
+    @apply prose-pre:border prose-pre:border-border prose-pre:bg-card;
+    @apply prose-th:text-foreground prose-td:text-muted-foreground;
+    @apply prose-hr:border-border;
+  }
+
+  .blog-prose figure {
+    @apply my-10;
+  }
+
+  .blog-prose figure img {
+    @apply w-full h-auto border border-border;
+  }
+
+  .blog-prose figcaption {
+    @apply mt-3 text-center text-xs text-muted-foreground;
+  }
+
+  .blog-prose pre {
+    @apply overflow-x-auto;
+  }
+
+  .blog-prose table {
+    @apply block w-full overflow-x-auto;
+  }
+}

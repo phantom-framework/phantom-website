@@ -37,12 +37,79 @@ export default function Landing() {
         <div className="site-container flex h-[72px] items-center justify-between gap-4">
           <a href="#overview" aria-label="Phantom C2 home"><PhantomBrand /></a>
           <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6">
-            {navigation.map(item => <Button key={item.id} variant="link" asChild className="p-0 h-auto text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"><a href={`#${item.id}`}>{item.label}</a></Button>)}
-          </nav>
-          <div className="flex items-center gap-2"><div className="hidden sm:block"><AccessButton outline /></div><Button className="lg:hidden" variant="ghost" size="icon" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
+            {navigation.map(item => (
+            <Button
+            key={item.id}
+            variant="link"
+            asChild
+            className="p-0 h-auto text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"
+          >
+            <a href={`#${item.id}`}>{item.label}</a>
+           </Button>
+          ))}
+
+        <Button
+          variant="link"
+          asChild
+          className="p-0 h-auto text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"
+         >
+        <Link to="/blog">Blog</Link>
+        </Button>
+       </nav>
+
+
+         <div className="flex items-center gap-2">
+        <div className="hidden sm:block">
+         <AccessButton outline />
         </div>
-        {menuOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="lg:hidden border-t border-border site-container py-4 flex flex-col gap-1">{navigation.map(item => <Button key={item.id} asChild variant="ghost" className="justify-start" onClick={() => setMenuOpen(false)}><a href={`#${item.id}`}>{item.label}</a></Button>)}<div className="mt-3" onClick={() => setMenuOpen(false)}><AccessButton /></div></nav>}
-      </header>
+  <Button
+    className="lg:hidden"
+    variant="ghost"
+    size="icon"
+    aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+    aria-expanded={menuOpen}
+    aria-controls="mobile-navigation"
+    onClick={() => setMenuOpen(!menuOpen)}
+  >
+    {menuOpen ? <X /> : <Menu />}
+  </Button>
+</div>
+</div>
+
+{menuOpen && (
+  <nav
+    id="mobile-navigation"
+    aria-label="Mobile navigation"
+    className="lg:hidden border-t border-border site-container py-4 flex flex-col gap-1"
+  >
+    {navigation.map(item => (
+      <Button
+        key={item.id}
+        asChild
+        variant="ghost"
+        className="justify-start"
+        onClick={() => setMenuOpen(false)}
+      >
+        <a href={`#${item.id}`}>{item.label}</a>
+      </Button>
+    ))}
+
+    <Button
+      asChild
+      variant="ghost"
+      className="justify-start"
+      onClick={() => setMenuOpen(false)}
+    >
+      <Link to="/blog">Blog</Link>
+    </Button>
+
+    <div className="mt-3" onClick={() => setMenuOpen(false)}>
+      <AccessButton />
+    </div>
+  </nav>
+)}
+</header>
+
 
       <main>
         <section id="overview" className="hero-section relative overflow-hidden pt-[72px]">
