@@ -181,8 +181,10 @@ Beyond its communication and execution architecture, Phantom incorporates a rang
 - **Call stack spoofing:** Supports clean, image-backed call stacks by architecture.
 - **Heap Masking:** Masks heap contents during beacon sleep.
 - **.NET Execution:** Supports fork-and-run .NET operations as well as inline .NET execution modes.
+- **BOF Module Stomping:** Image-backed BOF execution mode.
 - **HTTPS SNI Spoofing:** Supports customisation of the Server Name Indication used in HTTPS communications.
 - **CDN Domain Fronting:** Supports CDN-based domain fronting configurations.
+
 
 ### Extensible Operator Scripting
 
