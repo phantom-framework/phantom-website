@@ -178,6 +178,7 @@ Beyond its communication and execution architecture, Phantom incorporates a rang
 - **BOF API Proxy:** Proxies BOF API calls to support spoofed call stacks and indirect syscall execution.
 - **Post-Exploitation BOF Kit:** Provides a collection of BOF capabilities for post-exploitation operations.
 - **Sleep Obfuscation:** Multiple sleep obfuscation modes supported by Windows and Linux implants.
+- **Call stack spoofing:** Supports clean, image-backed call stacks by architecture.
 - **Heap Masking:** Masks heap contents during beacon sleep.
 - **.NET Execution:** Supports fork-and-run .NET operations as well as inline .NET execution modes.
 - **HTTPS SNI Spoofing:** Supports customisation of the Server Name Indication used in HTTPS communications.
