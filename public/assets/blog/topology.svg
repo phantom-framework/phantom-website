@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" fill="none">
+  <defs>
+    <style>
+      .box { fill: #1a1a2e; stroke: #3a3a5c; stroke-width: 1.5; rx: 8; }
+      .box-accent { fill: #16213e; stroke: #e94560; stroke-width: 1.5; rx: 8; }
+      .box-cloud { fill: #16213e; stroke: #0f3460; stroke-width: 1.5; rx: 8; }
+      .label { font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; fill: #e0e0e0; font-size: 13px; font-weight: 600; }
+      .sublabel { font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; fill: #7a7a9a; font-size: 10px; }
+      .arrow { stroke: #e94560; stroke-width: 1.5; fill: none; marker-end: url(#head); }
+      .arrow-poll { stroke: #0f3460; stroke-width: 1.5; fill: none; stroke-dasharray: 6 3; marker-end: url(#head-blue); }
+      .arrow-ws { stroke: #53d769; stroke-width: 1.5; fill: none; marker-end: url(#head-green); }
+      .proto { font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; fill: #e94560; font-size: 9px; font-weight: 600; letter-spacing: 0.5px; }
+      .proto-blue { font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; fill: #4a90d9; font-size: 9px; font-weight: 600; letter-spacing: 0.5px; }
+      .proto-green { font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; fill: #53d769; font-size: 9px; font-weight: 600; letter-spacing: 0.5px; }
+      .zone { fill: none; stroke: #2a2a4a; stroke-width: 1; stroke-dasharray: 4 2; rx: 12; }
+      .zone-label { font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; fill: #4a4a6a; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+      .icon { fill: #7a7a9a; }
+    </style>
+    <marker id="head" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#e94560"/>
+    </marker>
+    <marker id="head-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#4a90d9"/>
+    </marker>
+    <marker id="head-green" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#53d769"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="340" fill="#0d0d1a" rx="12"/>
+
+  <!-- Zone: Target Network -->
+  <rect x="20" y="20" width="170" height="300" class="zone"/>
+  <text x="60" y="40" class="zone-label">TARGET</text>
+
+  <!-- Zone: AWS Cloud -->
+  <rect x="240" y="20" width="310" height="300" class="zone"/>
+  <text x="340" y="40" class="zone-label">AWS CLOUD</text>
+
+  <!-- Zone: Operator Network -->
+  <rect x="600" y="20" width="280" height="300" class="zone"/>
+  <text x="670" y="40" class="zone-label">OPERATOR NET</text>
+
+  <!-- Agent box -->
+  <rect x="40" y="120" width="130" height="70" class="box-accent"/>
+  <text x="75" y="148" class="label">Agent</text>
+  <text x="72" y="168" class="sublabel">Implant</text>
+
+  <!-- Lambda box -->
+  <rect x="260" y="70" width="140" height="60" class="box-cloud"/>
+  <text x="283" y="96" class="label">Lambda</text>
+  <text x="280" y="114" class="sublabel">Stateless Relay</text>
+
+  <!-- DynamoDB box -->
+  <rect x="260" y="195" width="140" height="60" class="box-cloud"/>
+  <text x="273" y="221" class="label">DynamoDB</text>
+  <text x="280" y="239" class="sublabel">Inbound / Outbound</text>
+
+  <!-- Teamserver box -->
+  <rect x="620" y="100" width="140" height="70" class="box"/>
+  <text x="635" y="128" class="label">Teamserver</text>
+  <text x="636" y="148" class="sublabel">Poll + Decrypt</text>
+
+  <!-- Web UI box -->
+  <rect x="620" y="230" width="140" height="60" class="box"/>
+  <text x="652" y="256" class="label">Web UI</text>
+  <text x="637" y="274" class="sublabel">Operator Console</text>
+
+  <!-- Arrow: Agent -> Lambda (HTTPS) -->
+  <path d="M170,145 L252,105" class="arrow"/>
+  <text x="185" y="114" class="proto">HTTPS</text>
+
+  <!-- Arrow: Lambda -> DynamoDB (store) -->
+  <path d="M330,130 L330,187" class="arrow"/>
+  <text x="338" y="164" class="proto">STORE</text>
+
+  <!-- Arrow: DynamoDB -> Lambda (return tasks) -->
+  <path d="M310,195 L310,138" class="arrow" style="marker-end:url(#head)" />
+  <text x="255" y="164" class="proto">TASKS</text>
+
+  <!-- Arrow: DynamoDB -> Teamserver (poll) -->
+  <path d="M400,215 L612,145" class="arrow-poll"/>
+  <text x="480" y="168" class="proto-blue">POLL</text>
+
+  <!-- Arrow: Teamserver -> DynamoDB (queue) -->
+  <path d="M620,155 L408,228" class="arrow-poll" style="marker-end:url(#head-blue)"/>
+  <text x="480" y="206" class="proto-blue">QUEUE</text>
+
+  <!-- Arrow: Teamserver -> Web UI (WebSocket) -->
+  <path d="M690,170 L690,222" class="arrow-ws"/>
+  <text x="698" y="200" class="proto-green">WS</text>
+
+  <!-- Data flow annotation -->
+  <text x="450" y="320" class="sublabel" text-anchor="middle">Cloud functions or embedded local relay listeners.</text>
+</svg>

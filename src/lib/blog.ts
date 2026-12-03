@@ -29,7 +29,19 @@ const markdownFiles = import.meta.glob("../content/blog/*.md", {
 
 // Add new article metadata here. The corresponding Markdown file
 // must use the same slug as its filename.
-const postMetadata: BlogPostMetadata[] = [];
+const postMetadata: BlogPostMetadata[] = [
+  {
+    slug: "inside-phantom",
+    title: "Inside Phantom: Serverless Architecture and Extensible Execution",
+    excerpt: "An introduction to Phantom's extensible architecture, serverless deployment model, custom communication channels, bytecode execution and user-defined reflective loaders.",
+    category: "Engineering",
+    date: "2026-12-03",
+    readingTime: "10 min read",
+    coverImage: "/assets/blog/phantom-cover.png",
+    published: true,
+  },
+];
+
 
 export const blogPosts: BlogPost[] = postMetadata
   .map((post) => ({

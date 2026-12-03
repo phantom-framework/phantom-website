@@ -1,13 +1,35 @@
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { BlogHeader } from "@/components/blog/BlogHeader";
 import { formatBlogDate, getBlogPost } from "@/lib/blog";
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getBlogPost(slug) : undefined;
+
+   const [lightbox, setLightbox] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+
+   useEffect(() => {
+    if (!lightbox) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setLightbox(null);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightbox]);
 
   if (!post) {
     return (
@@ -68,11 +90,23 @@ export default function BlogPost() {
 
               {post.coverImage && (
                 <div className="mt-12 aspect-[16/9] overflow-hidden border border-border bg-card">
-                  <img
-                    src={post.coverImage}
-                    alt={post.title}
-                    className="h-full w-full object-cover"
-                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox({
+                        src: post.coverImage,
+                        alt: post.title,
+                      })
+                    }
+                    className="block h-full w-full cursor-zoom-in"
+                    aria-label="Expand cover image"
+                  >
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      className="h-full w-full object-cover transition-opacity duration-200 hover:opacity-90"
+                    />
+                  </button>
                 </div>
               )}
             </div>
@@ -86,7 +120,25 @@ export default function BlogPost() {
                   components={{
                     img: ({ src, alt }) => (
                       <figure>
-                        <img src={src ?? ""} alt={alt ?? ""} loading="lazy" />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            src &&
+                            setLightbox({
+                              src,
+                              alt: alt ?? "",
+                            })
+                          }
+                          className="block w-full cursor-zoom-in text-left"
+                          aria-label={`Expand image: ${alt || "Article image"}`}
+                        >
+                          <img
+                            src={src ?? ""}
+                            alt={alt ?? ""}
+                            loading="lazy"
+                            className="transition-opacity duration-200 hover:opacity-90"
+                          />
+                        </button>
                         {alt && <figcaption>{alt}</figcaption>}
                       </figure>
                     ),
@@ -121,6 +173,32 @@ export default function BlogPost() {
           </div>
         </article>
       </main>
+
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-10"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded image"
+        >
+          <button
+            type="button"
+            onClick={() => setLightbox(null)}
+            className="absolute right-5 top-5 z-10 rounded-full border border-white/20 bg-black/50 p-3 text-white transition-colors hover:bg-white/20"
+            aria-label="Close expanded image"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <img
+            src={lightbox.src}
+            alt={lightbox.alt}
+            onClick={(event) => event.stopPropagation()}
+            className="max-h-[90vh] max-w-full object-contain"
+          />
+        </div>
+      )}
 
       <footer className="border-t border-border">
         <div className="site-container py-8 text-[11px] text-muted-foreground">
