@@ -185,6 +185,7 @@ Beyond its communication and execution architecture, Phantom incorporates a rang
 - **HTTPS SNI Spoofing:** Supports customisation of the Server Name Indication used in HTTPS communications.
 - **CDN Domain Fronting:** Supports CDN-based domain fronting configurations.
 
+![SNI Spoofing for SNI filtered environment](/assets/blog/sni-001.png)
 
 ### Extensible Operator Scripting
 
