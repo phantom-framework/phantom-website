@@ -39,8 +39,8 @@ The framwork ships with an **Infrastructure-as-Code (IaC) Deploy Kit** for build
 | **Relay**                   | Embedded in the teamserver or deployed as a cloud function      | Receives agent check-ins, stores incoming records and returns queued tasks   |
 | **Database**                | Cloud-managed service, such as DynamoDB, Cosmos DB or Firestore | Stores agent data, inbound and outbound records, and task logs               |
 | **Teamserver**              | Operator-controlled infrastructure                              | Polls the database, processes agent data and serves the web interface        |
-| **Web UI**                  | Operator's browser                                              | Provides the console for managing agents and interacting with the teamserver |
-| **Agent (Eclipse/Spectre)** | Target environment                                              | Checks in through the configured relay endpoint                              |
+| **Web UI**                  | Operator's browser                                              | Real-time and instantaneous push updates for all events. For managing agents and interacting with teamserver |
+| **Agent (Eclipse/Spectre)** | Target environment                                              | Checks in through the configured relay endpoint or UDC2                              |
 
 Embedded HTTP and DNS-over-HTTPS (DoH) listeners can run within the teamserver, while cloud-based deployments use the serverless relay architecture. In both configurations, the web interface remains within the operator environment, keeping the management plane separate from the agent-facing communication layer.
 
@@ -131,9 +131,7 @@ The value is having an additional execution model available within the same fram
 
 ## 3. Post-Exploitation Execution
 
-Beyond its RISC-V virtual machine, the framework supports Beacon Object Files (BOFs), native module execution, PowerShell execution and multiple .NET execution modes with technique customization.
-
-Phantom supports **BOF execution** across its Windows and Linux implants through the Extension Kit. Operators can execute **.NET Execution** via fork-and-run or inline CLR, **Shellcode Execution**, and **PowerShell** tradecraft.
+Beyond its RISC-V virtual machine, Phantom supports **BOF execution** across its Windows and Linux implants. Operators can execute **.NET Execution** via fork-and-run or inline CLR, **Shellcode Execution**, and **PowerShell** tradecraft. With technique customization.
 
 Together, these execution methods give operators flexibility in selecting an appropriate execution model for different post-exploitation requirements, while the framework's extension architecture allows additional capabilities to be developed and integrated.
 
@@ -161,21 +159,17 @@ An example UDRL ships with **Phantom-Loader-Kit**, installed into the directorie
 
 After installation; The payload generator displays the available loader profiles that match the selected agent, architecture and supported output format.
 
-The newly installed UDRL appears as an available loader option. This is an important checkpoint. It confirms that Phantom has discovered the profile and can present its supported configuration to the operator.
+The newly installed UDRL appears as an available loader option. 
 
 ![Installed UDRL available in loader selection](/assets/blog/udrl-003.png)
 
-With the UDRL available, select it from the loader options.
-
-The payload generator exposes the configuration declared by the loader profile. Depending on the profile, this can include supported output formats, target architecture and additional build options.
-
-For this example, we select the supported configuration and submit the build request. The operator does not need to manually invoke the external tooling. Phantom coordinates the request and passes the required build information to the associated builder.
+The operator does not need to manually invoke the external tooling. Phantom coordinates the request and passes the required build information to the associated builder.
 
 The external builder processes the request using its configured tooling and returns the build result to Phantom. This provides a consistent integration point, while the developer retains control over the implementation and build tooling behind the loader.
 
 **Validate the generated payload**
 
-A successful build is an important checkpoint, but it is not the same as validating the resulting artifact. The final stage of this demonstration is to run the generated payload in the authorised test environment and confirm that the agent establishes communication with Phantom. Once the agent checks in, the operator can verify that it is manageable through the existing interface and that normal tasking works as expected.
+A successful build is an important, but it is not the same as validating the resulting artifact. Confirm that the agent establishes communication with Phantom. Once the agent checks in, the operator can verify that it is manageable through the existing interface and that normal tasking works as expected.
 
 ![Launched UDRL-executed implant](/assets/blog/udrl-005.png)
 
@@ -212,6 +206,8 @@ Beyond its communication and execution architecture, Phantom incorporates a rang
 
 ### OPSEC and Execution Features
 
+- **Environmental guardrails:** Domain, username, hostname, working hours, working days, kill date. A failure triggers self-deletion. The agent only runs on intended targets.
+- **Sandbox Evasion:** Safe self-deletes in Sandboxed environment.
 - **Spoofed and Indirect Syscalls:** Applies call stack spoofing to selected API executions, alongside indirect syscall support.
 - **BOF API Proxy:** Proxies BOF API calls to support spoofed call stacks and indirect syscall execution.
 - **Sleep Obfuscation:** Multiple sleep obfuscation modes supported by Windows and Linux implants.
