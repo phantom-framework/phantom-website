@@ -2,7 +2,7 @@
 
 ## Introduction 
 
-Hercules Suite was founded with a particular understanding of the challenges facing cybersecurity teams across the Global South. Access to advanced offensive security tooling, commercial frameworks and the resources needed to develop independent capabilities can be constrained by pricing, regional availability and licensing restrictions due to dual-use export controls. Phantom is part of our effort to address this gap by developing and maintaining a capable framework that can serve legitimate security professionals across emerging markets as well as established security industries worldwide.
+Access to advanced offensive security tooling, commercial frameworks and the resources needed to develop independent capabilities can be constrained by pricing, regional availability and most especually - licensing restrictions to the global south due to dual-use export controls. Phantom is part of our effort to address this gap by developing and maintaining a capable framework that can serve legitimate security professionals across emerging markets as well as established security industries worldwide.
 
 > Commercial licensing and pricing details will be provided upon request to organisations and teams that have completed the initial access enquiry and vetting process.
 
@@ -14,7 +14,7 @@ Phantom's extensibility is built around a collection of specialised development 
 
 | Kit | Description |
 |---|---|
-| **Extension Kit** | A collection of post-exploitation extensions for Windows and Linux implants. Includes BOFs, DLLs, COFF modules and .NET components, alongside an injection kit and other reusable execution capabilities. |
+| **Extension Kit** | A collection of post-exploitation extensions for Windows and Linux implants. Includes BOFs, DLLs, COFF modules and .NET components, alongside an **injection kit** and other reusable execution capabilities. |
 | **Loader Kit** | A customisable loader development environment built around Phantom's User-Defined Reflective Loader (UDRL). Provides greater control over loader implementation, configuration and build workflows through developer-defined profiles and customisation. |
 | **Resource Kit** | Provides tools for Stage 0 customisation and initial access workflows, allowing teams to tailor the framework's initial execution components to their deployment requirements. |
 | **IaC Deploy Kit** | Infrastructure-as-Code tooling for configuring and deploying Phantom's serverless infrastructure and cloud-based communication relays. |
@@ -40,11 +40,18 @@ The framwork ships with an **Infrastructure-as-Code (IaC) Deploy Kit** for build
 | **Database**                | Cloud-managed service, such as DynamoDB, Cosmos DB or Firestore | Stores agent data, inbound and outbound records, and task logs               |
 | **Teamserver**              | Operator-controlled infrastructure                              | Polls the database, processes agent data and serves the web interface        |
 | **Web UI**                  | Operator's browser                                              | Real-time and instantaneous push updates for all events. For managing agents and interacting with teamserver |
-| **Agent (Eclipse/Spectre)** | Target environment                                              | Checks in through the configured relay endpoint or UDC2                              |
+| **Agent (Eclipse/Spectre)** | Target environment                                              | Checks in through the configured relay endpoint                             |
 
-Embedded HTTP and DNS-over-HTTPS (DoH) listeners can run within the teamserver, while cloud-based deployments use the serverless relay architecture. In both configurations, the web interface remains within the operator environment, keeping the management plane separate from the agent-facing communication layer.
+>Embedded HTTP and DNS-over-HTTPS (DoH) listeners can run within the teamserver, while cloud-based deployments use the serverless relay architecture. In both configurations, the web interface remains within the operator environment, keeping the management plane separate from the agent-facing communication layer.
 
-> Explore the [Phantom capability comparison table](/#comparison) for a broader overview of its features and how it compares with other frameworks.
+| Channel | Description |
+|---|---|
+| **HTTP** | HTTP-based agent communication. |
+| **DNS over HTTPS** | DNS-related communication over HTTPS. |
+| **TCP** | P2P TCP-based communication for internal network operations. |
+| **SMB** | P2P SMB-based communication for internal network operations. |
+| **UDC2 Modules** | Custom communication channels developed through Phantom's User-Defined Communication Channel interface. |
+| **Cloud Relays** | Serverless communication infrastructure deployable across AWS, Google Cloud Platform and Microsoft Azure. |
 
 
 
@@ -221,7 +228,7 @@ Beyond its communication and execution architecture, Phantom incorporates a rang
 
 ### Extensible Operator Scripting
 
-Phantom includes a JavaScript-based extension scripting system inspired by the workflow flexibility of established red team scripting environments. It provides a sandboxed execution environment, an import system and typed command definitions, allowing developers to extend operator workflows without modifying the core framework.
+Phantom includes a JavaScript-based extension scripting system inspired by the workflow flexibility of established red team scripting environments. It provides a sandboxed execution environment, an import system and typed command definitions, allowing developers to extend operator workflows without modifying the core framework. 
 
 ![Powerful Automation Scripting Engine with sandboxed environment](/assets/blog/ext-001.png)
 
@@ -236,6 +243,7 @@ The extension system supports:
 - **Bulk Agent Operations:** Dispatching commands to multiple agents simultaneously.
 - **Hot-Loadable Extension Packs:** Loading extension packs without rebuilding the framework, with platform and agent-type filtering.
 
+> With Aggressor translation in development, that allows operators used to the Cobalt ecosystem to integrate their Aggressor scripts seamlessly without manually re-writing them.
 
 ---
 
