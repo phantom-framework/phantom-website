@@ -140,7 +140,7 @@ Beyond its RISC-V virtual machine, Phantom supports **BOF execution** across its
 
 Together, these execution methods give operators flexibility in selecting an appropriate execution model for different post-exploitation requirements, while the framework's extension architecture allows additional capabilities to be developed and integrated.
 
-![.NET execution help](/assets/blog/exec-001.png)
+![.NET execution](/assets/blog/exec-001.png)
 
 ---
 
