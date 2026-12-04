@@ -142,7 +142,7 @@ Together, these execution methods give operators flexibility in selecting an app
 
 ![.NET execution via fork-and-run](/assets/blog/exec-001.png)
 
-Injection techniques such as Early Bird APC, Thread Hijacking, Section Mapping, and operator's own custom injection technique. 
+> Injection techniques such as Early Bird APC, Thread Hijacking, Section Mapping, and operator's own custom injection technique. 
 
 ---
 
@@ -203,7 +203,7 @@ Operators need control over how initial-access stage0 payloads are delivered. Th
 
 ![Resource Kit Stage0 Payloads](/assets/blog/stager-001.png)
 
-> One of the unique Evasion features in the Resource Kit implements **Function Pointer Cache Hijacking** for AMSI/ETW bypass, based on a research by **Amr Thabet**. 
+> Unique Evasion features in the Resource Kit implements **Function Pointer Cache Hijacking** for AMSI/ETW bypass, based on a research by **Amr Thabet**. 
 
 ---
 
