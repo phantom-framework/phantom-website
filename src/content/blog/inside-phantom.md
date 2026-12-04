@@ -129,7 +129,19 @@ The value is having an additional execution model available within the same fram
 
 ---
 
-## 3. User-Defined Reflective Loader (UDRL): Integrating Custom Loader Tooling
+## 3. Post-Exploitation Execution
+
+Beyond its RISC-V virtual machine, the framework supports Beacon Object Files (BOFs), native module execution, PowerShell execution and multiple .NET execution modes with technique customization.
+
+Phantom supports **BOF execution** across its Windows and Linux implants through the Extension Kit. Operators can execute **.NET Execution** via fork-and-run or inline CLR, **Shellcode Execution**, and **PowerShell** tradecraft.
+
+Together, these execution methods give operators flexibility in selecting an appropriate execution model for different post-exploitation requirements, while the framework's extension architecture allows additional capabilities to be developed and integrated.
+
+![.NET execution help](/assets/blog/exec-001.png)
+
+---
+
+## 4. User-Defined Reflective Loader (UDRL): Integrating Custom Loader Tooling
 
 Payload generation is another area where security teams may have different requirements.
 
@@ -170,13 +182,13 @@ A successful build is an important checkpoint, but it is not the same as validat
 
 ---
 
-## 4. Runtime Comms Hot-Swap
+## 5. Runtime Comms Hot-Swap
 
-Move a live HTTP agent to a different listener or request shape profile without re-injection. The command is staged by the agent and applied at the top of the next task cycle, after the result that reports the change has already been sent with the old generation.
+Move a live HTTP agent to a different listener or comms profile without re-injection. The command is staged by the agent and applied at the top of the next task cycle, after the result that reports the change has already been sent with the old generation.
 
 ![Replace relay pool](/assets/blog/switch-001.jpeg)
 
-Beacon live traffic moved from local relay listener to a cloud relay listener:
+Beacon traffic moved from local relay listener to a cloud relay listener:
 
 ![Live traffic change over-the-wire](/assets/blog/switch-002.jpeg)
 
@@ -184,7 +196,7 @@ Beacon live traffic moved from local relay listener to a cloud relay listener:
 ---
 
 
-## 5. Resource Kit & Scripted Web Delivery
+## 6. Resource Kit & Scripted Web Delivery
 
 Operators need control over how initial-access stage0 payloads are delivered. The **Resource Kit** allows modification of script templates so it can be customized, and extended. Its Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the relay and renders the stager's cradle against it.
 
@@ -194,7 +206,7 @@ Operators need control over how initial-access stage0 payloads are delivered. Th
 ---
 
 
-## 6. OPSEC Features and Extension System
+## 7. OPSEC Features and Extension System
 
 Beyond its communication and execution architecture, Phantom incorporates a range of OPSEC-focused capabilities designed to give operators greater control over execution behaviour, API interactions and operational workflows.
 
@@ -202,20 +214,20 @@ Beyond its communication and execution architecture, Phantom incorporates a rang
 
 - **Spoofed and Indirect Syscalls:** Applies call stack spoofing to selected API executions, alongside indirect syscall support.
 - **BOF API Proxy:** Proxies BOF API calls to support spoofed call stacks and indirect syscall execution.
-- **Post-Exploitation BOF Kit:** Provides a collection of BOF capabilities for post-exploitation operations.
 - **Sleep Obfuscation:** Multiple sleep obfuscation modes supported by Windows and Linux implants.
 - **Call stack spoofing:** Supports clean, image-backed call stacks by architecture.
 - **Heap Masking:** Masks heap contents during beacon sleep.
-- **.NET Execution:** Supports fork-and-run .NET operations as well as inline .NET execution modes.
 - **BOF Module Stomping:** Image-backed BOF execution mode.
-- **HTTPS SNI Spoofing:** Supports customisation of the Server Name Indication used in HTTPS communications.
-- **CDN Domain Fronting:** Supports CDN-based domain fronting configurations.
+- **HTTPS SNI Spoofing:** Supports customisation of the Server Name Indication used in HTTPS communications via Malleable profiles.
+- **CDN Domain Fronting:** Supports CDN-based domain fronting configurations via Malleable profiles.
 
 ![SNI Spoofing for SNI filtered environment](/assets/blog/sni-001.png)
 
 ### Extensible Operator Scripting
 
 Phantom includes a JavaScript-based extension scripting system inspired by the workflow flexibility of established red team scripting environments. It provides a sandboxed execution environment, an import system and typed command definitions, allowing developers to extend operator workflows without modifying the core framework.
+
+![Powerful Automation Scripting Engine with sandboxed environment](/assets/blog/ext-001.png)
 
 The extension system supports:
 
