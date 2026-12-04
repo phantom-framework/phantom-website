@@ -8,6 +8,23 @@ Hercules Suite was founded with a particular understanding of the challenges fac
 
 ---
 
+## Phantom Kit Library
+
+Phantom's extensibility is built around a collection of specialised development kits. Each kit provides the components, interfaces and tooling needed to customise execution, develop extensions, integrate infrastructure and expand the framework's capabilities.
+
+| Kit | Description |
+|---|---|
+| **Extension Kit** | A collection of post-exploitation extensions for Windows and Linux implants. Includes BOFs, DLLs, COFF modules and .NET components, alongside an injection kit and other reusable execution capabilities. |
+| **Loader Kit** | A customisable loader development environment built around Phantom's User-Defined Reflective Loader (UDRL). Provides greater control over loader implementation, configuration and build workflows through developer-defined profiles and customisation. |
+| **Resource Kit** | Provides tools for Stage 0 customisation and initial access workflows, allowing teams to tailor the framework's initial execution components to their deployment requirements. |
+| **IaC Deploy Kit** | Infrastructure-as-Code tooling for configuring and deploying Phantom's serverless infrastructure and cloud-based communication relays. |
+| **Plugin SDK** | Development SDK for building and integrating custom agents, protocols and framework extensions through Phantom's plugin interfaces. |
+| **Channel Kit** | Development kit for creating custom User-Defined Communication Channel (UDC2) modules and their corresponding controllers, enabling teams to implement transport mechanisms tailored to their operational requirements. |
+
+These kits provide a modular development environment around Phantom, allowing teams to extend existing functionality, build custom components and adapt the framework to different operational requirements.
+
+---
+
 ## Serverless Architecture and IaC Deploy Kit
 
 One of the unique qualities of Phantom and the inspiration behind its name is its native serverless deployment architecture that separates agent communication from the teamserver through stateless relays. Agents check in through relay endpoints deployed as cloud functions or embedded local relay listeners.
