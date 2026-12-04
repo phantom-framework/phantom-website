@@ -77,9 +77,7 @@ The channel definition associates the selected module with an existing listener 
 
 **Prepare the channel controller**
 
-UDC2 uses a controller to coordinate communication between the agent and the existing listener infrastructure.
-
-We use an example controller configuration associated with the ICMP channel definition. 
+UDC2 uses a controller to coordinate communication between the agent and the existing listener infrastructure. We export controller configuration from the created ICMP channel and run it with the Phantom Channel Controller from the **Channel Kit**.  
 
 ![Phantom channel controller started with ICMP production controller configuration](/assets/blog/icmp-004.png)
 
