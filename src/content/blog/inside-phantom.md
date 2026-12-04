@@ -2,7 +2,7 @@
 
 ## Introduction 
 
-Access to advanced offensive security tooling, commercial frameworks and the resources needed to develop independent capabilities can be constrained by pricing, regional availability and most especually - licensing restrictions to the global south due to dual-use export controls. Phantom is part of our effort to address this gap by developing and maintaining a capable framework that can serve legitimate security professionals across emerging markets as well as established security industries worldwide.
+Access to advanced offensive security tooling, commercial frameworks and the resources needed to develop independent capabilities can be constrained by pricing, regional availability and most especially - licensing restrictions to the global south due to dual-use export controls. Phantom is part of our effort to address this gap by developing and maintaining a capable framework that can serve legitimate security professionals across emerging markets as well as established security industries worldwide.
 
 > Commercial licensing and pricing details will be provided upon request to organisations and teams that have completed the initial access enquiry and vetting process.
 
