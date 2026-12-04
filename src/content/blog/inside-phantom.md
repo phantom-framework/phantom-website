@@ -203,7 +203,7 @@ Operators need control over how initial-access stage0 payloads are delivered. Th
 
 ![Resource Kit Stage0 Payloads](/assets/blog/stager-001.png)
 
-> Unique Evasion features in the Resource Kit implements **Function Pointer Cache Hijacking** for AMSI/ETW bypass, based on a research by **Amr Thabet**. 
+> AMSI/ETW Evasion features in the Resource Kit implements **Function Pointer Cache Hijacking**, based on a research by **Amr Thabet**. 
 
 ---
 
@@ -231,7 +231,7 @@ Beyond its communication and execution architecture, Phantom incorporates a rang
 
 Phantom includes a JavaScript-based extension scripting system inspired by the workflow flexibility of established red team scripting environments. It provides a sandboxed execution environment, an import system and typed command definitions, allowing developers to extend operator workflows without modifying the core framework. 
 
-![Powerful Automation Scripting Engine with sandboxed environment](/assets/blog/ext-001.png)
+![Powerful Automation Scripting Engine with sandboxed execution](/assets/blog/ext-001.png)
 
 The extension system supports:
 
