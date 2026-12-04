@@ -42,7 +42,7 @@ UDC2 moves the communication transport into a resident channel module that can b
 
 ### Configuring the ICMP channel
 
-Operators can write their own custom UDC2 module as BOFs. Our UDC2 Kit ships with a ICMP UDC2 Implementation that can be used as an example of how UDC2 works and how to write custom UDC2s. 
+Operators can write their own custom UDC2 module as BOFs. Our **UDC2 Kit** ships with a ICMP UDC2 Implementation that can be used as an example of how UDC2 works and how to write custom UDC2s. 
 
 The first step is to make the ICMP channel available to Phantom through its channel configuration interface. Create a new channel definition and select the ICMP module.
 
@@ -123,7 +123,7 @@ This design allows developers to integrate their own build tooling and implement
 
 The first part of the process is making the example UDRL profile and its corresponding builder available to the teamserver.
 
-The Loader Kit provides the structure for defining a custom loader. The profile describes what the loader supports, while the builder provides the implementation responsible for producing the requested artifact.
+The **Loader Kit** provides the structure for defining a custom loader. The profile describes what the loader supports, while the builder provides the implementation responsible for producing the requested artifact.
 
 An example UDRL ships with **Phantom-Loader-Kit**, installed into the directories configured for Phantom's loader kit and external builders. Once the installation is complete, Phantom can discover the loader definition and associate it with the external build implementation.
 
@@ -168,7 +168,7 @@ Beacon live traffic moved from local relay listener to a cloud relay listener:
 
 ## 5. Resource Kit & Scripted Web Delivery
 
-Operators need control over how initial-access stage0 payloads are delivered. The Resource Kit allows modification of script templates so it can be reviewed, customized, and extended. Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the relay and renders the stager's cradle against it.
+Operators need control over how initial-access stage0 payloads are delivered. The **Resource Kit** allows modification of script templates so it can be customized, and extended. Its Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the relay and renders the stager's cradle against it.
 
 
 ![Resource Kit Stage0 Payloads](/assets/blog/stager-001.png)
