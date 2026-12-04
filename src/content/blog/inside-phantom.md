@@ -65,11 +65,7 @@ Phantom supports two ways to use UDC2: Embedded channel and Runtime hot-swap.
 
 Runtime hot-swapping is particularly useful when an existing agent is already active and the operator wants to introduce a different supported communication channel without rebuilding or redeploying that agent.
 
-The operator instructs the teamserver to deliver the ICMP channel module to the selected agent. Once the module has been successfully loaded, it is activated.
-
-![ICMP channel loaded and started](/assets/blog/icmp-006.png)
-
-We can also observe the controller handling the communication traffic.
+The operator instructs the teamserver to deliver the ICMP channel module to the selected agent. Once the module has been successfully loaded, it is activated. The controller handles the communication traffic.
 
 ![ICMP channel loaded and started with Phantom channel controller terminal](/assets/blog/icmp-007.png)
 
