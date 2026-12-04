@@ -142,6 +142,8 @@ Together, these execution methods give operators flexibility in selecting an app
 
 ![.NET execution via fork-and-run](/assets/blog/exec-001.png)
 
+Injection techniques such as Early Bird APC, Thread Hijacking, Section Mapping, and operator's own custom injection technique. 
+
 ---
 
 ## 4. User-Defined Reflective Loader (UDRL): Integrating Custom Loader Tooling
