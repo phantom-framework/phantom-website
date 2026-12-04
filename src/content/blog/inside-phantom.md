@@ -170,7 +170,18 @@ Beacon live traffic moved from local relay listener to a cloud relay listener:
 
 ---
 
-## 5. OPSEC Features and Extension System
+
+## 5. Resource Kit & Scripted Web Delivery
+
+Operators need control over how initial-access stage0 payloads are delivered. The Resource Kit allows modification of script templates so it can be reviewed, customized, and extended. Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the relay and renders the stager's cradle against it.
+
+
+![Resource Kit Stage0 Payloads](/assets/blog/stager-001.png)
+
+---
+
+
+## 6. OPSEC Features and Extension System
 
 Beyond its communication and execution architecture, Phantom incorporates a range of OPSEC-focused capabilities designed to give operators greater control over execution behaviour, API interactions and operational workflows.
 
