@@ -21,7 +21,6 @@ Phantom's extensibility is built around a collection of specialised development 
 | **Plugin SDK** | Development SDK for building and integrating custom agents, protocols and framework extensions through Phantom's plugin interfaces. |
 | **Channel Kit** | Development kit for creating custom User-Defined Communication Channel (UDC2) modules and their corresponding controllers, enabling teams to implement transport mechanisms tailored to their operational requirements. |
 
-These kits provide a modular development environment around Phantom, allowing teams to extend existing functionality, build custom components and adapt the framework to different operational requirements.
 
 ---
 
@@ -60,6 +59,8 @@ UDC2 moves the communication transport into a resident channel module that can b
 ### Configuring the ICMP channel
 
 Operators can write their own custom UDC2 module as BOFs. Our **UDC2 Kit** ships with a ICMP UDC2 Implementation that can be used as an example of how UDC2 works and how to write custom UDC2s. 
+
+![UDC2 ICMP](/assets/blog/icmp-002.png)
 
 The first step is to make the ICMP channel available to Phantom through its channel configuration interface. Create a new channel definition and select the ICMP module.
 
