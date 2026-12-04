@@ -13,7 +13,7 @@ Hercules Suite was founded with a particular understanding of the challenges fac
 
 One of the unique qualities of Phantom and the inspiration behind its name is its native serverless deployment architecture that separates agent communication from the teamserver through stateless relays. Agents check in through relay endpoints deployed as cloud functions or embedded local relay listeners.
 
-The framwork ships with an **Infrastructure-as-Code (IaC) Deploy Kit** for building and deploying serverless communication channels across supported cloud environments.
+The framwork ships with an **Infrastructure-as-Code (IaC) Deploy Kit** for building and deploying serverless communication channels across AWS, Azure, and GCP cloud environments.
 
 ![Phantom serverless network topology](/assets/blog/topology.svg)
 
