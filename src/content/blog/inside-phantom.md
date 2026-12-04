@@ -43,13 +43,15 @@ UDC2 moves the communication transport into a resident channel module that can b
 
 ### Configuring the ICMP channel
 
+Operators can write their own custom UDC2 module as BOFs. Our UDC2 Kit ships with a ICMP UDC2 Implementation that can be used as an example of how UDC2 works and how to write custom UDC2s. 
+
 The first step is to make the ICMP channel available to Phantom through its channel configuration interface. Create a new channel definition and select the ICMP module.
 
 The channel definition associates the selected module with an existing listener and specifies the target platform and required channel configuration. 
 
 ![ICMP channel created](/assets/blog/icmp-003.png)
 
-**Step 2: Prepare the channel controller**
+**Prepare the channel controller**
 
 UDC2 uses a controller to coordinate communication between the agent and the existing listener infrastructure.
 
