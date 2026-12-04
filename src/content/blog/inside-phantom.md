@@ -136,11 +136,11 @@ The value is having an additional execution model available within the same fram
 
 ## 3. Post-Exploitation Execution
 
-Beyond its RISC-V virtual machine, Phantom supports **BOF execution** across its Windows and Linux implants. Operators can execute **.NET Execution** via fork-and-run or inline CLR, **Shellcode Execution**, and **PowerShell** tradecraft. With technique customization.
+Beyond its RISC-V virtual machine, Phantom supports **BOF execution** across its Windows and Linux implants. Operators can execute **.NET Execution** via fork-and-run or inline CLR, **Shellcode Execution**, and **PowerShell** tradecraft. With technique customization and AMSI/ETW bypass.
 
 Together, these execution methods give operators flexibility in selecting an appropriate execution model for different post-exploitation requirements, while the framework's extension architecture allows additional capabilities to be developed and integrated.
 
-![.NET execution](/assets/blog/exec-001.png)
+![.NET execution via fork-and-run](/assets/blog/exec-001.png)
 
 ---
 
