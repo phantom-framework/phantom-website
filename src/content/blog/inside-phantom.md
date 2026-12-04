@@ -6,7 +6,6 @@ Hercules Suite was founded with a particular understanding of the challenges fac
 
 > Commercial licensing and pricing details will be provided upon request to organisations and teams that have completed the initial access enquiry and vetting process.
 
-
 ---
 
 ## Serverless Architecture and IaC Deploy Kit
