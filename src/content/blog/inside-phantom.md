@@ -146,7 +146,19 @@ Together, these execution methods give operators flexibility in selecting an app
 
 ---
 
-## 4. User-Defined Reflective Loader (UDRL): Integrating Custom Loader Tooling
+## 4. Plugin SDK: Custom Agent Development
+
+Phantom ships with a Plugin SDK that allows developers to build and integrate custom agents into the framework. Plugins run as separate processes and communicate with the Phantom Teamserver over JSON-RPC 2.0, using stdin/stdout for message exchange. This process-isolated architecture provides a defined interface for extending Phantom without requiring custom agents to be built directly into the core framework.
+
+The SDK includes an example agent scaffold to help developers get started. It provides a complete, compiling reference implementation containing the protocol, builder, `manifest.json` for defining evasion properties, with `commands.js` for defining suppored comands, and black-box wire tests.
+
+This gives developers a working foundation for implementing their own agents, and integrating custom functionality through Phantom's plugin interface.
+
+![PLugin SDK for Custom Agent Integration](/assets/blog/agent-001.png)
+
+---
+
+## 5. User-Defined Reflective Loader (UDRL): Integrating Custom Loader Tooling
 
 Payload generation is another area where security teams may have different requirements.
 
@@ -183,7 +195,7 @@ A successful build is an important, but it is not the same as validating the res
 
 ---
 
-## 5. Runtime Comms Hot-Swap
+## 6. Runtime Comms Hot-Swap
 
 Move a live HTTP agent to a different listener or comms profile without re-injection. The command is staged by the agent and applied at the top of the next task cycle, after the result that reports the change has already been sent with the old generation.
 
@@ -197,7 +209,7 @@ Beacon traffic moved from local relay listener to a cloud relay listener:
 ---
 
 
-## 6. Resource Kit & Scripted Web Delivery
+## 7. Resource Kit & Scripted Web Delivery
 
 Operators need control over how initial-access stage0 payloads are delivered. The **Resource Kit** allows modification of script templates so it can be customized, and extended. Its Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the relay and renders the stager's cradle against it.
 
@@ -208,7 +220,7 @@ Operators need control over how initial-access stage0 payloads are delivered. Th
 ---
 
 
-## 7. OPSEC Features and Extension System
+## 8. OPSEC Features and Extension System
 
 Beyond its communication and execution architecture, Phantom incorporates a range of OPSEC-focused capabilities designed to give operators greater control over execution behaviour, API interactions and operational workflows.
 
