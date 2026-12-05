@@ -270,7 +270,7 @@ Communication methods, execution models, payload construction and operational in
 
 At Hercules Suite, this is one of the principles guiding our development of Phantom.
 
-We're building an adversary emulation framework around configurable execution, extensible communication and developer-defined components, with the aim of giving authorised security teams greater control over how they approach engagements.
+We're building an **evasive adversary emulation framework** around configurable execution, extensible communication and developer-defined components, with the aim of giving authorised security teams greater control over how they approach engagements.
 
 Modern tradecraft requires the flexibility to put them into practice.
 
