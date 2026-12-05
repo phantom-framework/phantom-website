@@ -272,7 +272,7 @@ At Hercules Suite, this is one of the principles guiding our development of Phan
 
 We're building an adversary emulation framework around configurable execution, extensible communication and developer-defined components, with the aim of giving authorised security teams greater control over how they approach engagements.
 
-Modern tradecraft requires more than a collection of techniques. It requires the infrastructure and flexibility to put them into practice.
+Modern tradecraft requires the flexibility to put them into practice.
 
 
 ---
