@@ -260,6 +260,23 @@ The extension system supports:
 
 ---
 
+### Why Phantom C2?
+
+Different engagements introduce different constraints: endpoint controls, network segmentation, restricted egress, monitoring capabilities and infrastructure limitations. A workflow that works in one environment may be unsuitable in another.
+
+This is why flexibility matters.
+
+Communication methods, execution models, payload construction and operational infrastructure should not be rigid dependencies. They should be adaptable components that allow operators to make informed decisions based on the engagement.
+
+At Hercules Suite, this is one of the principles guiding our development of Phantom.
+
+We're building an adversary emulation framework around configurable execution, extensible communication and developer-defined components, with the aim of giving authorised security teams greater control over how they approach engagements.
+
+Modern tradecraft requires more than a collection of techniques. It requires the infrastructure and flexibility to put them into practice.
+
+
+---
+
 ## Request Access / Demo
 
 These are a tiny subset of the capabilities of the framework. Additional features are being developed and tested. These capabilities provide operators with additional control. 
