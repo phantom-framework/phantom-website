@@ -2,7 +2,7 @@
   {
     "slug": "inside-phantom",
     "title": "Inside Phantom: Serverless Architecture and Extensible Execution",
-    "excerpt": "An introduction to Phantom's extensible architecture, serverless deployment model, custom communication channels, bytecode execution and user-defined reflective loaders.",
+    "excerpt": "An in-depth look at Phantom's architecture, covering serverless deployment, communication channels, post-exploitation execution, RISC-V virtualisation, reflective loaders, OPSEC capabilities and developer extensibility through its SDKs and plugin system.",
     "category": "Engineering",
     "date": "2026-12-03",
     "readingTime": "10 min read",
