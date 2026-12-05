@@ -163,9 +163,53 @@ export default function Landing() {
           <div className="site-container"><Eyebrow number="05">Security & responsible use</Eyebrow><div className="grid md:grid-cols-2 gap-10 md:gap-20"><div><ShieldCheck className="h-8 w-8 text-primary mb-6" strokeWidth={1.25} /><h2 className="section-title">Built for Authorised Security Operations.</h2><p className="mt-6 text-[14px] text-muted-foreground leading-[1.85]">Phantom C2 is intended and sold for legitimate security testing and authorised red team engagements. {siteConfig.access.authorisedUseOnly && "Use only on systems you own or have explicit permission to assess."}</p>{siteConfig.access.approvalRequired && <p className="mt-5 border-l-2 border-primary pl-5 text-[13px] leading-[1.8]">Access is subject to appropriate vetting and approval. Unauthorised use is not permitted.</p>}</div><div><p className="text-[11px] font-mono uppercase text-muted-foreground mb-5">Policy & documentation / forthcoming</p>{["Access restrictions", "Customer verification", "Acceptable use", "Operator accountability", "Security documentation"].map(item => <div key={item} className="flex items-center justify-between gap-3 border-t border-border py-4"><span className="text-[13px]">{item}</span><span className="text-[10px] text-muted-foreground">Published</span></div>)}<p className="mt-4 text-[11px] text-muted-foreground leading-relaxed">Policy & Documentations.</p></div></div></div>
         </section>
 
-        <section id="hercules" className="section-space border-b border-border">
-          <div className="site-container"><Eyebrow number="06">The company behind Phantom</Eyebrow><div className="grid md:grid-cols-2 gap-10 md:gap-20"><div>{siteConfig.assets.herculesLogo && !herculesFailed ? <img src={siteConfig.assets.herculesLogo} alt="Hercules Suite" loading="lazy" className="mb-8 h-12 max-w-[220px] object-contain" onError={() => setHerculesFailed(true)} /> : <p className="mb-6 text-[12px] font-semibold uppercase text-muted-foreground">Hercules Suite</p>}<h2 className="section-title">Built by Hercules Suite.</h2></div><div><p className="text-[14px] text-muted-foreground leading-[1.85]">Hercules Suite is the cybersecurity technology company behind Phantom C2. Phantom is a distinct product within its portfolio, developed and maintained by Hercules Suite.</p><p className="mt-5 text-[14px] text-muted-foreground leading-[1.85]">Its mission: make advanced offensive and defensive security capabilities more accessible to legitimate practitioners, particularly across Africa and other underserved markets.</p><Button variant="link" className="mt-6 p-0 text-[13px] text-foreground" {...(siteConfig.herculesUrl ? { asChild: true } : { onClick: () => setPolicy("company") })}>{siteConfig.herculesUrl ? <a href={siteConfig.herculesUrl} target="_blank" rel="noreferrer">Hercules Suite</a> : <><span>About Hercules Suite</span></>}</Button></div></div></div>
-        </section>
+<section id="hercules" className="section-space border-b border-border">
+  <div className="site-container">
+    <Eyebrow number="06">The company behind Phantom</Eyebrow>
+    <div className="grid md:grid-cols-2 gap-10 md:gap-20">
+      <div>
+        {siteConfig.assets.herculesLogo && !herculesFailed ? (
+          <img
+            src={siteConfig.assets.herculesLogo}
+            alt="Hercules Suite"
+            loading="lazy"
+            className="mb-8 h-12 max-w-[220px] object-contain"
+            onError={() => setHerculesFailed(true)}
+          />
+        ) : (
+          <p className="mb-6 text-[12px] font-semibold uppercase text-muted-foreground">
+            Hercules Suite
+          </p>
+        )}
+        <h2 className="section-title">Built by Hercules Suite.</h2>
+      </div>
+
+      <div>
+        <p className="text-[14px] text-muted-foreground leading-[1.85]">
+          Hercules Suite is the cybersecurity technology company behind Phantom C2.
+          Phantom is a distinct product within its portfolio, developed and maintained
+          by Hercules Suite.
+        </p>
+
+        <p className="mt-5 text-[14px] text-muted-foreground leading-[1.85]">
+          Its mission: make advanced offensive and defensive security capabilities
+          more accessible to legitimate practitioners, particularly across Africa
+          and other underserved markets.
+        </p>
+
+        <a
+          href="https://app.herculessuite.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-foreground transition-colors hover:text-primary"
+        >
+          About Hercules Suite
+          <ArrowUpRight size={14} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
         <section id="request-access" className="section-space relative overflow-hidden hatch-band">
           <div className="site-container text-center relative"><p className="mb-6 text-[11px] font-mono text-primary uppercase">Independent technology. Legitimate purpose.</p><h2 className="section-title">Ready to Explore Phantom C2?</h2><p className="mx-auto mt-6 max-w-[520px] text-[14px] leading-[1.85] text-muted-foreground">Phantom C2 is available and sold exclusively to vetted organisations and security professionals conducting authorised security operations.</p><div className="mt-8"><AccessButton /></div><a href={`mailto:${siteConfig.contactEmail}`} className="mt-5 inline-block text-[12px] text-muted-foreground hover:text-foreground transition-colors">{siteConfig.contactEmail}</a></div>
