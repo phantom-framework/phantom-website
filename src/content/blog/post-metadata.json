@@ -8,5 +8,15 @@
     "readingTime": "10 min read",
     "coverImage": "/assets/blog/phantom-cover.png",
     "published": true
+  },
+  {
+    "slug": "bring-your-tradecraft",
+    "title": "Bring Your Tradecraft: Extending Phantom With Your Own Techniques",
+    "excerpt": "A look at how Phantom carries existing red team tradecraft into the framework, covering custom injection providers, inline execute hooks, seccomp-notify injection and Linux sleep masking.",
+    "category": "Tradecraft",
+    "date": "2026-12-06",
+    "readingTime": "5 min read",
+    "coverImage": "/assets/blog/phantom-cover2.png",
+    "published": true
   }
 ]
