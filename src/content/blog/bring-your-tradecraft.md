@@ -10,7 +10,29 @@ Phantom is built so it does. Its extension surfaces accept the techniques teams 
 
 ## 1. Custom Injection Providers
 
-Phantom's Eclipse agent ships with `spawn`, `explicit` and `inline` injection, each combining an allocation step with an execution step. A custom provider lets a team replace either step, or the whole technique, with its own BOF.
+Injection is a collection of techniques. Phantom's Eclipse agent already ships with several: CreateRemoteThread, EarlyBird, ThreadHijack, SectionMap and TimerCallback.
+
+Each technique is built from two decisions. The first is how memory is allocated:
+
+| Allocation techniques |
+|---|
+| VirtualAllocEx |
+| NtAllocateVirtualMemory |
+| SectionMap |
+| RWX allocation |
+
+The second is how execution begins:
+
+| Thread execution techniques |
+|---|
+| CreateRemoteThread |
+| NtCreateThreadEx |
+| Early Bird APC |
+| ThreadHijack |
+| TimerCallback |
+| RtlCreateUserThread |
+
+That covers most engagements. When a team has its own technique, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire technique with a BOF built in house.
 
 Providers are registered from a `.pfs` script. The agent is not rebuilt, and there is no separate manifest format.
 
