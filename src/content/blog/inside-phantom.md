@@ -120,7 +120,7 @@ Phantom's VM execution workflow is tied to the agent's tasking interface. The op
 
 When the operator submits the script, Phantom's teamserver handles the assembly process.
 
-The `.c` scripts is translated to small purpose-built assembly language and then compiled into the bytecode and associated data required by the VM runtime. The resulting task is delivered to the selected agent, where the built-in interpreter processes the instruction stream.
+The VM `.c` scripts is translated to small purpose-built assembly language (Operators can also write directly in the `.vms` assembly language if they chose) and then compiled into the bytecode and associated data required by the VM runtime. The resulting task is delivered to the selected agent, where the built-in interpreter processes the instruction stream.
 
 ![Execute bytecode](/assets/blog/risc-002.png)
 
