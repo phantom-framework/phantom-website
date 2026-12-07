@@ -96,8 +96,6 @@ Everything is controllable on a live agent:
 | `gate route.clear` / `gate route.list` | Clear or list the route table |
 | `gate load` / `gate unload` | Load or unload an operator sleepmask COFF |
 
-Hints such as `sleep`, `wfso`, `alloc`, `protect` and `loadlib` tell the sleepmask what kind of call it is about to handle. A COFF that does not export `sleep_mask` is rejected, and an unload waits for in-flight calls to drain before freeing the old mapping.
-
 Teams that already maintain a sleepmask can keep it, using our `phantom-sleepmask-sdk` which provides the C ABI, a shared `Gate.h`, and an example that exports `sleep_mask`. 
 
 ![phantom-sleepmask-sdk](/assets/blog/tradecraft/phantom-beacon-gate2.png)
@@ -107,6 +105,9 @@ The mask can call back into the agent for stack-spoofed execution and can still 
 ![BeaconGate showing gate state and routed API calls on a live Eclipse agent](/assets/blog/tradecraft/phantom-beacon-gate.png)
 
 The result is the same tradecraft continuity as the other surfaces: a technique the team already trusts stays in use, under Phantom's tasking and logging, without waiting for a framework release.
+
+> Beyond sleep masking: The gate is a general call router. A route can target any API the agent reaches. 
+
 
 ---
 
