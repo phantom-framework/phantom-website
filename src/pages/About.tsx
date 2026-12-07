@@ -14,31 +14,12 @@ function Eyebrow({ number, children }: { number: string; children: ReactNode }) 
   );
 }
 
-const reasons = [
-  {
-    title: "Access, not geography.",
-    desc: "Addressing the barriers faced by legitimate security teams in underserved markets.",
-  },
-  {
-    title: "Independently developed.",
-    desc: "Built by Hercules Suite, rather than depending on access to restricted commercial products.",
-  },
-  {
-    title: "A regional perspective.",
-    desc: "Developed with the needs of practitioners across Africa and the wider Global South in mind.",
-  },
-  {
-    title: "Professional by purpose.",
-    desc: "Intended for authorised security assessments, adversary emulation and red team engagements.",
-  },
-];
-
 export default function About() {
   const [herculesFailed, setHerculesFailed] = useState(false);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <a className="skip-link" href="#why-phantom">
+      <a className="skip-link" href="#security">
         Skip to content
       </a>
       <SiteHeader />
@@ -52,7 +33,7 @@ export default function About() {
               PHANTOM / ABOUT
             </p>
             <h1 className="hero-title max-w-[760px]">
-              Why Phantom.
+              About Phantom.
               <br />
               <span className="text-muted-foreground">
                 Built responsibly for authorised operations.
@@ -65,33 +46,9 @@ export default function About() {
           </div>
         </section>
 
-        <section id="why-phantom" className="section-space border-b border-border hatch-band">
-          <div className="site-container">
-            <Eyebrow number="01">Why Phantom</Eyebrow>
-            <h2 className="section-title max-w-[600px]">
-              Closing the Access Gap.
-              <br />
-              <span className="text-muted-foreground">Expanding Offensive Security.</span>
-            </h2>
-            <div className="mt-12 grid md:grid-cols-2 gap-x-16 gap-y-8">
-              {reasons.map((reason, i) => (
-                <div key={reason.title} className="border-t border-border pt-6 flex gap-5">
-                  <span className="text-[11px] font-mono text-primary mt-1">0{i + 1}</span>
-                  <div>
-                    <h3 className="text-[16px] mb-3">{reason.title}</h3>
-                    <p className="text-[13px] text-muted-foreground leading-[1.8] max-w-[400px]">
-                      {reason.desc}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="security" className="section-space border-b border-border">
           <div className="site-container">
-            <Eyebrow number="02">Security &amp; responsible use</Eyebrow>
+            <Eyebrow number="01">Security &amp; responsible use</Eyebrow>
             <div className="grid md:grid-cols-2 gap-10 md:gap-20">
               <div>
                 <ShieldCheck className="h-8 w-8 text-primary mb-6" strokeWidth={1.25} />
@@ -138,7 +95,7 @@ export default function About() {
 
         <section id="hercules" className="section-space border-b border-border">
           <div className="site-container">
-            <Eyebrow number="03">The company behind Phantom</Eyebrow>
+            <Eyebrow number="02">The company behind Phantom</Eyebrow>
             <div className="grid md:grid-cols-2 gap-10 md:gap-20">
               <div>
                 {siteConfig.assets.herculesLogo && !herculesFailed ? (
