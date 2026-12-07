@@ -1,4 +1,4 @@
-# Bring Your Tradecraft: Extending Phantom With Your Own Techniques
+# Bring Your Tradecraft: Injection, Execution Hooks and Memory Tradecraft.
 
 ## Introduction
 
@@ -10,7 +10,9 @@ With Phantom, the answer is yes. The framework ships with a complete toolset, th
 
 ---
 
-## 1. Custom Injection Providers
+## Windows 
+
+### 1. Custom Injection Providers
 
 Phantom's Eclipse agent ships with a working injection library. It covers the common full chains and the pieces used to build them. Teams can use it as it is, or extend it with techniques they have built themselves.
 
@@ -38,13 +40,18 @@ Some names appear in more than one layer because the same primitive can serve as
 
 When a team has a technique outside this set, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. 
 
-This keeps proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts.
+This keeps proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts. 
+
+A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows Eclipse shellcode. 
 
 ![A test-simple Custom injection provider registered and selected in Phantom](/assets/blog/tradecraft/phantom-custom-injection.png)
 
----
+The `test-simple` BOF is a deliberately simple injection provider to showcase the provider plumbing works end to end 
 
-## 2. Inline Execute Hooks
+![A test-simple Custom injection provider registered and selected in Phantom](/assets/blog/tradecraft/phantom-custom-injection2.png)
+
+
+### 2. Inline Execute Hooks
 
 Many teams maintain a BOF pipeline: a packer, a signer or a Crystal Palace style spec runner. Phantom's inline execute hook intercepts the raw bytes of an operator BOF before the task is queued and can return replacement bytes.
 
@@ -67,7 +74,9 @@ This lets a team keep its BOF pipeline instead of rebuilding it around a new fra
 
 ---
 
-## 3. Seccomp-Notify Injection on Linux
+## Linux
+
+### 3. Seccomp-Notify Injection on Linux
 
 Spectre, Phantom's Linux agent, supports shellcode injection through seccomp user notifications. The agent starts a target under a filter, then returns a shared object to the target's dynamic linker through `SECCOMP_IOCTL_NOTIF_ADDFD`.
 
@@ -75,13 +84,13 @@ The path avoids `ptrace`, `/proc/<pid>/mem` and `process_vm_writev`. The only ar
 
 Linux teams gain a modern injection primitive that leaves no file on disk and no suspended thread behind. It works on dynamically linked targets running a supported kernel, which covers most Linux services in production.
 
+As we can see from the demonstration below, we got a callback by injecting a Linux implant shellcode into a target `/usr/bin/id`
+
 ![Seccomp-notify injection from the Spectre agent](/assets/blog/tradecraft/phantom-seccomp-inject.png)
 
 > The technique is based on Outflank's [seccomp-notify-injection](https://github.com/outflanknl/seccomp-notify-injection).
 
----
-
-## 4. Linux Sleep Masking
+### 4. Linux Sleep Masking
 
 An agent that sleeps in the clear leaves its code and strings open to memory scanners for the entire sleep window. Our Windows agent offers multiple sleepmasking algorithms. In order to improve Linux evasion tradecraft, our Linux agent - Spectre masks itself also on every sleep.
 
@@ -101,7 +110,7 @@ Phantom is built for teams that want a capable framework without leaving their t
 
 ## Request Access / Demo
 
-Phantom is available under pre-release to vetted security professionals and teams. Access is subject to application, review and approval.
+Phantom is available under pre-release to vetted security professionals and teams. Access is subject to application, review and approval. Contact `phantom@herculessuite.io`
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*

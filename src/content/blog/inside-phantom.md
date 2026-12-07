@@ -281,7 +281,7 @@ Modern tradecraft requires the flexibility to put them into practice.
 
 These are a tiny subset of the capabilities of the framework. Additional features are being developed and tested. These capabilities provide operators with additional control. 
 
-After months in alpha testing, Phantom is currently available under **Pre-Release**. Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval.
+After months in alpha testing, Phantom is currently available under **Pre-Release**. Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval. Contact `phantom@herculessuite.io`
 
 
 **Phantom by Hercules Suite**  
