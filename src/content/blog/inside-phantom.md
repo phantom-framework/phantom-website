@@ -105,7 +105,7 @@ Rather than requiring the operator to deliver a compiled object file for every o
 
 ```
     Operator               Teamserver              Target
-  .vms source    ──>   bytecode (code+data)  ──>  execution
+  .c/.vms source    ──>   bytecode (code+data)  ──>  execution
 ```
 
 The VM gives operators an execution layer that EDR cannot signature. The VM execution model is designed around a single principle: bytecode is data, not code. The interpreter never allocates executable memory for VM scripts. Instead, a loop reads opcode bytes from a data buffer and dispatches operations inline. This has evasion benefits at every layer of the detection stack.
@@ -120,7 +120,7 @@ Phantom's VM execution workflow is tied to the agent's tasking interface. The op
 
 When the operator submits the script, Phantom's teamserver handles the assembly process.
 
-The `.vms` source is translated into the bytecode and associated data required by the VM runtime. The resulting task is delivered to the selected agent, where the built-in interpreter processes the instruction stream.
+The `.c` scripts is translated to small purpose-built assembly language and then compiled into the bytecode and associated data required by the VM runtime. The resulting task is delivered to the selected agent, where the built-in interpreter processes the instruction stream.
 
 ![Execute bytecode](/assets/blog/risc-002.png)
 
