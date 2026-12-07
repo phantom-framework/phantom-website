@@ -6,7 +6,7 @@ Red teams earn their edge over time. Custom BOFs, injection chains, BOF pipeline
 
 Teams arriving from Cobalt Strike or another framework ask the same question first: can we keep what we already built?
 
-With Phantom, the answer is yes. The framework ships with a complete toolset, then opens the same surfaces so teams can add their own techniques and keep Phantom's tasking, logging and cleanup around them. Four of those surfaces follow.
+With Phantom, the answer is yes. The framework ships with a complete toolset, then opens the same surfaces so teams can add their own techniques and keep Phantom's tasking, logging and cleanup around them. Five of those surfaces follow.
 
 ---
 
@@ -72,11 +72,42 @@ This lets a team keep its BOF pipeline instead of rebuilding it around a new fra
 
 ![BOF after the inline execute transform](/assets/blog/tradecraft/phantom-beacon-inline-exec-transform1.png)
 
+### 3. BeaconGate: Operator-Controlled Call Routing
+
+Built-in sleep masks protect the agent while it sleeps, but many teams already maintain their own sleepmask or want control over how specific API calls behave during that window. BeaconGate is an in-agent call router that makes that possible without forking the agent.
+
+Every Windows API call made through Eclipse's call path passes through one gate before it executes. When an API is routed, the agent packages the call and hands it to a resident sleepmask COFF supplied by the operator. The sleepmask can execute the call through the agent's existing stack-spoofing and indirect-syscall machinery, apply its own logic, or decline and let the call follow the configured fail mode. Unrouted calls are untouched.
+
+Routes are keyed to the resolved export and, where present, the syscall instruction, so a call made through either address is intercepted. Gate state lives on a private heap outside image and heap encryption, and the resident sleepmask gets its own stomp slot, so loading it does not disturb BOF execution.
+
+Everything is controllable on a live agent:
+
+| Command | Purpose |
+|---|---|
+| `gate info` | Show gate state, route count and sleepmask status |
+| `gate enable on\|off` | Turn call routing on or off |
+| `gate sleep builtin\|operator` | Use the built-in masks or the operator sleepmask |
+| `gate fail open\|closed` | Run unhandled calls normally, or return zero |
+| `gate serialize on\|off` | Serialize routed calls through the gate lock |
+| `gate route.add <module!api> [hint]` | Route an API through the sleepmask |
+| `gate route.remove <module!api>` | Remove a route |
+| `gate route.clear` / `gate route.list` | Clear or list the route table |
+| `gate load` / `gate unload` | Load or unload an operator sleepmask COFF |
+
+Hints such as `sleep`, `wfso`, `alloc`, `protect` and `loadlib` tell the sleepmask what kind of call it is about to handle. A COFF that does not export `sleep_mask` is rejected, and an unload waits for in-flight calls to drain before freeing the old mapping.
+
+Teams that already maintain a sleepmask can keep it. The separate `phantom-sleepmask-sdk` provides the plain-C ABI, a shared `Gate.h`, and an example that exports `sleep_mask`. The mask can call back into the agent for stack-spoofed execution and can still reach the built-in Timer, Ekko, Zilean and Foliage techniques when it needs them.
+
+<!-- Screenshot placeholder: replace with a capture of `gate info` and `gate route.list` on a live agent -->
+![BeaconGate showing gate state and routed API calls on a live Eclipse agent](/assets/blog/tradecraft/phantom-beacon-gate.png)
+
+The result is the same tradecraft continuity as the other surfaces: a technique the team already trusts stays in use, under Phantom's tasking and logging, without waiting for a framework release.
+
 ---
 
 ## Linux
 
-### 3. Seccomp-Notify Injection on Linux
+### 4. Seccomp-Notify Injection on Linux
 
 Spectre, Phantom's Linux agent, supports shellcode injection through seccomp user notifications. The agent starts a target under a filter, then returns a shared object to the target's dynamic linker through `SECCOMP_IOCTL_NOTIF_ADDFD`.
 
@@ -90,7 +121,7 @@ As we can see from the demonstration below, we got a callback by injecting a Lin
 
 > The technique is based on Outflank's [seccomp-notify-injection](https://github.com/outflanknl/seccomp-notify-injection).
 
-### 4. Linux Sleep Masking
+### 5. Linux Sleep Masking
 
 An agent that sleeps in the clear leaves its code and strings open to memory scanners for the entire sleep window. Our Windows agent offers multiple sleepmasking algorithms. In order to improve Linux evasion tradecraft, our Linux agent - Spectre masks itself also on every sleep.
 
@@ -102,7 +133,7 @@ With Spectre's `mask_beacon` enabled, the agent encrypts its executable image an
 
 ## Why This Matters
 
-For a team evaluating a move, that continuity lowers the cost of switching. Existing injection BOFs, BOF pipelines and Linux tradecraft remain in use, and every action stays visible in task history.
+For a team evaluating a move, that continuity lowers the cost of switching. Existing injection BOFs, BOF pipelines, custom sleepmasks and Linux tradecraft remain in use, and every action stays visible in task history.
 
 Phantom is built for teams that want a capable framework without leaving their tradecraft behind.
 

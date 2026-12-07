@@ -12,10 +12,10 @@
   {
     "slug": "bring-your-tradecraft",
     "title": "Bring Your Tradecraft: Injection, Execution Hooks and Memory Tradecraft",
-    "excerpt": "How Phantom lets red teams keep their existing injection, BOF pipeline and Linux tradecraft while adopting a modern adversary emulation framework.",
+    "excerpt": "How Phantom lets red teams keep their existing injection, BOF pipeline, custom sleep masks and Linux tradecraft while adopting a modern adversary emulation framework.",
     "category": "Tradecraft",
     "date": "2026-12-06",
-    "readingTime": "5 min read",
+    "readingTime": "6 min read",
     "coverImage": "/assets/blog/tradecraft/phantom-tradecraft-cover.jpg",
     "published": true
   }
