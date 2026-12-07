@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { BlogHeader } from "@/components/blog/BlogHeader";
+import { SiteHeader } from "@/components/SiteHeader";
 import { blogPosts, formatBlogDate } from "@/lib/blog";
 
 export default function Blog() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <BlogHeader />
+      <SiteHeader />
 
       <main className="pt-[72px]">
         <section className="relative overflow-hidden border-b border-border">

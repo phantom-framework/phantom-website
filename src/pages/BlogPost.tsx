@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
-import { BlogHeader } from "@/components/blog/BlogHeader";
+import { SiteHeader } from "@/components/SiteHeader";
 import { formatBlogDate, getBlogPost } from "@/lib/blog";
 
 export default function BlogPost() {
@@ -34,7 +34,7 @@ export default function BlogPost() {
   if (!post) {
     return (
       <div className="min-h-screen bg-background text-foreground">
-        <BlogHeader />
+        <SiteHeader />
 
         <main className="site-container pt-40 pb-24">
           <p className="text-[11px] font-mono uppercase text-primary mb-5">
@@ -58,7 +58,7 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <BlogHeader />
+      <SiteHeader />
 
       <main className="pt-[72px]">
         <article>

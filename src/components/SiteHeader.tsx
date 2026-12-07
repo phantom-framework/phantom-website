@@ -5,15 +5,12 @@ import { Button } from "@/components/ui/button";
 import { PhantomBrand } from "@/components/PhantomBrand";
 import { accessRequestHref } from "@/lib/site-config";
 
-const links = [
+const anchors = [
   { label: "Overview", href: "/#overview" },
   { label: "Comparison", href: "/#comparison" },
-  { label: "Why Phantom", href: "/#why-phantom" },
-  { label: "Security", href: "/#security" },
-  { label: "About Hercules", href: "/#hercules" },
 ];
 
-export function BlogHeader() {
+export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -27,7 +24,7 @@ export function BlogHeader() {
           aria-label="Main navigation"
           className="hidden lg:flex items-center gap-6"
         >
-          {links.map((item) => (
+          {anchors.map((item) => (
             <Button
               key={item.label}
               asChild
@@ -37,6 +34,14 @@ export function BlogHeader() {
               <a href={item.href}>{item.label}</a>
             </Button>
           ))}
+
+          <Button
+            asChild
+            variant="link"
+            className="p-0 h-auto text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"
+          >
+            <Link to="/about">About</Link>
+          </Button>
 
           <Button
             asChild
@@ -65,7 +70,7 @@ export function BlogHeader() {
             size="icon"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
-            aria-controls="blog-mobile-navigation"
+            aria-controls="site-mobile-navigation"
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <X /> : <Menu />}
@@ -75,11 +80,11 @@ export function BlogHeader() {
 
       {menuOpen && (
         <nav
-          id="blog-mobile-navigation"
+          id="site-mobile-navigation"
           aria-label="Mobile navigation"
           className="lg:hidden border-t border-border site-container py-4 flex flex-col gap-1"
         >
-          {links.map((item) => (
+          {anchors.map((item) => (
             <Button
               key={item.label}
               asChild
@@ -90,6 +95,15 @@ export function BlogHeader() {
               <a href={item.href}>{item.label}</a>
             </Button>
           ))}
+
+          <Button
+            asChild
+            variant="ghost"
+            className="justify-start"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Link to="/about">About</Link>
+          </Button>
 
           <Button
             asChild
