@@ -2,11 +2,9 @@
 
 ## Introduction
 
-Red teams earn their edge over time. Custom BOFs, injection chains, BOF pipelines, loaders and Linux playbooks become part of how a team operates. Moving to a new framework puts that investment at risk.
+Red teams earn their edge over time. Custom BOFs, injection chains, BOF pipelines, loaders and Linux playbooks become part of how a team operates. Moving to a new framework can put that investment at risk. Any teamm arriving from Cobalt Strike or another framework would ask the same question: can we keep what we already built?
 
-Teams arriving from Cobalt Strike or another framework ask the same question first: can we keep what we already built?
-
-With Phantom, the answer is yes. The framework ships with a complete toolset, then opens the same surfaces so teams can add their own techniques and keep Phantom's tasking, logging and cleanup around them. Five of those surfaces follow.
+With Phantom, the answer is yes! The framework ships with a complete toolset, then opens the same surfaces so teams can add their own techniques and keep Phantom's tasking, logging and cleanup around them. Five of those surfaces follow.
 
 ---
 
