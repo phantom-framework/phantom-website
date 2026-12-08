@@ -53,6 +53,8 @@ Many teams maintain a BOF pipeline: a packer, a signer or a Crystal Palace style
 
 The hook is installed from a script. It receives the object file as supplied, plus the packed arguments. It may pass a BOF through, rewrite it inline, or send it to an external transformer over JSON on stdin and stdout.
 
+> BOF Cocktails was a concept created by [Rasta Mouse](https://rastamouse.me/bof-cocktails/) before the Cobalt Strike team introduced the `BEACON_INLINE_EXECUTE` hook
+
 | Path | Use |
 |---|---|
 | Inline function | Small rewrites and per-agent routing |
@@ -65,6 +67,8 @@ This is likened and adapted from Cobalt Strike hooks like `BEACON_INLINE_EXECUTE
 This lets a team keep its BOF pipeline instead of rebuilding it around a new framework.
 
 ![BOF before the inline execute transform](/assets/blog/tradecraft/phantom-beacon-inline-exec-transform0.png)
+
+We can track the execution path in the logs:
 
 ![BOF after the inline execute transform](/assets/blog/tradecraft/phantom-beacon-inline-exec-transform1.png)
 
