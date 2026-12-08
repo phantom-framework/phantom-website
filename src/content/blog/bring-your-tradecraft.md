@@ -53,7 +53,7 @@ Many teams maintain a BOF pipeline: a packer, a signer or a Crystal Palace style
 
 The hook is installed from a script. It receives the object file as supplied, plus the packed arguments. It may pass a BOF through, rewrite it inline, or send it to an external transformer over JSON on stdin and stdout.
 
-> BOF Cocktails was a concept created by [Rasta Mouse](https://rastamouse.me/bof-cocktails/) before the Cobalt Strike team introduced the `BEACON_INLINE_EXECUTE` hook
+> BOF Cocktails was a workaround concept created by [Rasta Mouse](https://rastamouse.me/bof-cocktails/) before the Cobalt Strike team introduced its `BEACON_INLINE_EXECUTE` hook
 
 | Path | Use |
 |---|---|
