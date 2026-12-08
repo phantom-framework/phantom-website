@@ -36,11 +36,9 @@ Every injection is a chain of two decisions: how memory is allocated in the targ
 
 Some names appear in more than one layer because the same primitive can serve as a complete technique or as one step inside another.
 
-When a team has a technique outside this set, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. 
+When a team has a technique outside this set, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. This keeps your proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts. 
 
-This keeps proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts. 
-
-A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows Eclipse shellcode and a dotnet fork-and-run injection. The `.pfs` extension script is loaded on the teamserver to register the new custom provider, then the operator parsed `--provider test-simple` flag to the `postex` command to override the default injection methods in favor of the `test-simple` injection BOF. 
+A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows shellcode. The extension script is loaded on the teamserver to register the new custom provider, then the operator parsed `--provider test-simple` flag to the `postex` command to override the default injection methods in favor of the `test-simple` injection BOF. 
 
 ![A test-simple Custom injection provider registered and selected in Phantom for Eclipse shellcode injection](/assets/blog/tradecraft/phantom-custom-injection.png)
 
@@ -49,7 +47,7 @@ The `test-simple` BOF is a deliberately simple injection provider to showcase th
 
 ### 2. Inline Execute Hooks (BOF Cocktails)
 
-Many teams maintain a BOF pipeline: a packer, a signer or a Crystal Palace style spec runner. Phantom's inline execute hook intercepts the raw bytes of an operator BOF before the task is queued and can return replacement bytes.
+Many teams maintain a BOF pipeline: e.g a Crystal Palace spec runner. Phantom's inline execute hook intercepts the raw bytes of an operator BOF before the task is queued and can return replacement bytes.
 
 The hook is installed from a script. It receives the object file as supplied, plus the packed arguments. It may pass a BOF through, rewrite it inline, or send it to an external transformer over JSON on stdin and stdout.
 
@@ -60,13 +58,15 @@ The hook is installed from a script. It receives the object file as supplied, pl
 | Inline function | Small rewrites and per-agent routing |
 | External transformer | Existing build tooling and spec runners |
 
-Every transformed task records an input hash and an output hash, and the hook label appears in the task log. The pipeline stays visible in task history.
-
-This is likened and adapted from Cobalt Strike hooks like `BEACON_INLINE_EXECUTE` which maps to Phantom's inline hook, while `PROCESS_INJECT_SPAWN` and `PROCESS_INJECT_EXPLICIT` map to Phantom's injection hooks. 
+This is likened to and adapted from Cobalt Strike hooks like `BEACON_INLINE_EXECUTE` which maps to Phantom's inline hook, while `PROCESS_INJECT_SPAWN` and `PROCESS_INJECT_EXPLICIT` map to Phantom's injection hooks. 
 
 This lets a team keep its BOF pipeline instead of rebuilding it around a new framework.
 
-![BOF before the inline execute transform](/assets/blog/tradecraft/phantom-beacon-inline-exec-transform0.png)
+For a demonstration, we installed a hook via an extension script that explicitly only rewrites a `whoami.x64.o` and lets other BOFs pass through: It does this by parsing the BOF to a `transformer.py`.
+
+![BOF inline execution](/assets/blog/tradecraft/phantom-beacon-inline-exec-transform0.png)
+
+![BOF inline transformer](/assets/blog/tradecraft/phantom-beacon-inline-exec-transform2.png)
 
 We can track the execution path in the logs:
 
