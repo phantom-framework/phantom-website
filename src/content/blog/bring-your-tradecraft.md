@@ -40,13 +40,11 @@ When a team has a technique outside this set, a custom provider gives complete f
 
 This keeps proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts. 
 
-A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows Eclipse shellcode. 
+A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows Eclipse shellcode and a dotnet fork-and-run injection. The `.pfs` extension script is loaded on the teamserver to register the new custom provider, then the operator parsed `--provider test-simple` flag to the `postex` command to override the default injection methods in favor of the `test-simple` injection BOF. 
 
-![A test-simple Custom injection provider registered and selected in Phantom](/assets/blog/tradecraft/phantom-custom-injection.png)
+![A test-simple Custom injection provider registered and selected in Phantom for Eclipse shellcode injection](/assets/blog/tradecraft/phantom-custom-injection.png)
 
 The `test-simple` BOF is a deliberately simple injection provider to showcase the provider plumbing works end to end and to also help teams adapt their existing tooling  with mininal effort
-
-![A test-simple Custom injection provider registered and selected in Phantom](/assets/blog/tradecraft/phantom-custom-injection2.png)
 
 
 ### 2. Inline Execute Hooks
