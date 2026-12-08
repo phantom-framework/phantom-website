@@ -148,7 +148,7 @@ With Spectre's `mask_beacon` enabled, the agent encrypts its executable image an
 
 ## Why This Matters
 
-For a team evaluating a move, that continuity lowers the cost of switching. Existing injection BOFs, BOF pipelines, custom sleepmasks and Linux tradecraft remain in use, and every action stays visible in task history.
+For a team evaluating a move, that continuity lowers the cost of switching. Existing injection BOFs, BOF pipelines, custom sleepmasks and Linux tradecraft remain in use.
 
 Phantom is built for teams that want a capable framework without leaving their tradecraft behind.
 
