@@ -74,9 +74,9 @@ Built-in sleep masks protect the agent while it sleeps, but many teams already m
 
 Every Windows API call made through Eclipse's call path passes through one gate before it executes. When an API is routed, the agent packages the call and hands it to a resident sleepmask COFF supplied by the operator. The sleepmask can execute the call through the agent's existing stack-spoofing and indirect-syscall machinery, apply its own logic, or decline and let the call follow the configured fail mode. Unrouted calls are untouched.
 
-The handler is not limited to sleep: it runs for any routed call, whether or not the agent is sleeping. The same mechanism can customize allocation, memory protection, module loading, crypto or thread creation.
+The handler is not limited to sleep: it runs for any routed call, whether or not the agent is sleeping. The mechanism can customize allocation, memory protection, module loading, crypto or thread creation.
 
-Routes are keyed to the resolved export and, where present, the syscall instruction, so a call made through either address is intercepted. Gate state lives on a private heap outside image and heap encryption, and the resident sleepmask gets its own stomp slot, so loading it does not disturb BOF execution.
+> Inspired by Cobalt Strike BeaconGate introduced in [4.10](https://www.cobaltstrike.com/blog/cobalt-strike-410-through-the-beacongate)
 
 Everything is controllable on a live agent:
 
