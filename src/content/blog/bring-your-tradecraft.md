@@ -78,7 +78,7 @@ The handler is not limited to sleep: it runs for any routed call, whether or not
 
 > Inspired by Cobalt Strike BeaconGate introduced in [4.10](https://www.cobaltstrike.com/blog/cobalt-strike-410-through-the-beacongate)
 
-Everything is controllable on a live agent:
+Everything is configurated at payload generation's evasion profile and also controllable on a live agent:
 
 | Command | Purpose |
 |---|---|
