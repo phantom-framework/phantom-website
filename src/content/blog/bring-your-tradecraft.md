@@ -18,18 +18,25 @@ Every injection is a chain of 3 decisions: how memory is allocated in the target
 
 | Layer | Technique | What it does |
 |---|---|---|
-| Full chain | CreateRemoteThread | Allocates memory, writes the payload and starts a new thread in the target. |
-| Full chain | EarlyBird | Starts a suspended process, places the payload, queues an APC and resumes it. |
-| Full chain | ThreadHijack | Redirects an existing thread to the payload. |
-| Full chain | SectionMap | Maps a section into the target and executes from that view. |
-| Full chain | TimerCallback | Runs the payload through a Windows timer queue callback. |
+| Fullchain | CreateRemoteThread | Allocates memory, writes the payload and starts a new thread in the target. |
+| Fullchain | EarlyBird | Starts a suspended process, places the payload, queues APC and resumes it. |
+| Fullchain | ThreadHijack | Redirects an existing thread to the payload. |
+| Fullchain | SectionMap | Maps a section into the target and executes from that view. |
+| Fullchain | TimerCallback | Runs the payload through a Windows timer queue callback. |
+
+
+| Layer | Technique | What it does |
+|---|---|---|
 | Allocation | VirtualAllocEx | Standard Win32 remote allocation. |
 | Allocation | NtAllocateVirtualMemory | Native allocation call for lower-level execution chains. |
 | Allocation | SectionMap | Allocates through a shared section instead of a private region. |
 | Allocation | RWX allocation | Allocates one region with read, write and execute rights. |
+
+| Layer | Technique | What it does |
+|---|---|---|
 | Execution | CreateRemoteThread | Starts a new thread through the Win32 API. |
 | Execution | NtCreateThreadEx | Native thread creation with more control over flags. |
-| Execution | Early Bird APC | Queues an APC to a thread before the process entry point runs. |
+| Execution | EarlyBirdAPC | Queues an APC to a thread before the process entry point runs. |
 | Execution | ThreadHijack | Reuses an existing thread instead of creating one. |
 | Execution | TimerCallback | Runs the payload through a timer queue callback. |
 | Execution | RtlCreateUserThread | Creates a thread through an ntdll helper. |
