@@ -14,7 +14,7 @@ With Phantom, the answer is yes! The framework ships with a complete toolset, th
 
 Phantom's Eclipse agent ships with a working injection library. It covers the common full chains and the pieces used to build them. Teams can use it as it is, or extend it with techniques they have built themselves.
 
-Every injection is a chain of two decisions: how memory is allocated in the target, and how execution starts. The library exposes both layers, so operators can assemble combinations for each engagement.
+Every injection is a chain of 3 decisions: how memory is allocated in the target, how its written into and how execution starts. The library exposes all layers, so operators can assemble combinations for each engagement.
 
 | Layer | Technique | What it does |
 |---|---|---|
@@ -34,15 +34,17 @@ Every injection is a chain of two decisions: how memory is allocated in the targ
 | Execution | TimerCallback | Runs the payload through a timer queue callback. |
 | Execution | RtlCreateUserThread | Creates a thread through an ntdll helper. |
 
-Some names appear in more than one layer because the same primitive can serve as a complete technique or as one step inside another.
+Some names appear in more than one layer because the same primitive can serve as a complete technique or as one step inside another. 
 
-When a team has a technique outside this set, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. This keeps your proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts. 
+Injection techniques can be registered during payload generation, or configured at runtime. 
 
-A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows shellcode. The extension script is loaded on the teamserver to register the new custom provider, then the operator parsed `--provider test-simple` flag to the `postex` command to override the default injection methods in favor of the `test-simple` injection BOF. 
+When a team has a technique outside this set, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. This keeps your proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts.  
+
+A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows shellcode. The extension script is loaded on the teamserver (Phantom Scripting Engine) to register the new custom provider, then the operator parsed `--provider test-simple` flag to the `postex` command to override the default injection methods in favor of the `test-simple` injection BOF. This can be used for any injection operations like shellcode injection, .NET explicit/fork-and-run injection. 
 
 ![A test-simple Custom injection provider registered and selected in Phantom for Eclipse shellcode injection](/assets/blog/tradecraft/phantom-custom-injection.png)
 
-The `test-simple` BOF is a deliberately simple injection provider to showcase the provider plumbing works end to end and to also help teams adapt their existing tooling  with mininal effort
+The `test-simple` BOF is a deliberately simple injection provider to showcase the provider plumbing works end to end and to also help teams adapt their existing tooling with mininal effort
 
 
 ### 2. Inline Execute Hooks (BOF Cocktails)
