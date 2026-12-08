@@ -115,9 +115,9 @@ The result is the same tradecraft continuity as the other surfaces: a technique 
 
 Spectre, Phantom's Linux agent, supports shellcode injection through seccomp user notifications. The agent starts a target under a filter, then returns a shared object to the target's dynamic linker through `SECCOMP_IOCTL_NOTIF_ADDFD`.
 
-The path avoids `ptrace`, `/proc/<pid>/mem` and `process_vm_writev`. The only artifact in the target is an anonymous `memfd`, and the shellcode arrives through an inherited file descriptor. The loader runs the payload inside the target before its main function.
+The path avoids `ptrace`, `/proc/<pid>/mem` and `process_vm_writev`. The shellcode arrives through an inherited file descriptor. The loader runs the payload inside the target before its main function.
 
-Linux teams gain a modern injection primitive that leaves no file on disk and no suspended thread behind. It works on dynamically linked targets running a supported kernel, which covers most Linux services in production.
+Linux playbook gain a modern injection primitive that leaves no file on disk and no suspended thread behind. It works on dynamically linked targets running a supported kernel, which covers most Linux services in production.
 
 As we can see from the demonstration below, we got a callback by injecting a Linux implant shellcode into a target `/usr/bin/id`
 
