@@ -47,7 +47,7 @@ A demonstrated example here, used an example `test-simple` BOF provider to perfo
 The `test-simple` BOF is a deliberately simple injection provider to showcase the provider plumbing works end to end and to also help teams adapt their existing tooling  with mininal effort
 
 
-### 2. Inline Execute Hooks
+### 2. Inline Execute Hooks (BOF Cocktails)
 
 Many teams maintain a BOF pipeline: a packer, a signer or a Crystal Palace style spec runner. Phantom's inline execute hook intercepts the raw bytes of an operator BOF before the task is queued and can return replacement bytes.
 
