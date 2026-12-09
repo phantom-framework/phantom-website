@@ -177,9 +177,9 @@ const comparisons = [
     ],
   },
   {
-    capability: "BOF EXECUTION",
+    capability: "BOF & BOF-PE EXECUTION",
     phantom: [
-      "Windows: COFF loader with full Beacon API compatibility and Async execution.",
+      "Windows: COFF & BOF-PE loader with full Beacon API compatibility and Async execution.",
       "Linux: ELF64 loader with broad libc symbol resolution.",
       "BOF API calls are routed through the agent's evasion layer.",
     ],
