@@ -15,11 +15,6 @@ const productImages = [
     label: "Centralised Operations Dashboard with Dock Layout selection",
   },
   {
-    src: siteConfig.assets.dashboardOverview || "/assets/product/phantom-dashboard.png",
-    alt: "Phantom C2 dashboard overview",
-    label: "Multi-Pivot Chains",
-  },
-  {
     src: "/assets/product/phantom-udc2-channel2.png",
     alt: "User-Defined C2 Channel implementation",
     label: "Extensible User-Defined C2 Channels: Implement custom communication channels using operator-developed COFF objects on Windows or ELF objects on Linux, built against Phantom's User-Defined C2 ABI.",
