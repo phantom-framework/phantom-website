@@ -83,7 +83,7 @@ We can track the execution path in the logs:
 
 ### 3. BeaconGate: Operator-Controlled Call Routing
 
-Built-in sleep masks protect the agent while it sleeps, but many teams already maintain their own sleepmask or want control over how specific API calls execute. BeaconGate is an in-agent call router that makes that possible without forking the agent.
+Built-in sleep masks protect the agent while it sleeps, but many teams already maintain their own sleepmask or want control over how specific API calls execute. BeaconGate is an in-agent call router that makes that possible.
 
 Every Windows API call made through Eclipse's call path passes through one gate before it executes. When an API is routed, the agent packages the call and hands it to a resident sleepmask COFF supplied by the operator. The sleepmask can execute the call through the agent's existing stack-spoofing and indirect-syscall machinery, apply its own logic, or decline and let the call follow the configured fail mode. Unrouted calls are untouched.
 
