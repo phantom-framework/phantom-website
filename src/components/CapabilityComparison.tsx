@@ -128,11 +128,11 @@ const comparisons = [
   {
     capability: "STACK SPOOFING",
     phantom: [
-      "Full call stack frame forgery that presents a clean, legitimate-looking call chain.",
-      "Applied to every API call, not just sleep.",
+      "Experimental CET-Compliant Stack Spoofing, BYOUD and Synthetic stack frame forgery that presents a clean, legitimate-looking call chain.",
+      "Applied to every API call.",
     ],
     other: [
-      "Stack spoofing is often limited to sleep calls or a narrow set of APIs, leaving other calls exposed to stack-walking detections.",
+      "Non-CET Compliant and Stack spoofing is often limited to sleep calls or a narrow set of APIs, leaving other calls exposed to stack-walking detections.",
     ],
   },
   {
