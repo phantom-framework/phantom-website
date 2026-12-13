@@ -1,5 +1,15 @@
 [
   {
+    "slug": "beyond-execution-pipeline",
+    "title": "Beyond the Execution Pipeline: New Capabilities in Phantom",
+    "excerpt": "A technical look at Phantom's latest execution controls: BeaconGate frame profiles, the resident RV64 VM interpreter, BOF-PE loading, configurable module stomping, the Rules of Engagement engine and CET-compliant stack spoofing.",
+    "category": "Engineering",
+    "date": "2026-12-13",
+    "readingTime": "14 min read",
+    "coverImage": "/assets/blog/capabilities/beyond-execution-pipeline.jpeg",
+    "published": true
+  },
+  {
     "slug": "inside-phantom",
     "title": "Inside Phantom: Serverless Architecture and Extensible Execution",
     "excerpt": "An in-depth look at Phantom's architecture, covering serverless deployment, communication channels, post-exploitation execution, RISC-V virtualisation, reflective loaders, OPSEC capabilities and developer extensibility through its SDKs and plugin system.",
