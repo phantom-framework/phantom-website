@@ -2,11 +2,11 @@
 
 ## Introduction
 
-Earlier articles covered Phantom's serverless architecture and the ways teams can keep existing tradecraft. This article covers the execution layer of the v0.1 release: the changes made to call routing, the RISC-V virtual machine, BOF loading, memory stomping policy, engagement controls and stack spoofing on CET-enabled hosts.
+Earlier articles covered pre-release tested Phantom's serverless architecture and the ways teams can keep existing tradecraft. This article covers the execution layer of the **v0.1 stable release**: the changes made to call routing, the RISC-V virtual machine, BOF loading, memory stomping policy, engagement controls and stack spoofing on CET-enabled hosts.
 
 The common thread is control. Each capability gives the operator a documented setting or command, applies at runtime where possible, and has defined fallback behaviour when a host or configuration does not support it. The sections below explain what each feature does, how it is configured, and where its limits are.
 
-> Phantom has marked the end of its pre-release phase and moved into a v0.1 release. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
+> Phantom has marked the end of its pre-release phase and moved into a **v0.1 stable release**. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
 ---
 
