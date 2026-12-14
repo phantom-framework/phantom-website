@@ -1,10 +1,12 @@
-# Beyond the Execution Pipeline: New Capabilities in Phantom
+# Beyond the Execution Pipeline: Capabilities in Phantom v0.1
 
 ## Introduction
 
-Earlier articles covered Phantom's serverless architecture and the ways teams can keep existing tradecraft. This article covers the execution layer itself: the changes made to call routing, the RISC-V virtual machine, BOF loading, memory stomping policy, engagement controls and stack spoofing on CET-enabled hosts.
+Earlier articles covered Phantom's serverless architecture and the ways teams can keep existing tradecraft. This article covers the execution layer of the v0.1 release: the changes made to call routing, the RISC-V virtual machine, BOF loading, memory stomping policy, engagement controls and stack spoofing on CET-enabled hosts.
 
 The common thread is control. Each capability gives the operator a documented setting or command, applies at runtime where possible, and has defined fallback behaviour when a host or configuration does not support it. The sections below explain what each feature does, how it is configured, and where its limits are.
+
+> Phantom has marked the end of its pre-release phase and moved into a v0.1 release. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
 ---
 
@@ -12,28 +14,22 @@ The common thread is control. Each capability gives the operator a documented se
 
 BeaconGate routes selected API calls through a resident COFF module supplied by the operator. The module is commonly called a sleepmask because sleep obfuscation was its first use, but the handler runs for any routed call, whether the agent is sleeping or awake.
 
-Every spoofed call previously used one synthetic stack:
+In situations whereby the frames of a synthtic stack were fixed for every call, on every host. That is a weakness when a target process starts its threads through a different function, or when the same chain appears across unrelated processes. A fixed chain is also easy to compare across samples.
 
-```text
-NULL -> ntdll!RtlUserThreadStart+0x21 -> kernel32!BaseThreadInitThunk+0x14 -> gadget
-```
-
-Only the innermost gadget was randomized. The outer frames were fixed for every call, on every host. That is a weakness when a target process starts its threads through a different function, or when the same chain appears across unrelated processes. A fixed chain is also easy to compare across samples.
-
-BeaconGate now supports two independent ways to change the frames used for a call.
+BeaconGate supports two independent ways to customize the frames used for a call.
 
 ### Agent-wide frame profiles
 
 A frame profile is a named list of return addresses. Profiles are created on a live agent:
 
 ```text
-gate frames.set team ntdll!RtlUserThreadStart+0x21 kernel32!BaseThreadInitThunk+0x14 kernel32!Sleep gadget
+gate frames.set team <module!Export+offset> <module!Export+offset> kernel32!Sleep gadget
 gate frames.use team
 gate frames.show team
 gate frames.list
 ```
 
-Frames are listed outermost first. The innermost entry must be the literal `gadget`, which keeps the final return randomized and returns control to the agent's restore code. A specification is either `module!Export+offset` or `gadget`. When the module is omitted, the agent searches `ntdll`, `kernel32`, `kernelbase` and then `user32`.
+Frames are listed outermost first. The innermost entry must be the literal `gadget`, which keeps the final return randomized and returns control to the agent's restore code. A specification is either `module!Export+offset` or `gadget`. 
 
 The agent validates a profile before it becomes active:
 
@@ -47,7 +43,7 @@ The agent validates a profile before it becomes active:
 
 Unusual but valid chains produce a warning instead of a rejection. Examples include an outermost frame that is not a thread-start function, or a repeated frame.
 
-Profiles live only in agent memory. A payload restart returns the agent to the default chain. If a module referenced by a profile is unloaded or remapped, the next call falls back to the default chain, the fallback counter increases, and `gate frames.list` shows the stale profile. Running `gate frames.use <name>` resolves the specifications again.
+Profiles live only in agent memory. A payload restart returns the agent to the default chain. If a module referenced by a profile is unloaded or remapped, the next call falls back to the default chain.
 
 ### Per-call frames from a sleepmask
 
@@ -348,7 +344,7 @@ The execution layer now has separate controls for how a call is framed, how a sc
 
 ## Request Access / Demo
 
-Phantom is available under pre-release to vetted security professionals and teams. Access is subject to application, review and approval. Contact `phantom@herculessuite.io`.
+Phantom has marked the end of its pre-release phase and moved into a **v0.1** release. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*

@@ -156,7 +156,7 @@ Phantom is built for teams that want a capable framework without leaving their t
 
 ## Request Access / Demo
 
-Phantom is available under pre-release to vetted security professionals and teams. Access is subject to application, review and approval. Contact `phantom@herculessuite.io`
+Phantom has left its pre-release phase and is now shipping as **v0.1** to vetted security professionals and teams. Access is subject to application, review and approval. Contact `phantom@herculessuite.io`
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*

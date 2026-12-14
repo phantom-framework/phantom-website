@@ -1,7 +1,7 @@
 [
   {
     "slug": "beyond-execution-pipeline",
-    "title": "Beyond the Execution Pipeline: New Capabilities in Phantom",
+    "title": "Beyond the Execution Pipeline: Capabilities in Phantom v0.1",
     "excerpt": "A technical look at Phantom's latest execution controls: BeaconGate frame profiles, the resident RV64 VM interpreter, BOF-PE loading, configurable module stomping, the Rules of Engagement engine and CET-compliant stack spoofing.",
     "category": "Engineering",
     "date": "2026-12-13",
