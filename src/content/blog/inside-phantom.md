@@ -14,7 +14,7 @@ Phantom's extensibility is built around a collection of specialised development 
 
 | Kit | Description |
 |---|---|
-| **Extension Kit** | A collection of post-exploitation extensions for Windows and Linux implants. Includes BOFs, DLLs, COFF modules and .NET components, alongside an **injection kit** and other reusable execution capabilities. |
+| **PostEx Kit** | A collection of post-exploitation extensions for Windows and Linux implants. Includes BOFs, DLLs, COFF modules and .NET components, alongside an **injection kit** and other reusable execution capabilities. |
 | **Loader Kit** | A customisable loader development environment built around Phantom's User-Defined Reflective Loader (UDRL). Provides greater control over loader implementation, configuration and build workflows through developer-defined profiles and customisation. |
 | **Resource Kit** | Provides tools for Stage 0 customisation and initial access workflows, allowing teams to tailor the framework's initial execution components to their deployment requirements. |
 | **IaC Deploy Kit** | Infrastructure-as-Code tooling for configuring and deploying Phantom's serverless infrastructure and cloud-based communication relays. |
