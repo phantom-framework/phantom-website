@@ -159,8 +159,8 @@ The VM also tracks guest allocations and releases them when the script exits, tr
 Eclipse now loads x64 PE files through the same BOF command. A BOF-PE is an ordinary PE image that exports `go(const char *data, int len)` and imports the Beacon API. The agent checks the first two bytes of the blob. An `MZ` header goes to the BOF-PE loader; everything else stays on the COFF path. The command and wire format do not change.
 
 ```text
-execute bof C:\tools\recon.x64.exe
-execute bof C:\tools\recon.x64.exe --async --timeout 120
+execute bof payload.x64.exe
+execute bof payload.x64.exe --async --timeout 120
 ```
 
 The image is mapped privately, relocated when its preferred base is unavailable, and its imports are resolved. The Beacon API is bound to the agent's own implementation and other DLL imports resolve normally. Unwind data is registered, TLS callbacks run, and the exported entry is called. The mapping is released when the entry returns. x64 is supported in this release.
@@ -344,7 +344,7 @@ The execution layer now has separate controls for how a call is framed, how a sc
 
 ## Request Access / Demo
 
-Phantom has marked the end of its pre-release phase and moved into a **v0.1** release. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
+Phantom has marked the end of its pre-release phase and moved into a **v0.1 stable release**. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*
