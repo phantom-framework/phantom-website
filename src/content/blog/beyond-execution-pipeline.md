@@ -23,10 +23,10 @@ BeaconGate supports two independent ways to customize the frames used for a call
 A frame profile is a named list of return addresses. Profiles are created on a live agent:
 
 ```text
-gate frames.set team <module!Export+offset> <module!Export+offset> kernel32!Sleep gadget
-gate frames.use team
-gate frames.show team
-gate frames.list
+gate frames set team <module!Export+offset> <module!Export+offset> gadget
+gate frames use team
+gate frames show team
+gate frames list
 ```
 
 Frames are listed outermost first. The innermost entry must be the literal `gadget`, which keeps the final return randomized and returns control to the agent's restore code. A specification is either `module!Export+offset` or `gadget`. 
@@ -49,8 +49,6 @@ Profiles live only in agent memory. A payload restart returns the agent to the d
 
 The Sleepmask SDK exposes a second control through `Sm->Api.CallFrames`. A handler can pass its own frame array for one call without changing the active profile. The array uses the same outermost-first order and the same `gadget` requirement.
 
-`CallFrames` was added after the first ABI, so a mask must check `Sm->Version` against `EC_GATE_ABI_VERSION` before calling it. A mask built against an older header must use `Sm->Api.Call` instead. A per-call list is not merged with the active profile, and an invalid list falls back to the profile or the default chain.
-
 This gives a team two levels of control: one chain for the agent's normal operation, and a different chain for a specific call made by the mask.
 
 ### Interaction with CET
@@ -61,12 +59,12 @@ Operator frames are not available when the CET engine is active, because the CET
 
 | Command | Purpose |
 |---|---|
-| `gate frames.set <name> <spec>...` | Create or replace a profile |
-| `gate frames.use <name\|default>` | Activate a profile or restore the default |
-| `gate frames.list` | List profiles and fallback counts |
-| `gate frames.show <name\|default>` | Show the resolved chain |
-| `gate frames.remove <name>` | Delete a profile |
-| `gate frames.clear` | Remove all profiles |
+| `gate frames set <name> <spec>...` | Create or replace a profile |
+| `gate frames use <name\|default>` | Activate a profile or restore the default |
+| `gate frames list` | List profiles and fallback counts |
+| `gate frames show <name\|default>` | Show the resolved chain |
+| `gate frames remove <name>` | Delete a profile |
+| `gate frames clear` | Remove all profiles |
 
 The frame profile does not change which calls are routed. Route creation, removal, hint selection and fail mode remain under the existing `gate route.*` and `gate fail` commands.
 
@@ -199,10 +197,10 @@ The policy can be changed on a live agent without rebuilding or re-injecting the
 
 ```text
 config stomp C:\Windows\System32\<module>.dll
-config stomp.technique section|loadlibrary|private
-config stomp.open createfile|ntopenfile
-config stomp.view readonly|readwrite
-config stomp.restore on|off
+config stomp technique section|loadlibrary|private
+config stomp open createfile|ntopenfile
+config stomp view readonly|readwrite
+config stomp restore on|off
 config stomp off
 config info
 ```
@@ -227,17 +225,7 @@ A rejected task never reaches the beacon and never appears as a queued task. The
 
 ### Policy
 
-Only administrators can open or change the policy, under **Settings → Rules of Engagement**. It is stored in `data/opsec.json` by default; `opsec_path` in `config.json` moves it. The file is written atomically with mode `0600`. A malformed policy aborts startup instead of starting with a weaker ruleset.
-
-```json
-{
-  "enabled": true,
-  "locked_commands": ["shell", "mimikatz", "token steal"],
-  "blocked_networks": ["10.20.0.0/16", "192.168.5.9", "2001:db8:acme::/48"],
-  "reject_message": "Bad OPSEC - Command rejected! (Contact administrator)",
-  "enforce_admins": false
-}
-```
+Only administrators can open or change the policy, under **Settings → Rules of Engagement**. 
 
 ### Locked commands
 
@@ -310,18 +298,6 @@ config stack cet
 `cet status` reports readiness, CPU support, shadow-stack policy, the selected mode and slot usage, followed by cumulative counters for calls, successful runs, retries, direct fallbacks and unhealthy entries. `cet list` shows each registered entry with its address, health, hit count and argument values.
 
 `config stack cet` forces the CET engine for the current session. `cet status` runs a health check, so an entry marked unhealthy can recover on the next invocation.
-
-### Sleep interaction
-
-CET code stays resident while the agent sleeps. While a CET call is in progress, the engine raises an in-flight counter. Built-in sleep masks do not start a rotation while that counter is nonzero, and the engine does not start a call while a mask is rotating. A custom sleepmask must follow the same rule.
-
-### Limits
-
-- CET runs each call on a temporary Windows thread. Thread-specific calls and Win32 calls use the direct path.
-- One agent-owned frame remains visible below the API frame. That frame is the cost of returning the API's exact result.
-- Operator-defined frame profiles are not used on CET. The engine reports this once and uses its own path.
-- Strict mode, with no agent frame, is not supported.
-- Testing real shadow-stack behaviour requires CET-capable hardware and a CET-enabled process. Build and fallback paths can be tested on any host.
 
 ---
 
