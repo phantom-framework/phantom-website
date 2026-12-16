@@ -42,9 +42,9 @@ const comparisons = [
     ],
   },
 {
-  capability: "RUNTIME RELAY LISTENER & PROFILE SWITCHING",
+  capability: "RUNTIME LISTENER & PROFILE SWITCHING",
   phantom: [
-    "Operators can switch between preconfigured relay and listener profiles at runtime without rebuilding the agent.",
+    "Operators can switch between preconfigured relay/direct listener and profiles at runtime without rebuilding the agent.",
     "Provides operational flexibility when changing communication configurations during an authorised engagement.",
     "Allows profile management to adapt to different assessment environments without requiring a new agent build for every configuration change.",
   ],
@@ -55,7 +55,7 @@ const comparisons = [
   {
     capability: "CDN DOMAIN FRONTING",
     phantom: [
-      "First-class CDN relay support across all three cloud providers.",
+      "First-class CDN support across all three cloud providers.",
       "Agents connect through CloudFront, Azure Front Door, or Cloud CDN. Traffic appears as requests to high-reputation cloud domains.",
       "Optional custom domain with managed TLS certificates.",
     ],
@@ -128,7 +128,7 @@ const comparisons = [
   {
     capability: "STACK SPOOFING",
     phantom: [
-      "Experimental CET-compliant stack spoofing. and synthetic stack frame forgery fallback that presents a clean, legitimate-looking call chain.",
+      "CET-compliant stack spoofing. and synthetic stack frame forgery fallback that presents a clean, legitimate-looking call chain.",
       "Applied to every API call.",
     ],
     other: [
@@ -312,34 +312,6 @@ const comparisons = [
     ],
     other: [
       "Audit logging capabilities, coverage, integrity protections, and external telemetry dependencies vary across competing frameworks.",
-    ],
-  },
-  {
-    capability: "SECURITY TELEMETRY",
-    phantom: [
-      "Agents report target security posture on check-in: CFG, HVCI, DSE, Secure Boot, test signing, debug mode.",
-      "Operators see the defensive landscape before tasking.",
-    ],
-    other: [
-      "Security feature detection is usually a manual post-exploitation step rather than an automatic check-in property.",
-    ],
-  },
-  {
-    capability: "OPERATOR CONSOLE",
-    phantom: [
-      "Real-time web UI over WebSocket. Session table, network graph, and global task views. Tabbed lower pane with drag-and-drop reordering and side-by-side split.",
-      "Dock layout selection support.",
-      "Per-agent console, file browser, process browser, and screenshot gallery.",
-      "Integrated credential store with search, export, and automatic population from post-exploitation output.",
-      "Payload store, tunnel manager, target tracker, team chat, and event log.",
-      "Built-in pf script editor, VM bytecode editor, and communication profile editor.",
-      "UDC2 channel manager: define channels from kit modules, bind them to relay listeners, validate arguments, and export controller configuration.",
-      "Multi-operator presence: see who is online, which agent they are focused on, and when they are typing.",
-      "Role-based access control with admin and operator roles. Read-only mode for observers.",
-      "One-click operation report export as a self-contained PDF document. All operational data is mapped to MITRE ATT&CK tactics and techniques. Includes tactic/technique distribution charts, IOC extraction, and a filterable chronological timeline.",
-    ],
-    other: [
-      "Most frameworks provide a CLI or basic web UI. Integrated editors, multi-operator presence, and automatic credential/target population from tool output are uncommon.",
     ],
   },
 ];

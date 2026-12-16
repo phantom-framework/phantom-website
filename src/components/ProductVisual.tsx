@@ -15,24 +15,14 @@ const productImages = [
     label: "Centralised Operations Dashboard with Dock Layout selection",
   },
   {
-    src: "/assets/product/phantom-udc2-channel2.png",
-    alt: "User-Defined C2 Channel implementation",
-    label: "Extensible User-Defined C2 Channels: Implement custom communication channels using operator-developed COFF objects on Windows or ELF objects on Linux, built against Phantom's User-Defined C2 ABI.",
-  },
-  {
-    src: "/assets/product/phantom-sc.png",
-    alt: "Clean call stack spoofing",
-    label: "Clean Call Stack Spoofing: Apply stack spoofing techniques to reduce the visibility of identifiable call-chain patterns during supported operations.",
+    src: "/assets/product/phantom-traffic.png",
+    alt: "Traffic Preview",
+    label: "Shape network traffic with malleable profiles. Preview sample traffic before an operation.",
   },
   {
     src: "/assets/product/phantom-audit.png",
     alt: "Tamper-evident audit trail",
-    label: "Tamper-Evident Audit Trails: Export structured audit records that help preserve operational accountability, support activity reviews, and provide evidence for security assessments.",
-  },
-  {
-    src: "/assets/product/phantom-local-terminal.png",
-    alt: "Pseudo-Terminal in-broswer for executing on teamserver host",
-    label: "Pseudo-Terminal in-broswer for executing on teamserver host.",
+    label: "Export audit records to GhostWriter, preserve op accountability, support activity reviews, and provide evidence.",
   },
 ];
 
