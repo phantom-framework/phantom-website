@@ -15,6 +15,11 @@ const productImages = [
     label: "Centralised Operations Dashboard with Dock Layout selection",
   },
   {
+    src: siteConfig.assets.dashboardOverview || "/assets/product/phantom-dotnet.png",
+    alt: ".NET execution",
+    label: "Stack spoofed .NET In-process CLR loading / Fork-and-run execution",
+  },
+  {
     src: "/assets/product/phantom-traffic.png",
     alt: "Traffic Preview",
     label: "Shape network traffic with malleable profiles. Preview sample traffic before an operation.",

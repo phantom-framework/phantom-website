@@ -101,7 +101,7 @@ The source formats remain the same. Operators write `.c` or `.vmc` scripts, or `
 
 The custom ISA limited script coverage. Any C feature outside the supported subset had to be added to the front-end, the assembler, the encoder and the interpreter. The standard target removes that work and gives the VM an external specification, a standard conformance suite, and a stable target for future host architectures.
 
-The cost is real. An RV64 image is larger than the old compact bytecode, and interpretation is slower than direct native execution. The gain is broad freestanding C coverage, fewer project-owned components, and a compiler backend that receives fixes independently of Phantom.
+The gain is broad freestanding C coverage, fewer project-owned components, and a compiler backend that receives fixes independently of Phantom.
 
 ### The interpreter as a resident module
 
@@ -117,7 +117,7 @@ This changes the amount of Phantom code present in the payload image. The templa
 
 The resident mapping is registered with the agent's sleep obfuscation path. Before the sleep wait, the agent makes the mapped executable sections writable, encrypts the image, and restores the original protections after the wait. The same treatment applies to resident UDC2 modules and to built-in sleep techniques. Operator sleepmasks participate when they call `Sm->Api.MaskSleep`; a mask that implements its own wait without calling `MaskSleep` skips this step.
 
-On x86 the interpreter remains part of the agent image, `rvm load` is a no-op, and `rvm status` reports the interpreter as built in. A process restart on x64 requires another `rvm load`.
+On x86 the interpreter remains part of the agent image, `rvm load` is a no-op, and `rvm status` reports the interpreter as built in.
 
 ### Guest memory is data
 
@@ -143,12 +143,28 @@ Native API calls made by a script pass through the agent's spoofed call path. Th
 
 The VM also tracks guest allocations and releases them when the script exits, traps or reaches its instruction budget. Repeated script execution does not accumulate guest heap or stack.
 
-### Tradeoffs and limits
+### Beacon API Compatibility
 
-- RV64 dispatch is slower than native code. The VM is suited to enumeration, collection, file operations and other tasks where the interpreter cost is small compared with the work being done.
-- The image is larger than the old bytecode. Delivery size increases, and the image still fits the task transport limits.
-- A standard ISA does not make a payload executable, imported or signed. The security property comes from the interpreter model: guest memory stays non-executable, and the image is read as data.
-- Complex tasks that need direct hardware access, custom threading or functionality outside the host ABI remain better suited to a BOF or a native extension.
+`rvm_beacon.h` covers the pure-logic and agent-backed parts of the BOF Beacon API under the same names: output and formatting, argument parsing, format buffers, heap, tokens, session values, and BOF execution. It is a compatibility subset, not a replacement for every third-party `beacon.h`; anything outside it is written with `resolve`/`syscall` or left in a native BOF.
+
+Output and formatting are handled by the agent runtime, so a script and a BOF look identical in the console. Argument parsing matches the BOF block format, and the parser and format-builder types keep the BOF layout. Three things change when porting: `int` is 64-bit in the guest, format buffers and heap blocks do not grow automatically, and session values are opaque handles rather than guest pointers.
+
+Guest allocations are tracked and released when the script ends.
+
+### Nested BOF execution
+
+A script can dispatch a native x64 COFF BOF, either from bytes it already holds or from a BOF file present on the target. This is orchestration, not emulation: the guest stays data-only, and the BOF runs under the agent's normal BOF loader with the agent's argument packing, output and async handling.
+
+Arguments use the same packed block an `execute bof` command carries, so a script can build or rewrite them before dispatch. Execution is synchronous unless async is requested. The common pattern is to enumerate in the script; processes, services, sessions; then run one BOF per match.
+
+The split is deliberate: logic that benefits from the VM stays in the script; work that needs a native image or a third-party library stays a BOF, and the script calls it.
+
+### Authoring custom headers
+
+Shared declarations live with the VM kit and are edited from the **Headers** section of the RISC-V VM tab. Every C compile path searches the bundled prelude first and the custom directory second, so a script includes them like any other header. Bundled prelude names are reserved.
+
+The typical use is a ported tool's Windows surface: typedefs, constants, packed structures and small `resolve`/`syscall` helpers shared across scripts. Headers are consumed on the teamserver at compile time; the agent receives only the compiled image; and a saved header is picked up by the next compile without a restart. 
+
 
 ---
 
@@ -205,15 +221,7 @@ config stomp off
 config info
 ```
 
-Changes apply to the next BOF, RVM, UDC2 or injection-provider load. They are runtime-only: a restarted payload returns to the value stored in its build configuration. `config info` shows the effective value.
-
-### Limits
-
-- A `section` or `loadlibrary` mapping requires a DLL that exists on the target and has an executable section large enough for the mapped image. A COFF layout that does not fit falls back to private memory.
-- `loadlibrary` cannot use a DLL already loaded by the host process. Overwriting shared code would corrupt the process, so the agent declines and uses the fallback.
-- `stomp_open` and `stomp_view` are ignored by `loadlibrary`; `stomp_restore` is ignored by `section` and `private`.
-- A failed mapping falls back to private memory. The agent logs the fallback instead of failing the task.
-- The technique changes the backing memory and release path. It does not change BOF layout, execution semantics or task format.
+Changes apply to the next BOF, RVM, UDC2 or injection-provider load.
 
 ---
 
@@ -260,9 +268,9 @@ Every rejection writes an `opsec.blocked` record to the audit trail with the ope
 ### Behaviour and limits
 
 - Changes apply to the next task. In-flight tasks are unaffected.
-- Administrators are exempt by default. `enforce_admins` removes the exemption.
+- Administrators are exempt by default. 
 - Disabling enforcement keeps the stored rules and stops rejecting tasks.
-- The policy is a safety control, not an authorization system. Anyone with write access to the teamserver host and the policy file can change it.
+- The policy is a safety control, not an authorization system. 
 
 ---
 
@@ -311,7 +319,7 @@ These changes share a pattern: a documented control, a runtime command where the
 | RVM interpreter | `rvm load`, `rvm status`, `rvm unload` | Per agent process on x64 |
 | BOF-PE | `execute bof` with a PE image | Per task |
 | Stomp policy | Build options, `config stomp.*` | BOF, RVM, UDC2, injection providers |
-| Rules of Engagement | Web UI, `data/opsec.json` | Teamserver-wide |
+| Rules of Engagement | Web UI | Teamserver-wide |
 | CET engine | `auto`, `config stack cet` | Per agent on CET hosts |
 
 The execution layer now has separate controls for how a call is framed, how a script is interpreted, how an object is mapped, which commands are allowed and which stack technique is used. Each control can be changed without rebuilding the whole framework, and each has a recorded fallback when the environment does not allow it.
