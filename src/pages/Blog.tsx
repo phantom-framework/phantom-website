@@ -71,6 +71,8 @@ export default function Blog() {
                         <span className="text-primary">{post.category}</span>
                         <span className="text-border">/</span>
                         <span>{formatBlogDate(post.date)}</span>
+                        <span className="text-border">/</span>
+                        <span>{post.author}</span>
                       </div>
 
                       <h3 className="mt-4 text-xl leading-snug font-medium group-hover:text-primary transition-colors">

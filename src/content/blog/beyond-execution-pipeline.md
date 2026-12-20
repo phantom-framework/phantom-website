@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Earlier articles covered pre-release tested Phantom's serverless architecture and the ways teams can keep existing tradecraft. This article covers the execution layer of the **v0.1 stable release**: the changes made to call routing, the RISC-V virtual machine, BOF loading, memory stomping policy, engagement controls and stack spoofing on CET-enabled hosts.
+Earlier articles covered pre-release tested Phantom's serverless architecture and the ways teams can keep existing tradecraft. This article covers the execution layer of the **v0.1 stable release**: the changes made to call routing, the RISC-V virtual machine, BOF loading, memory stomping policy, engagement controls, stack spoofing on CET-enabled hosts and the scripting runtimes that automate the teamserver and drive the browser console.
 
 The common thread is control. Each capability gives the operator a documented setting or command, applies at runtime where possible, and has defined fallback behaviour when a host or configuration does not support it. The sections below explain what each feature does, how it is configured, and where its limits are.
 
@@ -233,7 +233,7 @@ A rejected task never reaches the beacon and never appears as a queued task. The
 
 ### Policy
 
-Only administrators can open or change the policy, under **Settings → Rules of Engagement**. 
+Only administrators can open or change the policy, under **Settings → Policy**. 
 
 ### Locked commands
 
@@ -309,6 +309,63 @@ config stack cet
 
 ---
 
+## 7. Scripting: Server and Client Runtimes
+
+Phantom scripting runs JavaScript (ES5.1) in two places. **Server scripts** run inside the teamserver and automate operator work: commands, events, jobs and server settings. **Client UI scripts** run in each operator's browser inside a Web Worker and build UI pieces such as panels, menus and dialogs. The teamserver stores and serves client scripts but never runs them.
+
+Scripts load from `extension_dir` at startup, from zip kits in the Extension Manager, or from the Script Editor. Saving a client script updates connected browsers. Unloading a script removes everything it registered.
+
+### Server scripts
+
+Server scripts use the `pf` API to work with agents, tasks, files, events and server settings.
+
+| Namespace | What it controls |
+|---|---|
+| `pf.tasks` | Queue, inspect, wait for and cancel tasks |
+| `pf.listeners` | List, validate, save, delete and re-apply listeners |
+| `pf.payloads` | List, add, generate, remove, host and unhost payloads |
+| `pf.stagers`, `pf.profiles` | Render delivery stagers and inspect build profiles |
+| `pf.loader`, `pf.resourcekit`, `pf.channel` | Register loader profiles, delivery stagers and UDC2 channels |
+| `pf.injection`, `pf.inline` | Register injection providers, selection hooks and BOF inline-execute hooks |
+| `pf.jobs` | Run callbacks on an interval or after a delay |
+| `pf.server` | Read server summary counts |
+| `event` | Subscribe to teamserver events such as `agent.new`, `task.result` and `download.complete` |
+
+
+### Client UI scripts
+
+A client script runs once per browser in its own Web Worker. It only gets `metadata`, `ui`, `console` and timers; no DOM, network or storage. Everything it does goes through `ui.*`.
+
+| Area | Members |
+|---|---|
+| Events | `ui.event.on/once/off/list/emit`; mirrored `server.*` WebSocket events and `ui.*` host events |
+| State | `ui.state.get/watch/unwatch` for agents, selection, tabs, consoles and the shell's lists |
+| Server requests | `ui.server.request` (read-only allowlist), `ui.server.actions`, `ui.server.fire`, `ui.server.call` |
+| Presentation | `ui.notify`, `ui.nav.*`, `ui.dialog.*`, `ui.confirm`, `ui.prompt`, `ui.clipboard.*` |
+| UI chrome | `ui.panel.*`, `ui.menu.*`, `ui.status.*`, `ui.keybind.*` |
+| HTML panels | `ui.panel.register({html})`, `ui.html.post` (opt-in `ui.html` capability) |
+
+
+### Server-to-browser bridge
+
+Server scripts and client scripts talk through a small bridge. Server scripts push to browsers, and client scripts call handlers exposed by server scripts:
+
+| Direction | API | Notes |
+|---|---|---|
+| Server to browser | `pf.ui.notify`, `pf.ui.emit`, `pf.ui.open` | Best-effort push to connected browsers; requires `ui.push`; offline targets are dropped |
+| Browser to server | `ui.server.fire`, `ui.server.call` | Requires `ui.bridge`; `call` invokes a handler exposed with `pf.ui.expose` |
+| Browser to server handler | `pf.ui.on` / `pf.ui.off` | Server script subscribes to events fired by client scripts |
+
+Exposed handlers run as the operator who called them, so a read-only operator can read but cannot write. Calls time out after 30 seconds, are limited to 1 MiB and 8 at a time per browser, and are written to the audit log. `ui.server.request` only accepts read-only requests.
+
+### Editor and manager
+
+- **Run** is disabled for client scripts; **Check** validates syntax for both runtimes.
+- Saving a client script hot-reloads connected browsers. If a script fails on load or stops responding, its Worker is stopped and marked failed without affecting other scripts.
+- The Extension Manager shows runtime badges, loaded state and per-browser client script status with recent logs.
+
+---
+
 ## Summary
 
 These changes share a pattern: a documented control, a runtime command where the setting can change, and a fallback that keeps the agent running when a host does not support the chosen path.
@@ -321,8 +378,9 @@ These changes share a pattern: a documented control, a runtime command where the
 | Stomp policy | Build options, `config stomp.*` | BOF, RVM, UDC2, injection providers |
 | Rules of Engagement | Web UI | Teamserver-wide |
 | CET engine | `auto`, `config stack cet` | Per agent on CET hosts |
+| Scripting | `.pfs` metadata, `pf.*`, `ui.*`, `pf.ui.*` bridge | Teamserver and each operator browser |
 
-The execution layer now has separate controls for how a call is framed, how a script is interpreted, how an object is mapped, which commands are allowed and which stack technique is used. Each control can be changed without rebuilding the whole framework, and each has a recorded fallback when the environment does not allow it.
+The execution layer now has separate controls for how a call is framed, how a script is interpreted, how an object is mapped, which commands are allowed and which stack technique is used. Each control can be changed without rebuilding the whole framework, and each has a recorded fallback when the environment does not allow it. Above that layer, scripting lets server automation and browser UI code reach the same controls through a capability-checked bridge.
 
 ---
 

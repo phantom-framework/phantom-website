@@ -84,7 +84,16 @@ export default function BlogPost() {
                 {post.title}
               </h1>
 
-              <p className="mt-7 max-w-[720px] text-[14px] md:text-[16px] leading-[1.9] text-muted-foreground">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <span className="text-[11px] uppercase font-mono text-muted-foreground">
+                  Written by
+                </span>
+                <span className="text-[12px] md:text-[13px] uppercase font-mono font-bold tracking-wide text-foreground">
+                  {post.author}
+                </span>
+              </div>
+
+              <p className="mt-6 max-w-[720px] text-[14px] md:text-[16px] leading-[1.9] text-muted-foreground">
                 {post.excerpt}
               </p>
 

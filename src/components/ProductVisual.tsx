@@ -20,6 +20,11 @@ const productImages = [
     label: "Stack spoofed .NET In-process CLR loading / Fork-and-run execution",
   },
   {
+    src: "/assets/product/phantom-listen.png",
+    alt: "Socks & Listeners",
+    label: "Eight listener channels available via Phantom Listener infrastructure, with Socks tunneling support.",
+  },
+  {
     src: "/assets/product/phantom-traffic.png",
     alt: "Traffic Preview",
     label: "Shape network traffic with malleable profiles. Preview sample traffic before an operation.",
@@ -27,7 +32,7 @@ const productImages = [
   {
     src: "/assets/product/phantom-audit.png",
     alt: "Tamper-evident audit trail",
-    label: "Export audit records to GhostWriter, preserve op accountability, support activity reviews, and provide evidence.",
+    label: "Export tamper-evident audit records to GhostWriter, preserve op accountability, support activity reviews, and provide evidence.",
   },
 ];
 

@@ -5,6 +5,7 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   category: string;
+  author: string;
   date: string;
   readingTime: string;
   coverImage: string;
@@ -17,6 +18,7 @@ interface BlogPostMetadata {
   title: string;
   excerpt: string;
   category: string;
+  author: string;
   date: string;
   readingTime: string;
   coverImage: string;
