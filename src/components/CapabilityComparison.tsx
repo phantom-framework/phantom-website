@@ -251,17 +251,6 @@ const comparisons = [
     ],
   },
   {
-    capability: "PRIVILEGE ESCALATION",
-    phantom: [
-      "Token impersonation to SYSTEM and TrustedInstaller.",
-      "Multiple UAC bypass techniques (SSPI Datagram, Registry Shell Command).",
-      "DCOMPotato for SeImpersonate to SYSTEM.",
-    ],
-    other: [
-      "Elevation paths are available but often depend on external binaries or well-signatured public tools.",
-    ],
-  },
-  {
     capability: "ACTIVE DIRECTORY",
     phantom: [
       "Credential extraction results are automatically parsed and fed into the framework's credential store. DCSync hashes, LAPS passwords, and Kerberos keys appear in the operator console immediately.",
@@ -273,9 +262,9 @@ const comparisons = [
     ],
   },
   {
-    capability: "CLOUD PAYLOAD HOSTING",
+    capability: "PAYLOAD HOSTING",
     phantom: [
-      "Upload and serve payloads via Stateless relays directly from the operator console.",
+      "Upload and serve payloads directly from the operator console.",
       "Host and unhost payloads on demand. Cloud storage lifecycle is fully managed by the teamserver.",
     ],
     other: [
