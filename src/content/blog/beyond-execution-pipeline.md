@@ -29,8 +29,6 @@ gate frames show team
 gate frames list
 ```
 
-Frames are listed outermost first. The innermost entry must be the literal `gadget`, which keeps the final return randomized and returns control to the agent's restore code. A specification is either `module!Export+offset` or `gadget`. 
-
 The agent validates a profile before it becomes active:
 
 | Check | Rejection condition |
@@ -39,15 +37,13 @@ The agent validates a profile before it becomes active:
 | Unwind data | A frame with no usable unwind metadata |
 | Address form | A non-canonical address |
 | Order | Unwind offsets that do not increase from outer to inner |
-| Total size | A combined frame stack above `0x4000` |
+| Total size | A combined frame stack |
 
-Unusual but valid chains produce a warning instead of a rejection. Examples include an outermost frame that is not a thread-start function, or a repeated frame.
-
-Profiles live only in agent memory. A payload restart returns the agent to the default chain. If a module referenced by a profile is unloaded or remapped, the next call falls back to the default chain.
+Unusual but valid chains produce a warning instead of a rejection. 
 
 ### Per-call frames from a sleepmask
 
-The Sleepmask SDK exposes a second control through `Sm->Api.CallFrames`. A handler can pass its own frame array for one call without changing the active profile. The array uses the same outermost-first order and the same `gadget` requirement.
+The Sleepmask SDK (refrenced in [Bring Your Tradecraft: Injection, Execution Hooks and Memory Tradecraft](/blog/bring-your-tradecraft)) exposes a second control through `Sm->Api.CallFrames`. A handler can pass its own frame array for one call without changing the active profile. The array uses the same outermost-first order and the same `gadget` requirement.
 
 This gives a team two levels of control: one chain for the agent's normal operation, and a different chain for a specific call made by the mask.
 
@@ -72,7 +68,7 @@ The frame profile does not change which calls are routed. Route creation, remova
 
 ## 2. RISC-VM: A Resident Interpreter and a Standard ISA
 
-The previous VM used an instruction set designed for Phantom. That design required the project to own four components:
+The previous VM (as first described in [Inside Phantom: Serverless Architecture and Extensible Execution](/blog/inside-phantom)) used a custom instruction set. That design required the project to own four components:
 
 1. A language front-end for the C-like script language.
 2. An assembler.
@@ -367,8 +363,6 @@ Exposed handlers run as the operator who called them, so a read-only operator ca
 ---
 
 ## Summary
-
-These changes share a pattern: a documented control, a runtime command where the setting can change, and a fallback that keeps the agent running when a host does not support the chosen path.
 
 | Capability | Operator control | Scope |
 |---|---|---|
