@@ -15,19 +15,14 @@ const productImages = [
     label: "Centralised Operations Dashboard with Dock Layout selection",
   },
   {
+    src: "/assets/product/phantom-mitre.png",
+    alt: "MITRE ATT&CK mapping",
+    label: "Map every operation activity to MITRE ATT&CK in-console.",
+  },
+  {
     src: siteConfig.assets.dashboardOverview || "/assets/product/phantom-dotnet.png",
     alt: ".NET execution",
     label: "Stack spoofed .NET In-process CLR loading / Fork-and-run execution",
-  },
-  {
-    src: "/assets/product/phantom-listen.png",
-    alt: "Socks & Listeners",
-    label: "Eight listener channels available via Phantom Listener infrastructure, with Socks tunneling support.",
-  },
-  {
-    src: "/assets/product/phantom-traffic.png",
-    alt: "Traffic Preview",
-    label: "Shape network traffic with malleable profiles. Preview sample traffic before an operation.",
   },
   {
     src: "/assets/product/phantom-audit.png",

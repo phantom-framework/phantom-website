@@ -85,11 +85,10 @@ const comparisons = [
     ],
   },
   {
-    capability: "POLYMORPHIC LOADER",
+    capability: "LLVM-BASED POLYMORPHIC LOADER",
     phantom: [
-      "Every build produces a unique binary. Randomized function names, variable names, hash seeds, and junk code insertion.",
+      "Every build produces a unique binary.",
       "Multi-layer string obfuscation with randomized encoding per build.",
-      "Shellcode encryption with a fresh key per build.",
     ],
     other: [
       "Operators often rely on external packers, manual obfuscation, or static loader templates that share signatures across deployments.",
@@ -109,7 +108,7 @@ const comparisons = [
     capability: "MODULE STOMPING",
     phantom: [
       "Shellcode is planted into a legitimate module's memory range rather than privately allocated regions.",
-      "BOF execution originates from a signed module, blending into normal process memory layout.",
+      "BOF execution and resident module execution originates from a signed module, blending into normal process memory layout.",
     ],
     other: [
       "Shellcode typically runs from privately allocated RWX memory, which is more visible to memory scanners and ETW telemetry.",
@@ -191,7 +190,7 @@ const comparisons = [
     capability: "EXTENSION SYSTEM",
     phantom: [
       "JavaScript scripting engine with sandboxed execution, import system, typed command definitions.",
-      "Supports pre-hook argument parsing, agent automation, BOF/VM parameter packing, post-hook operations, eventing, teamserver control, client-ui control, scheduled jobs, dispatch commands to beacons en-masse.",
+      "Supports teamserver control, client-ui control, pre-hook argument parsing, agent automation, BOF/VM parameter packing, post-hook operations, eventing, scheduled jobs, dispatch commands to beacons en-masse.",
       "Hot-loadable extension packs with platform and agent-type filtering.",
     ],
     other: [
@@ -201,7 +200,7 @@ const comparisons = [
   {
     capability: "EXTERNAL AGENT PLUGINS (SDK)",
     phantom: [
-      "Integrate any external beacon - or your own payload builder/loader - as a supervised separate process speaking JSON-RPC 2.0 over stdin/stdout. Custom agents integrate seamlessly.",
+      "Integrate any external beacon, or your own payload builder/loader, as a supervised separate process speaking JSON-RPC 2.0 over stdin/stdout. Custom agents integrate seamlessly.",
       "The wire contract is plain JSON, so plugins can be written in any language.",
     ],
     other: [
