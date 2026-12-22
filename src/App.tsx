@@ -7,7 +7,6 @@ import Legal from "./pages/Legal";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Pricing from "./pages/Pricing";
-import Documentation from "./pages/Documentation";
 import Download from "./pages/Download";
 
 const App = () => (
@@ -20,7 +19,6 @@ const App = () => (
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/pricing" element={<Pricing />} />
-        <Route path="/documentation" element={<Documentation />} />
         <Route path="/download" element={<Download />} />
       </Routes>
     </BrowserRouter>

@@ -5,7 +5,7 @@ import { PhantomBrand } from "@/components/PhantomBrand";
 const footerLinks = [
   { label: "Overview", href: "/#overview" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Documentation", href: "/documentation" },
+  { label: "Documentation", href: "/download#documentation" },
   { label: "Download", href: "/download" },
   { label: "Responsible Use", href: "/about#security" },
   { label: "Contact", href: "/#request-access" },

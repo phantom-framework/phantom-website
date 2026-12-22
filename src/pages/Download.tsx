@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from "react";
 import {
-  ArrowUpRight,
+  BookOpen,
   Check,
+  Cpu,
   FileKey2,
+  Lightbulb,
   LockKeyhole,
   Mail,
   ShieldCheck,
@@ -30,6 +32,27 @@ MCowBQYDK2VwAyEAiixw/sUEujFcRrlszXjbiR0JcKuDkaUapMWa6zQ9EBs=
 -----END PUBLIC KEY-----`;
 const RELEASE_PUBLIC_KEY_RAW =
   "iixw/sUEujFcRrlszXjbiR0JcKuDkaUapMWa6zQ9EBs=";
+
+const manualSections = [
+  {
+    icon: BookOpen,
+    title: "Usage Manual",
+    description:
+      "Installation, teamserver setup and day-to-day operator workflows.",
+  },
+  {
+    icon: Cpu,
+    title: "Technical Specifications",
+    description:
+      "Architecture, agent capabilities, extensions and system requirements.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Tips & Best Practices",
+    description:
+      "Practical guidance for operating Phantom safely and effectively.",
+  },
+];
 
 function CopyField({
   label,
@@ -234,42 +257,59 @@ export default function Download() {
           </div>
         </section>
 
-        <section className="section-space">
+        <section id="documentation" className="section-space">
           <div className="site-container">
-            <div className="flex flex-col gap-6 border border-border bg-card/40 p-8 sm:flex-row sm:items-center sm:justify-between md:p-10">
+            <div className="grid gap-10 md:grid-cols-[1fr_1.35fr] md:gap-16">
               <div>
-                <p className="text-[11px] font-mono uppercase text-primary">
-                  Need help getting started?
-                </p>
-                <h2 className="mt-3 text-2xl font-medium">
-                  Read the documentation or talk to us.
+                <Eyebrow number="03">Offline Documentation</Eyebrow>
+                <h2 className="section-title max-w-[400px]">
+                  Your Field Manual, Included.
                 </h2>
-                <p className="mt-3 max-w-[500px] text-[13px] leading-[1.8] text-muted-foreground">
-                  Every distribution includes an offline field manual. If you
-                  have questions about access, delivery or verification, email{" "}
+                <p className="mt-6 text-[14px] leading-[1.85] text-muted-foreground">
+                  Every distribution ships with an offline documentation bundle.
+                  Open{" "}
+                  <span className="font-mono text-[12px] text-foreground">
+                    Phantom-Field-Manual.pdf
+                  </span>{" "}
+                  from your downloaded package for the full guide.
+                </p>
+                <p className="mt-4 text-[13px] leading-[1.85] text-muted-foreground">
+                  Questions or need a demo? Reach us at{" "}
                   <a
                     href={`mailto:${siteConfig.contactEmail}`}
                     className="text-foreground hover:text-primary"
                   >
                     {siteConfig.contactEmail}
-                  </a>
+                  </a>{" "}
+                  or our Slack channel. Use of Phantom is governed by our{" "}
+                  <Link
+                    to="/legal?doc=eula"
+                    className="text-foreground underline decoration-border underline-offset-4 hover:text-primary"
+                  >
+                    EULA
+                  </Link>
                   .
                 </p>
               </div>
-              <div className="flex shrink-0 flex-wrap gap-3">
-                <Button asChild className="h-11 rounded-sm px-5 text-[13px]">
-                  <Link to="/documentation">
-                    Documentation
-                    <ArrowUpRight />
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-11 rounded-sm px-5 text-[13px]"
-                >
-                  <Link to="/pricing">View Pricing</Link>
-                </Button>
+
+              <div className="grid gap-4 sm:grid-cols-3">
+                {manualSections.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <article
+                      key={item.title}
+                      className="flex flex-col border border-border bg-card p-5"
+                    >
+                      <Icon className="h-5 w-5 text-primary" />
+                      <h3 className="mt-4 text-sm font-medium">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-[12px] leading-[1.75] text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </div>
