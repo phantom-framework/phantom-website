@@ -46,6 +46,30 @@ export function SiteHeader() {
           <Button
             asChild
             variant="link"
+            className="p-0 h-auto text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"
+          >
+            <Link to="/pricing">Pricing</Link>
+          </Button>
+
+          <Button
+            asChild
+            variant="link"
+            className="p-0 h-auto text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"
+          >
+            <Link to="/documentation">Documentation</Link>
+          </Button>
+
+          <Button
+            asChild
+            variant="link"
+            className="p-0 h-auto text-[12px] font-normal text-muted-foreground hover:text-foreground hover:no-underline"
+          >
+            <Link to="/download">Download</Link>
+          </Button>
+
+          <Button
+            asChild
+            variant="link"
             className="p-0 h-auto text-[12px] font-medium text-foreground hover:no-underline"
           >
             <Link to="/blog">Blog</Link>
@@ -103,6 +127,33 @@ export function SiteHeader() {
             onClick={() => setMenuOpen(false)}
           >
             <Link to="/about">About</Link>
+          </Button>
+
+          <Button
+            asChild
+            variant="ghost"
+            className="justify-start"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Link to="/pricing">Pricing</Link>
+          </Button>
+
+          <Button
+            asChild
+            variant="ghost"
+            className="justify-start"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Link to="/documentation">Documentation</Link>
+          </Button>
+
+          <Button
+            asChild
+            variant="ghost"
+            className="justify-start"
+            onClick={() => setMenuOpen(false)}
+          >
+            <Link to="/download">Download</Link>
           </Button>
 
           <Button
