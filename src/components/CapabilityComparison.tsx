@@ -312,7 +312,7 @@ export function CapabilityComparison() {
         {/* Section introduction */}
         <div className="mb-16 max-w-3xl">
           <p className="mb-4 font-mono text-xs tracking-[0.2em] text-primary">
-            PHANTOM C2 / CAPABILITY MATRIX
+            PHANTOM / CAPABILITY MATRIX
           </p>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -325,7 +325,7 @@ export function CapabilityComparison() {
           <p className="mt-6 leading-relaxed text-muted-foreground">
             Explore the architecture, agent capabilities, infrastructure
             options, extensibility and operator experience that define
-            Phantom C2.
+            Phantom.
           </p>
         </div>
 
