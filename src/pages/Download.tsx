@@ -93,7 +93,7 @@ export default function Download() {
               <span className="text-muted-foreground">Verified Releases.</span>
             </h1>
             <p className="mt-7 max-w-[600px] text-[14px] leading-[1.9] text-muted-foreground md:text-[15px]">
-              Phantom C2 builds are prepared privately for licensed customers
+              Phantom builds are prepared privately for licensed customers
               and are not offered as public downloads. To request access to the
               distribution package, contact us at{" "}
               <a
@@ -192,7 +192,7 @@ export default function Download() {
                 </p>
                 <p className="mt-6 flex items-start gap-2 text-[12px] leading-[1.7] text-muted-foreground">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  Use this key to validate the authenticity of a Phantom C2
+                  Use this key to validate the authenticity of a Phantom
                   release delivered to your organisation.
                 </p>
               </div>

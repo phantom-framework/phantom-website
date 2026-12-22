@@ -18,28 +18,28 @@ function Eyebrow({ number, children }: { number: string; children: ReactNode }) 
 const licenses = [
   {
     name: "Single User License",
-    price: "1000",
+    price: "2250",
     audience: "One named operator",
     description:
       "For individual security practitioners and independent researchers running authorised assessments from a single operator workstation.",
     features: [
       "One named operator seat",
-      "Full Phantom C2 platform, including all agents and extensions",
+      "Full Phantom platform, including all agents, sdks, plugins and extensions",
       "Offline field manual and technical documentation",
-      "Release updates and email support",
+      "Release updates and support",
     ],
   },
   {
     name: "Multi User License",
-    price: "1000",
+    price: "2000",
     audience: "Small teams and collaborative engagements",
     description:
       "For security teams that need several operators working from the same teamserver across shared engagements and infrastructure.",
     features: [
       "Multiple operator seats under one license",
-      "Full Phantom C2 platform, including all agents and extensions",
+      "Full Phantom platform, including all agents, sdks, plugins and extensions",
       "Offline field manual and technical documentation",
-      "Release updates and priority email support",
+      "Release updates and support",
     ],
   },
 ];
@@ -60,7 +60,7 @@ export default function Pricing() {
               <span className="text-muted-foreground">Built for Real Teams.</span>
             </h1>
             <p className="mt-7 max-w-[560px] text-[14px] leading-[1.9] text-muted-foreground md:text-[15px]">
-              Phantom C2 is licensed to vetted organisations and security
+              Phantom is licensed to vetted organisations and security
               professionals for authorised security operations. Choose the
               licence that fits how your team works.
             </p>
@@ -124,7 +124,7 @@ export default function Pricing() {
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <p className="text-[13px] leading-[1.7] text-muted-foreground">
-                  All licences are subject to review and the Phantom C2 End
+                  All licences are subject to review and the Phantom End
                   User Licence Agreement. Contact us at{" "}
                   <a
                     href={`mailto:${siteConfig.contactEmail}`}

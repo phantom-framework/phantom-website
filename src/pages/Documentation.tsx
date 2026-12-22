@@ -36,7 +36,7 @@ const sections = [
     icon: Cpu,
     title: "Technical Specifications",
     description:
-      "Detailed coverage of the architecture, agent capabilities, extension points and system requirements, so you can map Phantom C2 to your environment and engagement requirements.",
+      "Detailed coverage of the architecture, agent capabilities, extension points and system requirements, so you can map Phantom to your environment and engagement requirements.",
   },
   {
     icon: HelpCircle,
@@ -48,7 +48,7 @@ const sections = [
     icon: Lightbulb,
     title: "Tips & Best Practices",
     description:
-      "Practical guidance from our engineers on operating Phantom C2 safely and effectively, helping you get the most out of the framework during authorised assessments.",
+      "Practical guidance from our engineers on operating Phantom safely and effectively, helping you get the most out of the framework during authorised assessments.",
   },
 ];
 
@@ -81,9 +81,8 @@ export default function Documentation() {
             </h1>
             <p className="mt-7 max-w-[600px] text-[14px] leading-[1.9] text-muted-foreground md:text-[15px]">
               A complete offline documentation bundle ships with every Phantom
-              C2 distribution. It is written to help you understand the
-              platform in depth, from first setup through advanced tradecraft,
-              without depending on an internet connection.
+              distribution. It is written to help you understand the
+              platform in depth, from first setup through advanced tradecraft.
             </p>
           </div>
         </section>
@@ -142,7 +141,7 @@ export default function Documentation() {
                   <h2 className="text-xl font-medium">Licence Agreement</h2>
                 </div>
                 <p className="mt-4 text-[13px] leading-[1.85] text-muted-foreground">
-                  Use of Phantom C2 is governed by our End User Licence
+                  Use of Phantom is governed by our End User Licence
                   Agreement. Please review it before deploying the platform in
                   your environment.
                 </p>

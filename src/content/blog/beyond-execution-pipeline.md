@@ -1,4 +1,4 @@
-# Beyond the Execution Pipeline: Capabilities in Phantom v0.1
+# Beyond the Execution Pipeline: Capabilities in Phantom v0.1 [ATHENA]
 
 ## Introduction
 
