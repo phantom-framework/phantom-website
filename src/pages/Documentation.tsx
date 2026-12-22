@@ -28,7 +28,7 @@ function Eyebrow({ number, children }: { number: string; children: ReactNode }) 
 const sections = [
   {
     icon: BookOpen,
-    title: "User Manual",
+    title: "Usage Manual",
     description:
       "A walkthrough of installation, teamserver configuration, operator workflows and day-to-day use of the platform, structured so new operators can get productive quickly.",
   },
@@ -37,12 +37,6 @@ const sections = [
     title: "Technical Specifications",
     description:
       "Detailed coverage of the architecture, agent capabilities, extension points and system requirements, so you can map Phantom to your environment and engagement requirements.",
-  },
-  {
-    icon: HelpCircle,
-    title: "Frequently Asked Questions",
-    description:
-      "Short answers to the questions we hear most often around deployment, licensing, networking and troubleshooting, designed as a quick reference when you need an answer now.",
   },
   {
     icon: Lightbulb,
@@ -77,7 +71,6 @@ export default function Documentation() {
             <h1 className="max-w-[760px] text-4xl font-medium leading-[1.1] md:text-6xl">
               Everything You Need.
               <br />
-              <span className="text-muted-foreground">Available Offline.</span>
             </h1>
             <p className="mt-7 max-w-[600px] text-[14px] leading-[1.9] text-muted-foreground md:text-[15px]">
               A complete offline documentation bundle ships with every Phantom
@@ -96,7 +89,7 @@ export default function Documentation() {
                   A Field Manual Built for Operators.
                 </h2>
                 <p className="mt-6 text-[14px] leading-[1.85] text-muted-foreground">
-                  The offline package is organised into four core parts so you
+                  The offline package is organised into three core parts so you
                   can move from onboarding to advanced usage at your own pace.
                 </p>
                 <p className="mt-4 text-[13px] leading-[1.85] text-muted-foreground">
