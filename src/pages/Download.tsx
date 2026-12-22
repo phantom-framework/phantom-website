@@ -38,19 +38,19 @@ const manualSections = [
     icon: BookOpen,
     title: "Usage Manual",
     description:
-      "Installation, teamserver setup and day-to-day operator workflows.",
+      "A walkthrough of installation, teamserver configuration, operator workflows and day-to-day use of the platform, structured so new operators can get productive quickly.",
   },
   {
     icon: Cpu,
     title: "Technical Specifications",
     description:
-      "Architecture, agent capabilities, extensions and system requirements.",
+      "Detailed coverage of the architecture, agent capabilities, extension points and system requirements, so you can map Phantom to your environment and engagement requirements.",
   },
   {
     icon: Lightbulb,
     title: "Tips & Best Practices",
     description:
-      "Practical guidance for operating Phantom safely and effectively.",
+      "Practical guidance from our engineers on operating Phantom safely and effectively, helping you get the most out of the framework during authorised assessments.",
   },
 ];
 
