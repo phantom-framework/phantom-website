@@ -42,7 +42,7 @@ const sections = [
     icon: HelpCircle,
     title: "Frequently Asked Questions",
     description:
-      "Short answers to the questions we hear most often around deployment, licensing, networking and troubleshooting — designed as a quick reference when you need an answer now.",
+      "Short answers to the questions we hear most often around deployment, licensing, networking and troubleshooting, designed as a quick reference when you need an answer now.",
   },
   {
     icon: Lightbulb,
@@ -82,8 +82,8 @@ export default function Documentation() {
             <p className="mt-7 max-w-[600px] text-[14px] leading-[1.9] text-muted-foreground md:text-[15px]">
               A complete offline documentation bundle ships with every Phantom
               C2 distribution. It is written to help you understand the
-              platform in depth — from first setup through advanced tradecraft
-              — without depending on an internet connection.
+              platform in depth, from first setup through advanced tradecraft,
+              without depending on an internet connection.
             </p>
           </div>
         </section>

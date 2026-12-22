@@ -24,7 +24,7 @@ const licenses = [
       "For individual security practitioners and independent researchers running authorised assessments from a single operator workstation.",
     features: [
       "One named operator seat",
-      "Full Phantom C2 platform — all agents and extensions",
+      "Full Phantom C2 platform, including all agents and extensions",
       "Offline field manual and technical documentation",
       "Release updates and email support",
     ],
@@ -37,7 +37,7 @@ const licenses = [
       "For security teams that need several operators working from the same teamserver across shared engagements and infrastructure.",
     features: [
       "Multiple operator seats under one license",
-      "Full Phantom C2 platform — all agents and extensions",
+      "Full Phantom C2 platform, including all agents and extensions",
       "Offline field manual and technical documentation",
       "Release updates and priority email support",
     ],
