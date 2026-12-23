@@ -98,35 +98,7 @@ The loader binds the Beacon API to the agent's implementation, resolves imports,
 
 ## 4. Stomp Technique Configuration
 
-Module stomping lets a BOF or resident module be hosted inside a chosen module rather than a separate allocation. The payload generator and live agent expose the placement policy as a technique setting.
-
-| Setting | Values | Applies to | Default |
-|---|---|---|---|
-| `stomp_module` | Full module path, or empty | `section`, `loadlibrary` | Empty in the API; a system module is suggested in the UI |
-| `stomp_technique` | `section`, `loadlibrary`, `private` | All | `section` |
-| `stomp_open` | `createfile`, `ntopenfile` | `section` | `createfile` |
-| `stomp_view` | `readonly`, `readwrite` | `section` | `readonly` |
-| `stomp_restore` | `on`, `off` | `loadlibrary` | `on` |
-
-Each technique controls how the host image is selected and released. The loader tracks ownership per module path so multiple mappings coexist safely, and a placement that cannot be used falls back to a supported loading path.
-
-The same `stomp_module` value drives loader stomping for `exe`, `dll` and `svc` payloads and for BOF, RVM and UDC2 mapping.
-
-### Runtime changes
-
-The policy can be changed on a live agent without rebuilding or re-injecting the payload:
-
-```text
-config stomp C:\Windows\System32\<module>.dll
-config stomp technique section|loadlibrary|private
-config stomp open createfile|ntopenfile
-config stomp view readonly|readwrite
-config stomp restore on|off
-config stomp off
-config info
-```
-
-Changes apply to the next BOF, RVM, UDC2 or injection-provider load.
+Module stomping lets a BOF or resident module be hosted inside a chosen module rather than a separate allocation. The payload generator and live agent expose the placement policy as a setting that can be updated without rebuilding the payload. The same policy applies across BOF, RVM, UDC2 and loader-wrapped payload mappings, and changes take effect on the next load.
 
 ---
 
