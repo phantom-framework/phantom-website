@@ -59,7 +59,7 @@ export default function Blog() {
       <SiteHeader />
 
       <main className="pt-[72px]">
-        <section className="relative overflow-hidden border-b border-border">
+        <section className="relative overflow-hidden">
           <div className="absolute inset-0 abstract-grid opacity-40 pointer-events-none" />
 
           <div className="site-container relative py-24 md:py-32">
@@ -123,7 +123,7 @@ export default function Blog() {
         </section>
 
         {preReleaseBlogPosts.length > 0 && (
-          <section className="section-space border-t border-border">
+          <section className="section-space">
             <div className="site-container">
               <div className="flex items-end justify-between gap-4 border-b border-border pb-6 mb-10">
                 <div>
