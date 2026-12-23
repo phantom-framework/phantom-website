@@ -4,7 +4,7 @@
 
 Access to advanced offensive security tooling, commercial frameworks and the resources needed to develop independent capabilities can be constrained by pricing, regional availability and most especially - licensing restrictions to the global south due to dual-use export controls. Phantom is part of our effort to address this gap by developing and maintaining a capable framework that can serve legitimate security professionals across emerging markets as well as established security industries worldwide.
 
-> Commercial licensing and pricing details will be provided upon request to organisations and teams that have completed the initial access enquiry and vetting process.
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
 
 ---
 
@@ -276,10 +276,9 @@ Modern tradecraft requires the flexibility to put them into practice.
 
 These are a tiny subset of the capabilities of the framework. Additional features are being developed and tested. These capabilities provide operators with additional control. 
 
-Phantom was still under pre-release at this article's published date. 
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
 
-> [UPDATE] After months in alpha testing and pre-release, Phantom has moved into its **v0.1 release**. Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval. Contact `phantom@herculessuite.io`
-
+Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval. Contact `phantom@herculessuite.io`
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*

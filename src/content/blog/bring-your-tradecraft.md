@@ -6,6 +6,8 @@ Red teams earn their edge over time. Custom BOFs, injection chains, BOF pipeline
 
 With Phantom, the answer is yes! The framework ships with a complete toolset, then opens the same surfaces so teams can add their own techniques. Five of those surfaces follow:
 
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
+
 ---
 
 ## Windows 
@@ -119,7 +121,9 @@ Phantom is built for teams that want a capable framework without leaving their t
 
 Phantom was still under pre-release at this article's published date. 
 
-> [UPDATE] Phantom has since left its pre-release phase and is now shipping as **v0.1 release** to vetted security professionals and teams. Access is subject to application, review and approval. Contact `phantom@herculessuite.io`
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
+
+Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval. Contact `phantom@herculessuite.io`
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*

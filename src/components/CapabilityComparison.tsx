@@ -329,7 +329,7 @@ export function CapabilityComparison() {
             <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">
               A closer look at the architecture.
             </h2>
-            <span className="inline-flex items-center gap-1.5 rounded-sm border border-primary/40 bg-primary/10 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-primary"><span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />v0.1 — Stable Release</span>
+            <span className="inline-flex items-center gap-1.5 rounded-sm border border-primary/40 bg-primary/10 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-primary"><span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />v0.1 — [ATHENA] Release</span>
           </div>
 
           <p className="mt-6 leading-relaxed text-muted-foreground">

@@ -2,11 +2,13 @@
 
 ## Introduction
 
-Earlier articles covered Phantom's serverless architecture and the ways teams keep existing tradecraft. This article covers the **v0.1 stable release** execution layer: call routing, the RISC-V virtual machine, BOF loading, module placement policy, engagement controls, CET-compatible call handling and the scripting runtimes that automate the teamserver and browser console.
+Since its initial private preview, Phantom has undergone significant development, with new execution capabilities, expanded operator tradecraft and improvements to its operational security architecture. Phantom **v0.1 release** marks its transition from private preview to its first official release.
+
+Earlier pre-release articles covered Phantom's serverless architecture and the ways teams keep existing tradecraft. This article covers the **v0.1** execution layer: call routing, the RISC-V virtual machine, BOF loading, module placement policy, engagement controls, CET-compatible call handling and the scripting runtimes that automate the teamserver and browser console.
 
 The common thread is control. Each capability exposes a documented setting or command, applies at runtime where possible, and defines fallback behaviour when a host or configuration does not support it.
 
-> Phantom has marked the end of its pre-release phase and moved into a **v0.1 stable release**. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
+> Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
 ---
 
@@ -221,7 +223,7 @@ The execution layer has separate controls for how a call is framed, how a script
 
 ## Request Access / Demo
 
-Phantom has marked the end of its pre-release phase and moved into a **v0.1 stable release**. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
+Phantom has marked the end of its pre-release private preview phase and moved into a **v0.1** release. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*
