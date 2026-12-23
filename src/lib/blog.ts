@@ -44,7 +44,7 @@ export const blogPosts: BlogPost[] = postMetadata
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 export function isPreReleasePost(post: BlogPost) {
-  return post.title.includes("[Pre-Release]");
+  return post.title.includes("(Pre-Release)");
 }
 
 export const latestBlogPosts: BlogPost[] = blogPosts.filter(
