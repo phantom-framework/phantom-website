@@ -19,7 +19,7 @@ export const siteConfig = {
 };
 
 export function accessRequestHref(email = siteConfig.contactEmail) {
-  return `mailto:${email}?subject=${encodeURIComponent("Phantom C2 — Access request")}`;
+  return `mailto:${email}?subject=${encodeURIComponent("Phantom Professional License | Access request")}`;
 }
 
 export const capabilities = [
