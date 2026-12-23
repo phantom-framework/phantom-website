@@ -36,22 +36,9 @@ Frame profiles do not change which calls are routed. Route creation, removal, hi
 
 ## 2. RISC-VM: A Resident Interpreter and a Standard ISA
 
-The previous VM used a custom instruction set owned end to end by Phantom. The new VM uses **RV64IM**, the standard 64-bit RISC-V integer instruction set. Clang and LLD compile freestanding C and RV64 assembly on the teamserver; the agent receives one image. Phantom owns only the interpreter and host ABI.
+The VM compiles freestanding C and RV64 assembly on the teamserver and sends the agent one **RV64IM** image. Operators write `.c`, `.vmc`, or `.s` scripts; the target receives only the compiled image. Using the standard RISC-V ISA replaces Phantom's custom instruction set, broadens C coverage, and moves front-end, assembler and encoder maintenance to the compiler toolchain.
 
-| Component | Previous custom ISA | RV64IM |
-|---|---|---|
-| Front-end, assembler, encoder | Phantom code | Clang / LLD |
-| Interpreter and host ABI | Phantom code | Phantom code |
-| ISA specification | Phantom documentation | Public RISC-V specification |
-| Test suite | Phantom tests | Standard RV64 tests plus Phantom host tests |
-
-Operators write `.c`, `.vmc`, or `.s` scripts. Compilation happens on the teamserver; the target receives only the compiled image.
-
-The move to a standard ISA broadens freestanding C coverage, removes project-owned front-end, assembler and encoder code, and lets the compiler backend receive fixes independently of Phantom.
-
-### The interpreter as a resident module
-
-On x64 the interpreter ships as a resident module mapped once per agent process rather than inside the payload. The template contains the loader, agent core and host ABI.
+On x64 the interpreter ships as a resident module mapped once per agent process rather than embedded in the payload. It shares the resident-module loading path with UDC2 channel modules and participates in the agent's normal sleep lifecycle. On x86 it remains part of the agent image.
 
 ```text
 rvm load
@@ -59,27 +46,9 @@ rvm status
 rvm unload
 ```
 
-The interpreter shares the resident-module loading path used by UDC2 channel modules. If a configured placement option is unavailable, it loads through the loader's default path. Resident mappings participate in the agent's normal sleep lifecycle, as do resident UDC2 modules and sleepmasks that call `Sm->Api.MaskSleep`. A sleepmask with its own wait loop is responsible for its own handling.
+The interpreter runs scripts as data within bounded guest memory and routes native calls through the agent's normal call path. A Beacon API compatibility layer covers output, formatting, argument parsing, heap/tokens, session values and nested x64 COFF BOF execution; APIs outside the subset stay in a native BOF.
 
-On x86 the interpreter remains part of the agent image; `rvm load` is a no-op and `rvm status` reports it as built in.
-
-### Guest memory and host calls
-
-Guest instructions are interpreted as data. The guest address space is split into bounded regions with fixed permissions, so a script cannot address host memory outside its regions, overwrite the interpreter image, or execute guest data as native code.
-
-Native calls pass through the agent's normal call path. A script resolves a function by module and name and invokes it through the host bridge; it never jumps directly to a resolved export.
-
-### Beacon API compatibility and nested BOFs
-
-The RVM header covers the pure-logic and agent-backed parts of the BOF Beacon API: output and formatting, argument parsing, heap, tokens, session values and BOF execution. It is a compatibility subset, not a full replacement for third-party `beacon.h`; anything outside it uses `resolve`/`syscall` or stays in a native BOF.
-
-Three porting differences apply: `int` is 64-bit in the guest, format buffers and heap blocks do not grow automatically, and session values are opaque handles rather than guest pointers. Guest allocations are released when a script exits, traps or reaches its instruction budget.
-
-A script can dispatch a native x64 COFF BOF from bytes it holds or from a file on the target. Arguments use the same packed block as `execute bof`, so a script can inspect or rewrite them before dispatch. Execution is synchronous unless async is requested.
-
-### Custom headers
-
-Shared declarations live with the VM kit under the **Headers** section of the RISC-V VM tab. Every C compile searches the bundled prelude first and the custom directory second. Headers are consumed on the teamserver at compile time, and a saved header is picked up by the next compile without a restart.
+Shared declarations live with the VM kit under the **Headers** section of the RISC-V VM tab and are consumed on the teamserver at compile time. A saved header is picked up by the next compile without a restart.
 
 ---
 
