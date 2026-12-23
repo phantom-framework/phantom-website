@@ -36,9 +36,9 @@ Frame profiles do not change which calls are routed. Route creation, removal, hi
 
 ## 2. RISC-VM: A Resident Interpreter and a Standard ISA
 
-The VM compiles freestanding C and RV64 assembly on the teamserver and sends the agent one **RV64IM** image. Operators write `.c`, `.vmc`, or `.s` scripts; the target receives only the compiled image. Using the standard RISC-V ISA replaces Phantom's custom instruction set, broadens C coverage, and moves front-end, assembler and encoder maintenance to the compiler toolchain.
+The pre-release VM used a custom instruction set owned end to end by Phantom. Using the standard RISC-V ISA broadens C coverage, and moves front-end, assembler and encoder maintenance to the compiler toolchain. Phantom owns only the interpreter and host ABI. 
 
-On x64 the interpreter ships as a resident module mapped once per agent process rather than embedded in the payload. It shares the resident-module loading path with UDC2 channel modules and participates in the agent's normal sleep lifecycle. On x86 it remains part of the agent image.
+On x64 the interpreter ships as a resident module mapped once per agent process rather than embedded in the payload, and participates in the agent's normal sleep lifecycle. 
 
 ```text
 rvm load
@@ -48,7 +48,7 @@ rvm unload
 
 The interpreter runs scripts as data within bounded guest memory and routes native calls through the agent's normal call path. A Beacon API compatibility layer covers output, formatting, argument parsing, heap/tokens, session values and nested x64 COFF BOF execution; APIs outside the subset stay in a native BOF.
 
-Shared declarations live with the VM kit under the **Headers** section of the RISC-V VM tab and are consumed on the teamserver at compile time. A saved header is picked up by the next compile without a restart.
+Shared declarations live with the VM kit under the **Headers** section of the RISC-V VM tab and are consumed on the teamserver at compile time. 
 
 ---
 

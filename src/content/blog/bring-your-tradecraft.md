@@ -14,38 +14,9 @@ With Phantom, the answer is yes! The framework ships with a complete toolset, th
 
 Phantom's Eclipse agent ships with a working injection library. It covers the common full chains and the pieces used to build them. Teams can use it as it is, or extend it with techniques they have built themselves.
 
-Every injection is a chain of 3 decisions: how memory is allocated in the target, how its written into and how execution starts. The library exposes all layers, so operators can assemble combinations for each engagement.
+Every injection is a chain of 3 decisions: how memory is allocated in the target, how its written into and how execution starts. The library exposes all layers, so operators can assemble combinations for each engagement. Injection techniques can be registered during payload generation, or configured at runtime. 
 
-| Layer | Technique | What it does |
-|---|---|---|
-| Fullchain | CreateRemoteThread | Allocates memory, writes the payload and starts a new thread in the target. |
-| Fullchain | EarlyBird | Starts a suspended process, places the payload, queues APC and resumes it. |
-| Fullchain | ThreadHijack | Redirects an existing thread to the payload. |
-| Fullchain | SectionMap | Maps a section into the target and executes from that view. |
-| Fullchain | TimerCallback | Runs the payload through a Windows timer queue callback. |
-
-
-| Layer | Technique | What it does |
-|---|---|---|
-| Allocation | VirtualAllocEx | Standard Win32 remote allocation. |
-| Allocation | NtAllocateVirtualMemory | Native allocation call for lower-level execution chains. |
-| Allocation | SectionMap | Allocates through a shared section instead of a private region. |
-| Allocation | RWX allocation | Allocates one region with read, write and execute rights. |
-
-| Layer | Technique | What it does |
-|---|---|---|
-| Execution | CreateRemoteThread | Starts a new thread through the Win32 API. |
-| Execution | NtCreateThreadEx | Native thread creation with more control over flags. |
-| Execution | EarlyBirdAPC | Queues an APC to a thread before the process entry point runs. |
-| Execution | ThreadHijack | Reuses an existing thread instead of creating one. |
-| Execution | TimerCallback | Runs the payload through a timer queue callback. |
-| Execution | RtlCreateUserThread | Creates a thread through an ntdll helper. |
-
-Some names appear in more than one layer because the same primitive can serve as a complete technique or as one step inside another. 
-
-Injection techniques can be registered during payload generation, or configured at runtime. 
-
-When a team has a technique outside this set, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. This keeps your proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts.  
+When a team has a technique outside our built-in injection techniques; a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. This keeps your proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts.  
 
 A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows shellcode. The extension script is loaded on the teamserver (Phantom Scripting Engine) to register the new custom provider, then the operator parsed `--provider test-simple` flag to the `postex` command to override the default injection methods in favor of the `test-simple` injection BOF. This can be used for any injection operations like shellcode injection, .NET explicit/fork-and-run injection. 
 
@@ -107,9 +78,7 @@ Everything is configurated at payload generation's evasion profile and also cont
 
 Teams that already maintain a sleepmask can keep it, using our `phantom-sleepmask-sdk` which provides the C ABI, a shared `Gate.h`, and an example that exports `sleep_mask`. 
 
-![phantom-sleepmask-sdk](/assets/blog/tradecraft/phantom-beacon-gate2.png)
-
-The mask can call back into the agent for stack-spoofed execution and can still reach the built-in Timer, Ekko, Zilean and Foliage techniques when it needs them.
+The mask can call back into the agent for stack-spoofed execution and can still reach the built-in sleep techniques when it needs them.
 
 ![BeaconGate showing gate state and routed API calls on a live Eclipse agent](/assets/blog/tradecraft/phantom-beacon-gate.png)
 

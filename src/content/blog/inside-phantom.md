@@ -154,7 +154,6 @@ The SDK includes an example agent scaffold to help developers get started. It pr
 
 This gives developers a working foundation for implementing their own agents, and integrating custom functionality through Phantom's plugin interface.
 
-![PLugin SDK for Custom Agent Integration](/assets/blog/agent-001.png)
 
 ---
 
@@ -211,11 +210,7 @@ Beacon traffic moved from local relay listener to a cloud relay listener:
 
 ## 7. Resource Kit & Scripted Web Delivery
 
-Operators need control over how initial-access stage0 payloads are delivered. The **Resource Kit** allows modification of script templates so it can be customized, and extended. Its Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the relay and renders the stager's cradle against it.
-
-![Resource Kit Stage0 Payloads](/assets/blog/stager-001.png)
-
-> AMSI/ETW Evasion features in the Resource Kit implements **Function Pointer Cache Hijacking**, based on a research by **Amr Thabet**. 
+Operators need control over how initial-access stage0 payloads are delivered. The **Resource Kit** allows modification of script templates so it can be customized, and extended. Its Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the listener and renders the stager's cradle against it.
 
 ---
 
