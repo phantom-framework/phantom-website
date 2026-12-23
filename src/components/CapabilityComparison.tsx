@@ -263,7 +263,7 @@ const comparisons = [
   {
     capability: "MODEL CONTEXT PROTOCOL (MCP)",
     phantom: [
-      "Optional phantom-mcp service bridges AI applications to the operator API over stdio with no new inbound port.",
+      "Optional phantom-mcp service bridges AI applications to the operator API over stdio.",
       "Three permission layers (server policy, local tool policy, client approval) plus redacted secrets, bounded output, and audited service identity.",
     ],
     other: [

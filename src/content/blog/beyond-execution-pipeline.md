@@ -141,7 +141,7 @@ The VM also tracks guest allocations and releases them when the script exits, tr
 
 ### Beacon API Compatibility
 
-`rvm_beacon.h` covers the pure-logic and agent-backed parts of the BOF Beacon API under the same names: output and formatting, argument parsing, format buffers, heap, tokens, session values, and BOF execution. It is a compatibility subset, not a replacement for every third-party `beacon.h`; anything outside it is written with `resolve`/`syscall` or left in a native BOF.
+The RVM Beacon header covers the pure-logic and agent-backed parts of the BOF Beacon API under the same names: output and formatting, argument parsing, format buffers, heap, tokens, session values, and BOF execution. It is a compatibility subset, not a replacement for every third-party `beacon.h`; anything outside it is written with `resolve`/`syscall` or left in a native BOF.
 
 Output and formatting are handled by the agent runtime, so a script and a BOF look identical in the console. Argument parsing matches the BOF block format, and the parser and format-builder types keep the BOF layout. Three things change when porting: `int` is 64-bit in the guest, format buffers and heap blocks do not grow automatically, and session values are opaque handles rather than guest pointers.
 
@@ -181,7 +181,7 @@ This matters for teams that already build tools as PE executables with the Beaco
 
 ## 4. Stomp Technique Configuration
 
-Module stomping places a BOF or resident module inside the executable section of a real DLL instead of a private allocation. The first implementation used one technique and one fixed set of choices. The payload generator and the live agent now expose the technique as separate settings.
+Module stomping places a BOF or resident module inside the executable section of a real DLL instead of a private allocation. The payload generator and the live agent expose the technique.
 
 | Setting | Values | Applies to | Default |
 |---|---|---|---|
@@ -289,7 +289,7 @@ On x64 the engine is included by default. The `auto` policy selects it when two 
 1. The CPU reports CET shadow-stack support.
 2. Windows reports an active user-mode shadow stack for the process.
 
-If the policy query is unavailable, the engine reports `policy=unknown` and uses a path that works with or without a shadow stack. `config stack byoud` is refused when a shadow stack is active.
+If the policy query is unavailable, the engine reports `policy=unknown` and uses other stack spoofing paths that works with or without a shadow stack. 
 
 ### Commands
 
@@ -372,23 +372,9 @@ The integration has no inbound port. The AI client launches `phantom-mcp` as a l
 AI client (MCP host) <-> phantom-mcp (stdio) <-> phantom server (operator API)
 ```
 
-### Permission layers
-
-An action is allowed only when all three layers permit it:
-
-| Layer | What it controls |
-|---|---|
-| Teamserver runtime settings | Enables MCP service access, sets the server-side policy (`read_only`, `standard`, or `full`), and optionally allows or denies specific tools |
-| Local `phantom-mcp` config | Sets the client-side policy, allow/deny lists, timeouts, TLS verification, and maximum output size |
-| AI client approval | Controls which tool calls the host asks the operator to approve before sending |
-
-The server-side policy is enforced on the teamserver and cannot be widened by the local config. Secret values are hidden from normal results; revealing one requires the explicit reveal tool, `full` policy, and is audited. Output is size-bounded and target output is marked as untrusted engagement data.
-
 ### Service token and settings
 
-An administrator enables MCP under **Runtime Settings → Model Context Protocol (MCP)**, chooses the policy and tool limits, and generates a service token. The token is stored like a credential, can be rotated or revoked, and is only shown once at generation. Revoking or rotating it disconnects active MCP sessions.
-
-The MCP service identity is a fixed, non-admin operator identity authenticated by that token. It is audited as `phantom-mcp` and does not consume a human operator license seat.
+An administrator enables MCP under **Runtime Settings → Model Context Protocol (MCP)**, chooses the policy and tool limits, and generates a service token. The token is stored, can be rotated or revoked, and is only shown once at generation. 
 
 ### Tool coverage
 
@@ -398,7 +384,8 @@ The MCP service identity is a fixed, non-admin operator identity authenticated b
 | `standard` | Reads plus console commands through the normal command path, target and credential records, chat, and agent notes/tags/color |
 | `full` | Payload build/upload/hosting, listeners, profiles, scripts, extensions, VM actions, telemetry testing, bounded artifact fetches, and audited credential secret reveal |
 
-Tool calls that change state are sent once and never replayed automatically; if the acknowledgement is lost, the result is reported as outcome-unknown. User management, terminal shell control, arbitrary filesystem access, task cancellation, and a generic raw API passthrough are deliberately not exposed.
+The MCP service identity is a fixed, non-admin operator identity authenticated by that token. It is audited as `phantom-mcp` and does not consume a human operator license seat.
+
 
 ---
 
