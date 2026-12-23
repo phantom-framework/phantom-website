@@ -62,7 +62,7 @@ export default function Blog() {
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 abstract-grid opacity-40 pointer-events-none" />
 
-          <div className="site-container relative py-24 md:py-32">
+          <div className="site-container relative py-24 md:pt-32 md:pb-16">
             <p className="mb-6 flex items-center gap-3 text-[11px] uppercase font-mono text-muted-foreground">
               <span className="h-1.5 w-1.5 bg-primary" />
               PHANTOM / INSIGHTS
@@ -84,7 +84,7 @@ export default function Blog() {
           </div>
         </section>
 
-        <section className="section-space">
+        <section className="pt-2 pb-16 md:pb-20">
           <div className="site-container">
             <div className="flex items-end justify-between gap-4 border-b border-border pb-6 mb-10">
               <div>
@@ -123,7 +123,7 @@ export default function Blog() {
         </section>
 
         {preReleaseBlogPosts.length > 0 && (
-          <section className="section-space">
+          <section className="pb-24 md:pb-28">
             <div className="site-container">
               <div className="flex items-end justify-between gap-4 border-b border-border pb-6 mb-10">
                 <div>
