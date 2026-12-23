@@ -261,6 +261,16 @@ const comparisons = [
     ],
   },
   {
+    capability: "MODEL CONTEXT PROTOCOL (MCP)",
+    phantom: [
+      "Optional phantom-mcp service bridges AI applications to the operator API over stdio with no new inbound port.",
+      "Three permission layers (server policy, local tool policy, client approval) plus redacted secrets, bounded output, and audited service identity.",
+    ],
+    other: [
+      "MCP support is uncommon, and integrations rarely preserve server-side permissions, licensing, OPSEC, and audit controls.",
+    ],
+  },
+  {
     capability: "PAYLOAD HOSTING",
     phantom: [
       "Upload and serve payloads directly from the operator console.",

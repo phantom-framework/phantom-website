@@ -362,6 +362,46 @@ Exposed handlers run as the operator who called them, so a read-only operator ca
 
 ---
 
+## 8. Model Context Protocol (MCP) Integration
+
+Phantom ships an optional MCP server, `phantom-mcp`, so AI applications that support the Model Context Protocol can inspect engagement data and, when allowed, take actions through the same operator API the web console uses.
+
+The integration has no inbound port. The AI client launches `phantom-mcp` as a local process and speaks MCP over standard input and output; `phantom-mcp` connects out to the teamserver. The teamserver remains authoritative for operator roles, read-only state, licensing, Rules of Engagement, and audit.
+
+```text
+AI client (MCP host) <-> phantom-mcp (stdio) <-> phantom server (operator API)
+```
+
+### Permission layers
+
+An action is allowed only when all three layers permit it:
+
+| Layer | What it controls |
+|---|---|
+| Teamserver runtime settings | Enables MCP service access, sets the server-side policy (`read_only`, `standard`, or `full`), and optionally allows or denies specific tools |
+| Local `phantom-mcp` config | Sets the client-side policy, allow/deny lists, timeouts, TLS verification, and maximum output size |
+| AI client approval | Controls which tool calls the host asks the operator to approve before sending |
+
+The server-side policy is enforced on the teamserver and cannot be widened by the local config. Secret values are hidden from normal results; revealing one requires the explicit reveal tool, `full` policy, and is audited. Output is size-bounded and target output is marked as untrusted engagement data.
+
+### Service token and settings
+
+An administrator enables MCP under **Runtime Settings → Model Context Protocol (MCP)**, chooses the policy and tool limits, and generates a service token. The token is stored like a credential, can be rotated or revoked, and is only shown once at generation. Revoking or rotating it disconnects active MCP sessions.
+
+The MCP service identity is a fixed, non-admin operator identity authenticated by that token. It is audited as `phantom-mcp` and does not consume a human operator license seat.
+
+### Tool coverage
+
+| Policy | Available actions |
+|---|---|
+| `read_only` | Status, agents, tasks, events, console/history, listeners, profiles, payload metadata, credentials metadata (secrets hidden), targets, downloads, screenshots, scripts, VM metadata, audit queries and reports |
+| `standard` | Reads plus console commands through the normal command path, target and credential records, chat, and agent notes/tags/color |
+| `full` | Payload build/upload/hosting, listeners, profiles, scripts, extensions, VM actions, telemetry testing, bounded artifact fetches, and audited credential secret reveal |
+
+Tool calls that change state are sent once and never replayed automatically; if the acknowledgement is lost, the result is reported as outcome-unknown. User management, terminal shell control, arbitrary filesystem access, task cancellation, and a generic raw API passthrough are deliberately not exposed.
+
+---
+
 ## Summary
 
 | Capability | Operator control | Scope |
@@ -373,6 +413,7 @@ Exposed handlers run as the operator who called them, so a read-only operator ca
 | Rules of Engagement | Web UI | Teamserver-wide |
 | CET engine | `auto`, `config stack cet` | Per agent on CET hosts |
 | Scripting | `.pfs` metadata, `pf.*`, `ui.*`, `pf.ui.*` bridge | Teamserver and each operator browser |
+| Model Context Protocol (MCP) | Runtime Settings, service token, local `phantom-mcp` policy | AI client over stdio, server-side policy enforced on teamserver |
 
 The execution layer now has separate controls for how a call is framed, how a script is interpreted, how an object is mapped, which commands are allowed and which stack technique is used. Each control can be changed without rebuilding the whole framework, and each has a recorded fallback when the environment does not allow it. Above that layer, scripting lets server automation and browser UI code reach the same controls through a capability-checked bridge.
 
