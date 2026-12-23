@@ -124,13 +124,9 @@ The result is the same tradecraft continuity as the other surfaces: a technique 
 
 ### 4. Seccomp-Notify Injection on Linux
 
-Spectre, Phantom's Linux agent, supports shellcode injection through seccomp user notifications. The agent starts a target under a filter, then returns a shared object to the target's dynamic linker through `SECCOMP_IOCTL_NOTIF_ADDFD`.
+Spectre supports shellcode injection through seccomp user notifications. The agent starts a target under a filter and delivers the payload through the kernel's notification mechanism without relying on `ptrace` or process memory writes. It works on dynamically linked targets running a supported kernel.
 
-The path avoids `ptrace`, `/proc/<pid>/mem` and `process_vm_writev`. The shellcode arrives through an inherited file descriptor. The loader runs the payload inside the target before its main function.
-
-Linux playbook gain a modern injection primitive that leaves no file on disk and no suspended thread behind. It works on dynamically linked targets running a supported kernel, which covers most Linux services in production.
-
-As we can see from the demonstration below, we got a callback by injecting a Linux implant shellcode into a target `/usr/bin/id`
+The demonstration injects Linux implant shellcode into `/usr/bin/id`.
 
 ![Seccomp-notify injection from the Spectre agent](/assets/blog/tradecraft/phantom-seccomp-inject.png)
 
@@ -138,11 +134,7 @@ As we can see from the demonstration below, we got a callback by injecting a Lin
 
 ### 5. Linux Sleep Masking
 
-An agent that sleeps in the clear leaves its code and strings open to memory scanners for the entire sleep window. Our Windows agent offers multiple sleepmasking algorithms. In order to improve Linux evasion tradecraft, our Linux agent - Spectre masks itself also on every sleep.
-
-With Spectre's `mask_beacon` enabled, the agent encrypts its executable image and any resident UDC2 module. Signature scans over the live image see ciphertext, and cross-process reads through `process_vm_readv` fail on protected pages.
-
-![Spectre image and UDC2 module protected while sleeping](/assets/blog/tradecraft/phantom-spectre-sleepmasking2.png)
+Sleep masking protects agent memory during the sleep window, matching the model used by the Windows agent. With Spectre's `mask_beacon` enabled, the agent masks its executable image and any resident UDC2 module on every sleep.
 
 ---
 
