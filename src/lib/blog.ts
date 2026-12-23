@@ -43,6 +43,18 @@ export const blogPosts: BlogPost[] = postMetadata
   .filter((post) => post.published && post.content.trim().length > 0)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+export function isPreReleasePost(post: BlogPost) {
+  return post.title.includes("[Pre-Release]");
+}
+
+export const latestBlogPosts: BlogPost[] = blogPosts.filter(
+  (post) => !isPreReleasePost(post)
+);
+
+export const preReleaseBlogPosts: BlogPost[] = blogPosts.filter(
+  isPreReleasePost
+);
+
 export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);
 }
