@@ -54,6 +54,16 @@ const comparisons = [
     ],
   },
   {
+    capability: "RUNTIME COMMS HOT-SWAP",
+    phantom: [
+      "Move a live HTTP agent to a different listener or comms profile without re-injection.",
+      "The command is staged by the agent and applied at the top of the next task cycle, after the result reporting the change has been sent on the old generation.",
+    ],
+    other: [
+      "Changing an agent's communication configuration typically requires generating a new payload or redeploying the agent.",
+    ],
+  },
+  {
     capability: "USER-DEFINED REFLECTIVE LOADER (UDRL)",
     phantom: [
       "Operators can supply their own reflective loader to control how the agent is mapped and executed in memory, replacing the default loading flow.",

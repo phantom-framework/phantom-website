@@ -1,7 +1,7 @@
 [
   {
     "slug": "beyond-execution-pipeline",
-    "title": "Phantom C2 v0.1 [ATHENA]: Beyond the Execution Pipeline",
+    "title": "Introducing Phantom C2 v0.1 [ATHENA]",
     "excerpt": "Phantom C2 v0.1 [ATHENA] is the first official release of Phantom. This technical look covers the new execution layer: BeaconGate frame profiles, the RISC-V VM, BOF-PE loading, module stomping, Rules of Engagement and CET-compatible calls.",
     "category": "Engineering",
     "author": "ODUNAYO ALO",

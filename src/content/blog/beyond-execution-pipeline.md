@@ -1,4 +1,4 @@
-# Phantom C2 v0.1 [ATHENA]: Beyond the Execution Pipeline
+# Introducing Phantom C2 v0.1 [ATHENA]
 
 ## Introduction
 
@@ -18,6 +18,21 @@ The common thread is control. Each capability exposes a documented setting or co
 - **CET-compatible call path:** shadow-stack aware calls with automatic fallback.
 - **Scripting runtimes:** server-side and browser-side JavaScript with a typed bridge.
 - **Model Context Protocol:** `phantom-mcp` with server-authoritative policy.
+
+### More v0.1 capabilities, covered in earlier articles
+
+The v0.1 release also includes the capabilities covered in the earlier articles. They are listed here for completeness, with links to the detailed write-ups.
+
+| Capability | What it covers | Read |
+|---|---|---|
+| **Relay and direct deployment** | Serverless cloud relays on AWS, Azure, and GCP, an embedded local relay, direct agent-facing listeners, and the IaC deploy kit. | [Inside Phantom](/blog/inside-phantom) |
+| **UDC2 custom channels** | Operator-written channel modules such as the ICMP channel, loaded into a payload or a live agent, with the Channel Kit and reference controller. | [Inside Phantom](/blog/inside-phantom) |
+| **Kit library and UDRL** | PostEx, Loader, Resource, IaC, Plugin and Channel kits; User-Defined Reflective Loaders with external builders such as Crystal Palace. | [Inside Phantom](/blog/inside-phantom) |
+| **Plugin SDK** | External agents and builders running as supervised processes over JSON-RPC 2.0 on stdin/stdout, with an example agent scaffold and wire tests. | [Inside Phantom](/blog/inside-phantom) |
+| **Post-exploitation execution** | Windows and Linux BOFs, inline and fork-and-run .NET, shellcode and PowerShell execution, an injection technique library, and AMSI/ETW bypass. | [Inside Phantom](/blog/inside-phantom) |
+| **Runtime comms hot-swap** | Move a live HTTP agent to another listener or comms profile without re-injection. | [Inside Phantom](/blog/inside-phantom) |
+| **OPSEC and evasion** | Direct and indirect syscall modes, Windows and Linux sleep obfuscation, heap masking, SNI spoofing, CDN-fronted relays, sandbox evasion and guardrails. | [Inside Phantom](/blog/inside-phantom) |
+| **Tradecraft continuity** | Custom injection providers, inline-execute hooks for BOF pipelines, seccomp-notify injection on Linux and Linux sleep masking. | [Bring Your Tradecraft](/blog/bring-your-tradecraft) |
 
 > Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
