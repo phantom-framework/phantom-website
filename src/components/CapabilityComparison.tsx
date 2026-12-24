@@ -31,6 +31,29 @@ const structural = [
   },
 ];
 
+const evasion = [
+  {
+    title: "Call-path control",
+    detail:
+      "BeaconGate routes selected Windows API calls through an operator-supplied COFF module. Agent-wide stack frame profiles and per-call frames control the call chain, and the same routing covers sleep and active calls.",
+  },
+  {
+    title: "Stack and syscall integrity",
+    detail:
+      "A CET-compatible call path on Windows hosts enforcing shadow stacks, with direct-path fallback when CET is unavailable or the agent is impersonating. Direct and indirect syscall modes cover critical NT APIs and bypass userland hooks.",
+  },
+  {
+    title: "In-memory footprint",
+    detail:
+      "Module stomping places BOF, RVM, UDC2 and loader-wrapped payloads inside a chosen legitimate module. Heap masking, Windows and Linux sleep obfuscation, and a BOF API proxy limit plaintext and private-allocation exposure.",
+  },
+  {
+    title: "Cross-platform coverage",
+    detail:
+      "AMSI and ETW bypass, including .NET execution contexts, alongside polymorphic loading, plus seccomp-notify injection and Linux sleep masking on Spectre.",
+  },
+];
+
 const comparisons = [
   {
     capability: "RELAY AND DIRECT MODES",
@@ -88,7 +111,7 @@ const comparisons = [
     phantom: [
       "Windows: x64 COFF & BOF-PE loader with full Beacon API compatibility and async execution.",
       "Linux: ELF64 loader with broad libc symbol resolution.",
-      "BOF API calls are routed through the agent's evasion layer.",
+      "A BOF API proxy routes calls through the agent's spoofed call stack and indirect syscall path.",
     ],
     other: [
       "BOF support is often Windows-only. Linux BOF execution is rare. API proxying through syscalls is not standard.",
@@ -170,7 +193,7 @@ const comparisons = [
   {
     capability: "SLEEP OBFUSCATION",
     phantom: [
-      "Sleep obfuscation in both Windows and Linux implants, with configurable masking modes and in-memory encryption while the agent sleeps.",
+      "Sleep obfuscation in both Windows and Linux implants, with configurable masking modes, heap masking and in-memory encryption while the agent sleeps.",
       "A sleepmask SDK lets operators author their own masks instead of relying on a fixed vendor-provided implementation.",
     ],
     other: [
@@ -450,11 +473,41 @@ export function CapabilityComparison() {
           </p>
         </div>
 
+        {/* EDR evasion */}
+        <div className="mb-20">
+          <div className="mb-7">
+            <p className="mb-2 font-mono text-xs tracking-widest text-primary">
+              02 / EDR EVASION
+            </p>
+            <h3 className="text-2xl font-semibold">
+              Evasion across the execution path.
+            </h3>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Call routing, stack and syscall handling, memory placement and
+              platform coverage, working together on both Windows and Linux.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {evasion.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-lg border border-border bg-secondary/10 p-5"
+              >
+                <h4 className="text-sm font-semibold">{item.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Full capability comparison */}
         <div>
           <div className="mb-7">
             <p className="mb-2 font-mono text-xs tracking-widest text-primary">
-              02 / CAPABILITY OVERVIEW
+              03 / CAPABILITY OVERVIEW
             </p>
             <h3 className="text-2xl font-semibold">
               Phantom C2 capability comparison

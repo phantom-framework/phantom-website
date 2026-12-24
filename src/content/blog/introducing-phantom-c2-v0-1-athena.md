@@ -4,7 +4,7 @@
 
 **Phantom C2 v0.1** is the first official release of Phantom, an adversary emulation framework with two native deployment modes. Relay mode keeps the teamserver unexposed: relays run as stateless functions on AWS, Azure, or GCP, or as an embedded local relay. Direct mode runs HTTP and DoH listeners straight from the teamserver, the traditional listener model, for operators who prefer it. Every layer from transport to loader to agent is operator-extensible through drop-in kits and plugins.
 
-**v0.1** ships Windows x64 (Eclipse) and Linux x64 (Spectre) agents. Since the private preview, Phantom has gained new execution capabilities, expanded operator tradecraft, and a reworked operational security architecture. Earlier pre-release articles covered the [serverless architecture](/blog/inside-phantom) and the [bring-your-own-tradecraft model](/blog/bring-your-tradecraft); this article covers the v0.1 execution layer: call routing, the RISC-V VM, BOF loading, module placement policy, engagement controls, CET-compatible call handling, and the scripting runtimes that automate the teamserver and browser console.
+**v0.1** ships Windows x64 (Eclipse) and Linux x64 (Spectre) agents. Since the private preview, Phantom has gained new execution capabilities, expanded operator tradecraft, and a reworked operational security architecture, including a unified EDR evasion stack. Earlier pre-release articles covered the [serverless architecture](/blog/inside-phantom) and the [bring-your-own-tradecraft model](/blog/bring-your-tradecraft); this article covers the v0.1 execution layer: call routing, the RISC-V VM, BOF loading, module placement policy, engagement controls, CET-compatible call handling, the EDR evasion stack, and the scripting runtimes that automate the teamserver and browser console.
 
 The common thread is control. Each capability exposes a documented setting or command, applies at runtime where possible, and defines fallback behaviour when a host or configuration does not support it.
 
@@ -14,6 +14,7 @@ The common thread is control. Each capability exposes a documented setting or co
 - **RISC-V VM (RVM):** a resident interpreter on a standard ISA.
 - **BOF-PE:** x64 PE images loaded through the existing BOF command.
 - **Stomp policy:** configurable module placement, updatable on live agents.
+- **EDR evasion stack:** BeaconGate call routing and frame profiles, direct and indirect syscall modes, AMSI/ETW bypass, module stomping, heap masking and Windows/Linux sleep obfuscation.
 - **Rules of Engagement:** server-side command and network controls with audited rejections.
 - **CET-compatible call path:** shadow-stack aware calls with automatic fallback.
 - **Scripting runtimes:** server-side and browser-side JavaScript with a typed bridge.
@@ -101,7 +102,7 @@ The loader binds the Beacon API to the agent's implementation, resolves imports,
 
 ## 4. Stomp Technique Configuration
 
-*Why it matters: placement policy can adapt to the target environment during an engagement, across every resident execution path.*
+*Why it matters: image-backed execution avoids private RWX allocations, and the placement policy can adapt to the target environment across every resident execution path.*
 
 Module stomping lets a BOF or resident module be hosted inside a chosen module rather than a separate allocation. The payload generator and live agent expose the placement policy as a setting that can be updated without rebuilding the payload. The same policy applies across BOF, RVM, UDC2 and loader-wrapped payload mappings, and changes take effect on the next load.
 
@@ -149,7 +150,7 @@ Changes apply to the next task; in-flight tasks are unaffected. Administrators a
 
 ## 6. CET-Compliant Stack Spoofing
 
-*Why it matters: on CET-enabled hosts the agent uses a shadow-stack-compatible path where possible and falls back predictably where it cannot.*
+*Why it matters: on CET-enabled hosts the agent uses a shadow-stack-compatible path so return addresses stay valid under shadow-stack checks, and falls back predictably where it cannot.*
 
 Windows hosts with Intel CET enabled enforce shadow-stack checks on return addresses. Phantom includes a CET-compatible call path for calls that can use it.
 
@@ -165,7 +166,24 @@ config stack cet
 
 ---
 
-## 7. Scripting: Server and Client Runtimes
+## 7. EDR Evasion Across the Execution Layer
+
+*Why it matters: detection engineering looks at the whole call path, not a single API, so the evasion controls need to work together across calls, memory, execution and both platforms.*
+
+The execution controls in this release are also the building blocks of Phantom's EDR evasion stack. They are not separate switches: a routed call, an image-backed module and a CET-compatible frame can all apply to the same task, and each falls back predictably when the host does not support it.
+
+| Layer | Controls |
+|---|---|
+| Call path | BeaconGate routing and frame profiles, CET-compatible calls, direct and indirect syscall modes |
+| Memory | Module stomping across BOF, RVM, UDC2 and loader-wrapped payloads, heap masking, Windows and Linux sleep obfuscation |
+| Execution | AMSI and ETW bypass, including .NET contexts, BOF API proxy, polymorphic loading |
+| Platform | Windows x64 and Linux x64 agents, seccomp-notify injection and Linux sleep masking |
+
+BeaconGate, BOF-PE, stomp policy and CET are covered in this article. Sleep masking, seccomp-notify injection and syscall modes are covered in [Inside Phantom](/blog/inside-phantom) and [Bring Your Tradecraft](/blog/bring-your-tradecraft).
+
+---
+
+## 8. Scripting: Server and Client Runtimes
 
 *Why it matters: teams can automate operator workflows and extend the console in JavaScript without changing server code.*
 
@@ -218,7 +236,7 @@ Exposed handlers run as the calling operator, so a read-only operator can read b
 
 ---
 
-## 8. Model Context Protocol (MCP) Integration
+## 9. Model Context Protocol (MCP) Integration
 
 *Why it matters: AI assistants can work against the operator API while server-side roles, Rules of Engagement, licensing and audit stay authoritative.*
 
@@ -256,6 +274,7 @@ The MCP service identity is a fixed, non-admin operator identity authenticated b
 | Stomp policy | Build options, `config stomp.*` | BOF, RISC-V VM, UDC2, injection providers |
 | Rules of Engagement | Web UI | Teamserver-wide |
 | CET-compatible call path | `auto`, `config stack cet` | Per agent on CET hosts |
+| EDR evasion stack | Evasion profile, gate routing, syscalls, AMSI/ETW, stomp, sleep masks | Per payload, per agent, per call |
 | Scripting | `.pfs` metadata, `pf.*`, `ui.*`, `pf.ui.*` bridge | Teamserver and each operator browser |
 | Model Context Protocol (MCP) | Runtime Settings, service token, local `phantom-mcp` policy | AI client over stdio, server-side policy enforced on teamserver |
 
