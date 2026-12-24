@@ -2,9 +2,9 @@
 
 ## Introduction
 
-Phantom C2 v0.1 [ATHENA] is the first official release of Phantom, an adversary emulation framework with two native deployment modes. Relay mode keeps the teamserver unexposed: relays run as stateless functions on AWS, Azure, or GCP, or as an embedded local relay. Direct mode runs HTTP and DoH listeners straight from the teamserver, the traditional listener model, for operators who prefer it. Every layer from transport to loader to agent is operator-extensible through drop-in kits and plugins.
+**Phantom C2 v0.1 [ATHENA]** is the first official release of Phantom, an adversary emulation framework with two native deployment modes. Relay mode keeps the teamserver unexposed: relays run as stateless functions on AWS, Azure, or GCP, or as an embedded local relay. Direct mode runs HTTP and DoH listeners straight from the teamserver, the traditional listener model, for operators who prefer it. Every layer from transport to loader to agent is operator-extensible through drop-in kits and plugins.
 
-v0.1 ships Windows x64 (Eclipse) and Linux x64 (Spectre) agents. Since the private preview, Phantom has gained new execution capabilities, expanded operator tradecraft, and a reworked operational security architecture. Earlier pre-release articles covered the [serverless architecture](/blog/inside-phantom) and the [bring-your-own-tradecraft model](/blog/bring-your-tradecraft); this article covers the v0.1 execution layer: call routing, the RISC-V VM, BOF loading, module placement policy, engagement controls, CET-compatible call handling, and the scripting runtimes that automate the teamserver and browser console.
+**v0.1** ships Windows x64 (Eclipse) and Linux x64 (Spectre) agents. Since the private preview, Phantom has gained new execution capabilities, expanded operator tradecraft, and a reworked operational security architecture. Earlier pre-release articles covered the [serverless architecture](/blog/inside-phantom) and the [bring-your-own-tradecraft model](/blog/bring-your-tradecraft); this article covers the v0.1 execution layer: call routing, the RISC-V VM, BOF loading, module placement policy, engagement controls, CET-compatible call handling, and the scripting runtimes that automate the teamserver and browser console.
 
 The common thread is control. Each capability exposes a documented setting or command, applies at runtime where possible, and defines fallback behaviour when a host or configuration does not support it.
 
@@ -21,7 +21,7 @@ The common thread is control. Each capability exposes a documented setting or co
 
 ### More v0.1 capabilities, covered in earlier articles
 
-v0.1 also includes the capabilities covered in the earlier articles, but the pre-release write-ups are not a measure of what ships today. Based on private preview feedback, these areas have received substantial improvements and added capability, so current capability should not be judged by those earlier versions. They are listed here for completeness, with links to the detailed write-ups.
+**v0.1** also includes the capabilities covered in the earlier articles, but the pre-release write-ups are not a measure of what ships today. Based on private preview feedback, these areas have received substantial improvements and added capability, so current capability should not be judged by those earlier versions. They are listed here for completeness, with links to the detailed write-ups.
 
 | Capability | What it covers | Read |
 |---|---|---|
