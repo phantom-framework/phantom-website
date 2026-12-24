@@ -1,4 +1,4 @@
-# Introducing Phantom C2 v0.1 [ATHENA]
+# Introducing Phantom C2 v0.1 - ATHENA
 
 ## Introduction
 
