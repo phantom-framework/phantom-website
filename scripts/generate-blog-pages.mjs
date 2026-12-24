@@ -40,6 +40,7 @@ function generateArticleHtml(post) {
 
   const title = escapeHtml(post.title);
   const description = escapeHtml(post.excerpt);
+  const author = escapeHtml(post.author);
   const image = escapeHtml(imageUrl);
   const url = escapeHtml(articleUrl);
   const imageType = getImageType(post.coverImage);
@@ -59,9 +60,11 @@ function generateArticleHtml(post) {
   const articleMetadata = `
     <title>${title} | Hercules Suite</title>
     <meta name="description" content="${description}" />
+    <meta name="author" content="${author}" />
     <link rel="canonical" href="${url}" />
 
     <meta property="og:type" content="article" />
+    <meta property="article:author" content="${author}" />
     <meta property="og:site_name" content="Hercules Suite" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />

@@ -15,24 +15,19 @@ const productImages = [
     label: "Centralised Operations Dashboard with Dock Layout selection",
   },
   {
-    src: "/assets/product/phantom-udc2-channel2.png",
-    alt: "User-Defined C2 Channel implementation",
-    label: "Extensible User-Defined C2 Channels: Implement custom communication channels using operator-developed COFF objects on Windows or ELF objects on Linux, built against Phantom's User-Defined C2 ABI.",
+    src: "/assets/product/phantom-mitre.png",
+    alt: "MITRE ATT&CK mapping",
+    label: "Map every operation activity to MITRE ATT&CK in-console.",
   },
   {
-    src: "/assets/product/phantom-sc.png",
-    alt: "Clean call stack spoofing",
-    label: "Clean Call Stack Spoofing: Apply stack spoofing techniques to reduce the visibility of identifiable call-chain patterns during supported operations.",
+    src: siteConfig.assets.dashboardOverview || "/assets/product/phantom-dotnet.png",
+    alt: ".NET execution",
+    label: "Stack spoofed .NET In-process CLR loading / Fork-and-run execution",
   },
   {
     src: "/assets/product/phantom-audit.png",
     alt: "Tamper-evident audit trail",
-    label: "Tamper-Evident Audit Trails: Export structured audit records that help preserve operational accountability, support activity reviews, and provide evidence for security assessments.",
-  },
-  {
-    src: "/assets/product/phantom-local-terminal.png",
-    alt: "Pseudo-Terminal in-broswer for executing on teamserver host",
-    label: "Pseudo-Terminal in-broswer for executing on teamserver host.",
+    label: "Export tamper-evident audit records to GhostWriter, preserve op accountability, support activity reviews, and provide evidence.",
   },
 ];
 

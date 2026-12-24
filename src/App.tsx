@@ -6,6 +6,8 @@ import About from "./pages/About";
 import Legal from "./pages/Legal";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Pricing from "./pages/Pricing";
+import Download from "./pages/Download";
 
 const App = () => (
   <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false}>
@@ -16,6 +18,8 @@ const App = () => (
         <Route path="/legal" element={<Legal />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/pricing" element={<Pricing />} />
+        <Route path="/download" element={<Download />} />
       </Routes>
     </BrowserRouter>
   </ThemeProvider>

@@ -4,7 +4,7 @@
 
 Access to advanced offensive security tooling, commercial frameworks and the resources needed to develop independent capabilities can be constrained by pricing, regional availability and most especially - licensing restrictions to the global south due to dual-use export controls. Phantom is part of our effort to address this gap by developing and maintaining a capable framework that can serve legitimate security professionals across emerging markets as well as established security industries worldwide.
 
-> Commercial licensing and pricing details will be provided upon request to organisations and teams that have completed the initial access enquiry and vetting process.
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
 
 ---
 
@@ -14,7 +14,7 @@ Phantom's extensibility is built around a collection of specialised development 
 
 | Kit | Description |
 |---|---|
-| **Extension Kit** | A collection of post-exploitation extensions for Windows and Linux implants. Includes BOFs, DLLs, COFF modules and .NET components, alongside an **injection kit** and other reusable execution capabilities. |
+| **PostEx Kit** | A collection of post-exploitation extensions for Windows and Linux implants. Includes BOFs, DLLs, COFF modules and .NET components, alongside an **injection kit** and other reusable execution capabilities. |
 | **Loader Kit** | A customisable loader development environment built around Phantom's User-Defined Reflective Loader (UDRL). Provides greater control over loader implementation, configuration and build workflows through developer-defined profiles and customisation. |
 | **Resource Kit** | Provides tools for Stage 0 customisation and initial access workflows, allowing teams to tailor the framework's initial execution components to their deployment requirements. |
 | **IaC Deploy Kit** | Infrastructure-as-Code tooling for configuring and deploying Phantom's serverless infrastructure and cloud-based communication relays. |
@@ -154,7 +154,6 @@ The SDK includes an example agent scaffold to help developers get started. It pr
 
 This gives developers a working foundation for implementing their own agents, and integrating custom functionality through Phantom's plugin interface.
 
-![PLugin SDK for Custom Agent Integration](/assets/blog/agent-001.png)
 
 ---
 
@@ -211,11 +210,7 @@ Beacon traffic moved from local relay listener to a cloud relay listener:
 
 ## 7. Resource Kit & Scripted Web Delivery
 
-Operators need control over how initial-access stage0 payloads are delivered. The **Resource Kit** allows modification of script templates so it can be customized, and extended. Its Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the relay and renders the stager's cradle against it.
-
-![Resource Kit Stage0 Payloads](/assets/blog/stager-001.png)
-
-> AMSI/ETW Evasion features in the Resource Kit implements **Function Pointer Cache Hijacking**, based on a research by **Amr Thabet**. 
+Operators need control over how initial-access stage0 payloads are delivered. The **Resource Kit** allows modification of script templates so it can be customized, and extended. Its Scripted Web Delivery turns a stager into a short one-liner. This mirrors Cobalt Strike's Scripted Web Delivery workflow: the operator only pastes the cradle into a target shell. The teamserver hosts the deliverable on the listener and renders the stager's cradle against it.
 
 ---
 
@@ -281,8 +276,9 @@ Modern tradecraft requires the flexibility to put them into practice.
 
 These are a tiny subset of the capabilities of the framework. Additional features are being developed and tested. These capabilities provide operators with additional control. 
 
-After months in alpha testing, Phantom is currently available under **Pre-Release**. Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval. Contact `phantom@herculessuite.io`
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
 
+Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval. Contact `phantom@herculessuite.io`
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*

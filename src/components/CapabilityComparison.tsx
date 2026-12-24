@@ -1,72 +1,135 @@
-
-const agents = [
+const structural = [
   {
-    name: "Eclipse",
-    platform: "Windows",
-    language: "C++ / x64 NASM",
-    output: "PIC shellcode, EXE, DLL, Service EXE",
-    linking: "Fully position-independent, zero static imports",
-    bof: "COFF loader with Beacon API compatibility",
-    channels: "HTTP, DNS over HTTPS, TCP, SMB, UDC2 channel modules",
+    title: "Relay-first, direct when you want it",
+    detail:
+      "Relay mode keeps the teamserver unexposed: agents check in through stateless functions on AWS, Azure, or GCP, or an embedded local relay. Direct mode is native too: traditional agent-facing listeners served straight from the teamserver, the familiar model, whenever the operator prefers it.",
   },
   {
-    name: "Spectre",
-    platform: "Linux",
-    language: "C",
-    output: "ELF, raw binary",
-    linking: "PIE with optional musl static linking",
-    bof: "ELF loader with trampoline table resolution",
-    channels: "HTTP, TCP, UDC2 channel modules",
+    title: "User-defined C2 channels (UDC2)",
+    detail:
+      "Transport logic lives in a COFF or ELF module implementing the UDC2 ABI. Embed it in the payload or load it into a live agent without regenerating the payload.",
+  },
+  {
+    title: "Drop-in loaders and stagers",
+    detail:
+      "UDRL, external-builder loaders, and delivery stagers are registered from drop-in extension kits. No teamserver changes or vendor integration required.",
+  },
+  {
+    title: "External agent plugin SDK",
+    detail:
+      "Any beacon or builder integrates as a supervised separate process speaking JSON-RPC 2.0 over stdin/stdout, written in any language.",
+  },
+  {
+    title: "Cross-platform BOF execution",
+    detail:
+      "COFF and BOF-PE on Windows, ELF64 on Linux. BOF API calls route through the agent's evasion layer.",
+  },
+  {
+    title: "Tamper-evident audit trail",
+    detail:
+      "Append-only, hash-chained records of every operator action and command, with exports and telemetry forwarding to Ghostwriter or generic webhooks.",
   },
 ];
 
 const comparisons = [
   {
-    capability: "SERVERLESS INFRASTRUCTURE",
+    capability: "RELAY AND DIRECT MODES",
     phantom: [
-      "Native support for AWS, Azure, and GCP with full Terraform IaC.",
-      "Cloud infrastructure deployment is ephemeral by design. Tear down and redeploy in minutes.",
+      "Relay mode: stateless AWS, Azure, or GCP relay functions, or an embedded local relay. The teamserver has no agent-facing port.",
+      "Direct mode: embedded HTTP and DoH listeners served directly by the teamserver, the traditional listener model, built in for operators who prefer it.",
+      "Full Terraform IaC for cloud relay infrastructure, with ephemeral deployment that can be torn down and redeployed in minutes.",
     ],
     other: [
-      "Most frameworks only natively support vanilla listener (HTTP/S, DNS, SMB) that can be fingerprinted and blocked.",
+      "Other frameworks typically require you to stand up, expose, and harden your own listener infrastructure. Serverless relay hosting is not native to the framework.",
     ],
   },
   {
     capability: "USER-DEFINED C2 CHANNELS (UDC2)",
     phantom: [
-      "Transport logic lives in a loadable module - an operator-written COFF (Windows) or ELF (Linux) object implementing the UDC2 ABI.",
-      "Two deployment modes: embed the module in the payload, or hot-swap it into a running agent without being regenerated.",
+      "Transport logic lives in a loadable module: an operator-written COFF (Windows) or ELF (Linux) object implementing the UDC2 ABI.",
+      "Two deployment modes: embed the module in the payload, or load it into a running agent without regenerating the payload.",
     ],
     other: [
-      "Custom transports usually require modifying the implant or framework source and rebuilding. New protocols typically mean a new listener, a schema change, or a fork of the C2 chain, and live agents cannot switch transport without redeployment.",
+      "Custom transports usually require modifying the implant or framework itself, through source changes or a private fork. New protocols typically mean a new listener, a schema change, or a fork of the C2 chain, and live agents cannot switch transport without redeployment.",
     ],
   },
-{
-  capability: "RUNTIME RELAY LISTENER & PROFILE SWITCHING",
-  phantom: [
-    "Operators can switch between preconfigured relay and listener profiles at runtime without rebuilding the agent.",
-    "Provides operational flexibility when changing communication configurations during an authorised engagement.",
-    "Allows profile management to adapt to different assessment environments without requiring a new agent build for every configuration change.",
-  ],
-  other: [
-    "In frameworks without runtime profile switching, changing communication configurations may require generating a new agent, updating its configuration, or redeploying it.",
-  ],
-},
   {
-    capability: "CDN DOMAIN FRONTING",
+    capability: "RUNTIME COMMS HOT-SWAP",
     phantom: [
-      "First-class CDN relay support across all three cloud providers.",
-      "Agents connect through CloudFront, Azure Front Door, or Cloud CDN. Traffic appears as requests to high-reputation cloud domains.",
-      "Optional custom domain with managed TLS certificates.",
+      "Move a live HTTP agent to a different listener or comms profile without re-injection.",
+      "The command is staged by the agent and applied at the top of the next task cycle, after the result reporting the change has been sent on the old generation.",
     ],
     other: [
-      "Domain fronting support is often manual, fragile, or limited to a single CDN provider.",
+      "Changing an agent's communication configuration typically requires generating a new payload or redeploying the agent.",
+    ],
+  },
+  {
+    capability: "USER-DEFINED REFLECTIVE LOADER (UDRL)",
+    phantom: [
+      "Operators can supply their own reflective loader to control how the agent is mapped and executed in memory, replacing the default loading flow.",
+      "Loader logic is decoupled from the agent build, so custom allocation, relocation, and entry-point handling can be tailored per engagement without forking the implant.",
+    ],
+    other: [
+      "Reflective loading is typically a fixed, vendor-provided implementation. Custom loaders usually require patching framework internals or maintaining a private fork.",
+    ],
+  },
+  {
+    capability: "EXTERNAL AGENT PLUGINS (SDK)",
+    phantom: [
+      "Integrate any external beacon, or your own payload builder/loader, as a supervised separate process speaking JSON-RPC 2.0 over stdin/stdout. Custom agents integrate seamlessly.",
+      "The wire contract is plain JSON, so plugins can be written in any language.",
+    ],
+    other: [
+      "Adding a new implant family usually means changing framework internals, through source modifications or a private fork. Supported agents are limited to the vendor's own implementations.",
+    ],
+  },
+  {
+    capability: "BOF & BOF-PE EXECUTION",
+    phantom: [
+      "Windows: x64 COFF & BOF-PE loader with full Beacon API compatibility and async execution.",
+      "Linux: ELF64 loader with broad libc symbol resolution.",
+      "BOF API calls are routed through the agent's evasion layer.",
+    ],
+    other: [
+      "BOF support is often Windows-only. Linux BOF execution is rare. API proxying through syscalls is not standard.",
+    ],
+  },
+  {
+    capability: "AUDIT TRAIL & OPERATOR ACCOUNTABILITY",
+    phantom: [
+      "Tamper-evident, real-time, append-only audit log of every operator action and command sent to beacons. Each record captures the full command, execution output, operator identity, associated agent, and timestamp.",
+      "Records are hash-chained with HMAC-SHA256 for integrity verification.",
+      "External integrations and telemetry forwarding, including Ghostwriter and generic webhooks, consume sealed audit records.",
+    ],
+    other: [
+      "Audit logging capabilities, coverage, integrity protections, and external telemetry dependencies vary across competing frameworks.",
+    ],
+  },
+  {
+    capability: "RUNTIME CHANNEL MANAGEMENT",
+    phantom: [
+      "Load a UDC2 channel module into a running agent, start or stop it, and update its arguments without regenerating the payload.",
+      "A payload with a bootstrap transport can load a new channel later, without re-embedding it into the payload.",
+    ],
+    other: [
+      "Changing an agent's communication configuration typically requires generating a new payload or redeploying the agent.",
+    ],
+  },
+  {
+    capability: "CDN-FRONTED RELAYS",
+    phantom: [
+      "First-class CDN integration across all three cloud providers: CloudFront on AWS, Azure Front Door on Azure, and Cloud CDN on GCP.",
+      "Agents connect through high-reputation cloud domains, with an optional custom domain and managed TLS certificates.",
+      "Pair with HTTPS SNI spoofing when egress controls inspect hostnames.",
+    ],
+    other: [
+      "CDN-fronted relay hosting is usually manual, provider-specific, or not supported out of the box.",
     ],
   },
   {
     capability: "HTTPS SNI SPOOFING",
     phantom: [
-      "Windows & Linux Agents supports spoofing the Server Name Indication (SNI) hostname used during HTTPS TLS handshakes.",
+      "Windows and Linux agents support spoofing the Server Name Indication (SNI) hostname used during HTTPS TLS handshakes.",
       "Bypass network controls and filtering rules that make decisions based on observed SNI values.",
     ],
     other: [
@@ -85,31 +148,20 @@ const comparisons = [
     ],
   },
   {
-    capability: "POLYMORPHIC LOADER",
+    capability: "LLVM-BASED POLYMORPHIC LOADER",
     phantom: [
-      "Every build produces a unique binary. Randomized function names, variable names, hash seeds, and junk code insertion.",
+      "Every build produces a unique binary.",
       "Multi-layer string obfuscation with randomized encoding per build.",
-      "Shellcode encryption with a fresh key per build.",
     ],
     other: [
       "Operators often rely on external packers, manual obfuscation, or static loader templates that share signatures across deployments.",
     ],
   },
   {
-    capability: "USER-DEFINED REFLECTIVE LOADER (UDRL)",
-    phantom: [
-      "Operators can supply their own reflective loader to control how the agent is mapped and executed in memory, replacing the default loading flow.",
-      "Loader logic is decoupled from the agent build, so custom allocation, relocation, and entry-point handling can be tailored per engagement without forking the implant.",
-    ],
-    other: [
-      "Reflective loading is typically a fixed, vendor-provided implementation. Custom loaders usually require patching framework internals or maintaining a private fork.",
-    ],
-  },
-  {
     capability: "MODULE STOMPING",
     phantom: [
-      "Shellcode is planted into a legitimate module's memory range rather than privately allocated regions.",
-      "BOF execution originates from a signed module, blending into normal process memory layout.",
+      "BOF, RVM, UDC2, and loader-wrapped payloads can be hosted inside a chosen legitimate module rather than a separate allocation.",
+      "The placement policy is configurable per payload and can be updated on a live agent, taking effect on the next load.",
     ],
     other: [
       "Shellcode typically runs from privately allocated RWX memory, which is more visible to memory scanners and ETW telemetry.",
@@ -118,18 +170,18 @@ const comparisons = [
   {
     capability: "SLEEP OBFUSCATION",
     phantom: [
-      "Sleep obfuscation support in Windows & Linux implants, with configurable masking modes.",
-      "In-memory content is encrypted while the agent sleeps.",
+      "Sleep obfuscation in both Windows and Linux implants, with configurable masking modes and in-memory encryption while the agent sleeps.",
+      "A sleepmask SDK lets operators author their own masks instead of relying on a fixed vendor-provided implementation.",
     ],
     other: [
-      "Often based on public x64-only sleep mask techniques that are well-signatured.",
+      "Sleep obfuscation is often a fixed, vendor-provided technique; custom masks may not be supported.",
     ],
   },
   {
-    capability: "STACK SPOOFING",
+    capability: "STACK SPOOFING & CET-COMPATIBLE CALLS",
     phantom: [
-      "Experimental CET-compliant stack spoofing. and synthetic stack frame forgery fallback that presents a clean, legitimate-looking call chain.",
-      "Applied to every API call.",
+      "CET-compatible call path on Windows hosts enforcing Intel CET shadow stacks, with a direct-path fallback when CET is unavailable or the agent is impersonating another user.",
+      "BeaconGate synthetic stack frame forgery with agent-wide profiles and per-call frames for routed API calls.",
     ],
     other: [
       "Stack spoofing is often limited to sleep calls or a narrow set of APIs, leaving other calls exposed to stack-walking detections.",
@@ -162,50 +214,29 @@ const comparisons = [
       "Output placement: body, header, cookie, or parameter.",
     ],
     other: [
-      "Profile systems exist but are often limited in transform depth or lack per-URI granularity.",
+      "Profile systems vary in format and transform depth.",
     ],
   },
   {
-    capability: "VIRTUAL MACHINE EXECUTION",
+    capability: "RISC-V VIRTUAL MACHINE (RVM)",
     phantom: [
-      "Custom bytecode RISC-V VM with a full instruction set and native function interop.",
-      "Server-side assembler compiles VM programs for deployment to agents.",
-      "Beacon API integration: output, token manipulation, and file downloads from VM programs.",
+      "Resident RISC-V VM interpreter on x64, mapped once per agent process with bounded guest memory.",
+      "Standard RISC-V ISA with a server-side assembler, plus a Beacon API compatibility layer covering output, formatting, argument parsing, heap/tokens, session values, and nested x64 COFF BOF execution.",
+      "The interpreter participates in the agent's sleep lifecycle and routes native calls through the normal call path.",
     ],
     other: [
       "Not commonly available. Post-exploitation logic typically runs as shellcode or BOFs with no abstraction layer.",
     ],
   },
   {
-    capability: "BOF & BOF-PE EXECUTION",
-    phantom: [
-      "Windows: COFF & BOF-PE loader with full Beacon API compatibility and Async execution.",
-      "Linux: ELF64 loader with broad libc symbol resolution.",
-      "BOF API calls are routed through the agent's evasion layer.",
-    ],
-    other: [
-      "BOF support is often Windows-only. Linux BOF execution is rare. API proxying through syscalls is not standard.",
-    ],
-  },
-  {
     capability: "EXTENSION SYSTEM",
     phantom: [
-      "JavaScript scripting engine with sandboxed execution, import system, typed command definitions.",
-      "Supports pre-hook argument parsing, agent automation, BOF/VM parameter packing, post-hook operations, eventing, teamserver control, scheduled jobs, dispatch commands to beacons en-masse.",
+      "JavaScript scripting engine with sandboxed execution, an import system, and typed command definitions.",
+      "Supports teamserver control, client UI control, pre-hook argument parsing, agent automation, BOF/VM parameter packing, post-hook operations, eventing, scheduled jobs, and dispatching commands across beacons en masse.",
       "Hot-loadable extension packs with platform and agent-type filtering.",
     ],
     other: [
-      "Lack runtime loading and a dedicated extension API support.",
-    ],
-  },
-  {
-    capability: "EXTERNAL AGENT PLUGINS (SDK)",
-    phantom: [
-      "Integrate any external beacon - or your own payload builder/loader - as a supervised separate process speaking JSON-RPC 2.0 over stdin/stdout. Custom agents integrate seamlessly.",
-      "The wire contract is plain JSON, so plugins can be written in any language.",
-    ],
-    other: [
-      "Adding a new implant family usually means patching framework internals, recompiling the teamserver, and maintaining a fork. Supported agents are limited to the vendor's own implementations.",
+      "Extension models vary: some frameworks expose scripting for commands and plugins, while deeper integration may require source changes.",
     ],
   },
   {
@@ -251,17 +282,6 @@ const comparisons = [
     ],
   },
   {
-    capability: "PRIVILEGE ESCALATION",
-    phantom: [
-      "Token impersonation to SYSTEM and TrustedInstaller.",
-      "Multiple UAC bypass techniques (SSPI Datagram, Registry Shell Command).",
-      "DCOMPotato for SeImpersonate to SYSTEM.",
-    ],
-    other: [
-      "Elevation paths are available but often depend on external binaries or well-signatured public tools.",
-    ],
-  },
-  {
     capability: "ACTIVE DIRECTORY",
     phantom: [
       "Credential extraction results are automatically parsed and fed into the framework's credential store. DCSync hashes, LAPS passwords, and Kerberos keys appear in the operator console immediately.",
@@ -273,9 +293,19 @@ const comparisons = [
     ],
   },
   {
-    capability: "CLOUD PAYLOAD HOSTING",
+    capability: "MODEL CONTEXT PROTOCOL (MCP)",
     phantom: [
-      "Upload and serve payloads via Stateless relays directly from the operator console.",
+      "Optional phantom-mcp service bridges AI applications to the operator API over stdio.",
+      "Three permission layers (server policy, local tool policy, client approval) plus redacted secrets, bounded output, and audited service identity.",
+    ],
+    other: [
+      "MCP support is uncommon, and integrations rarely preserve server-side permissions, licensing, OPSEC, and audit controls.",
+    ],
+  },
+  {
+    capability: "PAYLOAD HOSTING",
+    phantom: [
+      "Upload and serve payloads directly from the operator console.",
       "Host and unhost payloads on demand. Cloud storage lifecycle is fully managed by the teamserver.",
     ],
     other: [
@@ -285,7 +315,7 @@ const comparisons = [
   {
     capability: ".NET & PE EXECUTION",
     phantom: [
-      "In-process or Fork-and-run .NET assembly execution with synchronous and async modes.",
+      "In-process or fork-and-run .NET assembly execution with synchronous and async modes.",
       "Unmanaged PE execution in agent memory with support for EXE and DLL binaries, method selection, PE caching, and dependency loading.",
       "AMSI and ETW bypass applied to .NET execution contexts.",
     ],
@@ -294,52 +324,14 @@ const comparisons = [
     ],
   },
   {
-    capability: "OPERATIONAL GUARDRAILS",
+    capability: "RULES OF ENGAGEMENT & GUARDRAILS",
     phantom: [
-      "Target validation by username, hostname, IP address, and domain.",
-      "Kill date with automatic agent self-termination.",
-      "Worktime restrictions to limit activity to defined hours.",
+      "Administrator-enforced Rules of Engagement policy checked on the teamserver before every task is queued or delivered.",
+      "Locked command patterns and blocked IPv4/IPv6 networks. Rejected tasks never reach the beacon, and every rejection is written to the audit log.",
+      "Target validation by username, hostname, IP address, and domain, plus kill date and worktime restrictions.",
     ],
     other: [
-      "Guardrails are often limited to kill dates. Target-aware execution constraints are uncommon.",
-    ],
-  },
-  {
-    capability: "AUDIT TRAIL & OPERATOR ACCOUNTABILITY",
-    phantom: [
-      "Maintains a tamper-evident, real-time, append-only audit log of every operator action and command sent to beacons. Each record captures the full command, execution output, operator identity, associated agent, and timestamp.",
-      "External integrations, including Ghostwriter and generic webhooks, consume sealed audit records.",
-    ],
-    other: [
-      "Audit logging capabilities, coverage, integrity protections, and external telemetry dependencies vary across competing frameworks.",
-    ],
-  },
-  {
-    capability: "SECURITY TELEMETRY",
-    phantom: [
-      "Agents report target security posture on check-in: CFG, HVCI, DSE, Secure Boot, test signing, debug mode.",
-      "Operators see the defensive landscape before tasking.",
-    ],
-    other: [
-      "Security feature detection is usually a manual post-exploitation step rather than an automatic check-in property.",
-    ],
-  },
-  {
-    capability: "OPERATOR CONSOLE",
-    phantom: [
-      "Real-time web UI over WebSocket. Session table, network graph, and global task views. Tabbed lower pane with drag-and-drop reordering and side-by-side split.",
-      "Dock layout selection support.",
-      "Per-agent console, file browser, process browser, and screenshot gallery.",
-      "Integrated credential store with search, export, and automatic population from post-exploitation output.",
-      "Payload store, tunnel manager, target tracker, team chat, and event log.",
-      "Built-in pf script editor, VM bytecode editor, and communication profile editor.",
-      "UDC2 channel manager: define channels from kit modules, bind them to relay listeners, validate arguments, and export controller configuration.",
-      "Multi-operator presence: see who is online, which agent they are focused on, and when they are typing.",
-      "Role-based access control with admin and operator roles. Read-only mode for observers.",
-      "One-click operation report export as a self-contained PDF document. All operational data is mapped to MITRE ATT&CK tactics and techniques. Includes tactic/technique distribution charts, IOC extraction, and a filterable chronological timeline.",
-    ],
-    other: [
-      "Most frameworks provide a CLI or basic web UI. Integrated editors, multi-operator presence, and automatic credential/target population from tool output are uncommon.",
+      "Guardrails are often limited to kill dates. Target-aware execution constraints and server-side enforcement are uncommon.",
     ],
   },
 ];
@@ -352,7 +344,7 @@ export function CapabilityComparison() {
         {/* Section introduction */}
         <div className="mb-16 max-w-3xl">
           <p className="mb-4 font-mono text-xs tracking-[0.2em] text-primary">
-            PHANTOM C2 / CAPABILITY MATRIX
+            PHANTOM / CAPABILITY MATRIX
           </p>
 
           <h2 className="text-3xl font-semibold tracking-tight sm:text-5xl">
@@ -362,8 +354,34 @@ export function CapabilityComparison() {
           <p className="mt-6 leading-relaxed text-muted-foreground">
             Explore the architecture, agent capabilities, infrastructure
             options, extensibility and operator experience that define
-            Phantom C2.
+            Phantom.
           </p>
+        </div>
+
+        {/* Structural differentiators */}
+        <div className="mb-20">
+          <div className="mb-7">
+            <p className="mb-2 font-mono text-xs tracking-widest text-primary">
+              00 / STRUCTURALLY DIFFERENT
+            </p>
+            <h3 className="text-2xl font-semibold">
+              Where Phantom changes the model.
+            </h3>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {structural.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-lg border border-border bg-secondary/10 p-5"
+              >
+                <h4 className="text-sm font-semibold">{item.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Native agent comparison */}
@@ -425,6 +443,10 @@ export function CapabilityComparison() {
             These are the built-ins. Any other beacon - your own implant,
             a team-specific loader, a research agent - slots in as an external
             process through the plugin SDK.
+          </p>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            v0.1 scope: Windows x64 (Eclipse) and Linux x64 (Spectre). macOS is
+            not part of the v0.1 release. UDC2 channel modules are x64-only.
           </p>
         </div>
 
@@ -510,8 +532,10 @@ export function CapabilityComparison() {
 
           <div className="mt-5 flex flex-col gap-2 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
             <span>PHANTOM C2 BY HERCULES SUITE</span>
-            <span>
-              Comparative descriptions.
+            <span className="sm:max-w-[560px] sm:text-right">
+              Comparative statements reflect publicly documented capabilities
+              of commonly used frameworks as of the release date. Configurations
+              and versions vary.
             </span>
           </div>
         </div>

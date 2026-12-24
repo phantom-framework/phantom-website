@@ -5,10 +5,12 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   category: string;
+  author: string;
   date: string;
   readingTime: string;
   coverImage: string;
   published: boolean;
+  preRelease: boolean;
   content: string;
 }
 
@@ -17,10 +19,12 @@ interface BlogPostMetadata {
   title: string;
   excerpt: string;
   category: string;
+  author: string;
   date: string;
   readingTime: string;
   coverImage: string;
   published: boolean;
+  preRelease?: boolean;
 }
 
 const markdownFiles = import.meta.glob("../content/blog/*.md", {
@@ -36,10 +40,23 @@ const markdownFiles = import.meta.glob("../content/blog/*.md", {
 export const blogPosts: BlogPost[] = postMetadata
   .map((post) => ({
     ...post,
+    preRelease: post.preRelease ?? false,
     content: markdownFiles[`../content/blog/${post.slug}.md`] ?? "",
   }))
   .filter((post) => post.published && post.content.trim().length > 0)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+export function isPreReleasePost(post: BlogPost) {
+  return post.preRelease;
+}
+
+export const latestBlogPosts: BlogPost[] = blogPosts.filter(
+  (post) => !isPreReleasePost(post)
+);
+
+export const preReleaseBlogPosts: BlogPost[] = blogPosts.filter(
+  isPreReleasePost
+);
 
 export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);

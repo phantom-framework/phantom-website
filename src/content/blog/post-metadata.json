@@ -1,22 +1,38 @@
 [
   {
+    "slug": "introducing-phantom-c2-v0-1-athena",
+    "title": "Introducing Phantom C2 v0.1 - ATHENA",
+    "excerpt": "Phantom C2 v0.1 is the first release of Phantom. This technical look covers the new execution layer: BeaconGate frame profiles, the RISC-V VM, BOF-PE loading, module stomping, Rules of Engagement and CET-compatible calls.",
+    "category": "Engineering",
+    "author": "ODUNAYO ALO",
+    "date": "2026-12-13",
+    "readingTime": "14 min read",
+    "coverImage": "/assets/blog/capabilities/introducing-phantom-c2-v0-1-athena.jpeg",
+    "published": true,
+    "preRelease": false
+  },
+  {
     "slug": "inside-phantom",
     "title": "Inside Phantom: Serverless Architecture and Extensible Execution",
     "excerpt": "An in-depth look at Phantom's architecture, covering serverless deployment, communication channels, post-exploitation execution, RISC-V virtualisation, reflective loaders, OPSEC capabilities and developer extensibility through its SDKs and plugin system.",
     "category": "Engineering",
+    "author": "ODUNAYO ALO",
     "date": "2026-12-03",
     "readingTime": "10 min read",
     "coverImage": "/assets/blog/phantom-cover.png",
-    "published": true
+    "published": true,
+    "preRelease": true
   },
   {
     "slug": "bring-your-tradecraft",
     "title": "Bring Your Tradecraft: Injection, Execution Hooks and Memory Tradecraft",
     "excerpt": "How Phantom lets red teams keep their existing injection, BOF pipeline, custom sleep masks and Linux tradecraft while adopting a modern adversary emulation framework.",
     "category": "Tradecraft",
+    "author": "ODUNAYO ALO",
     "date": "2026-12-06",
     "readingTime": "6 min read",
     "coverImage": "/assets/blog/tradecraft/phantom-tradecraft-cover.jpg",
-    "published": true
+    "published": true,
+    "preRelease": true
   }
 ]

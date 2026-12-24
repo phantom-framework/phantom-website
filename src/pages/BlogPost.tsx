@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { formatBlogDate, getBlogPost } from "@/lib/blog";
+
+const legacyPostSlugs: Record<string, string> = {
+  "beyond-execution-pipeline": "introducing-phantom-c2-v0-1-athena",
+};
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -30,6 +34,10 @@ export default function BlogPost() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [lightbox]);
+
+  if (slug && legacyPostSlugs[slug]) {
+    return <Navigate to={`/blog/${legacyPostSlugs[slug]}`} replace />;
+  }
 
   if (!post) {
     return (
@@ -84,7 +92,16 @@ export default function BlogPost() {
                 {post.title}
               </h1>
 
-              <p className="mt-7 max-w-[720px] text-[14px] md:text-[16px] leading-[1.9] text-muted-foreground">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <span className="text-[11px] uppercase font-mono text-muted-foreground">
+                  Written by
+                </span>
+                <span className="text-[12px] md:text-[13px] uppercase font-mono font-bold tracking-wide text-foreground">
+                  {post.author}
+                </span>
+              </div>
+
+              <p className="mt-6 max-w-[720px] text-[14px] md:text-[16px] leading-[1.9] text-muted-foreground">
                 {post.excerpt}
               </p>
 

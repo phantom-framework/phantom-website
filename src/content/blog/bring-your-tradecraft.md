@@ -6,6 +6,8 @@ Red teams earn their edge over time. Custom BOFs, injection chains, BOF pipeline
 
 With Phantom, the answer is yes! The framework ships with a complete toolset, then opens the same surfaces so teams can add their own techniques. Five of those surfaces follow:
 
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
+
 ---
 
 ## Windows 
@@ -14,38 +16,9 @@ With Phantom, the answer is yes! The framework ships with a complete toolset, th
 
 Phantom's Eclipse agent ships with a working injection library. It covers the common full chains and the pieces used to build them. Teams can use it as it is, or extend it with techniques they have built themselves.
 
-Every injection is a chain of 3 decisions: how memory is allocated in the target, how its written into and how execution starts. The library exposes all layers, so operators can assemble combinations for each engagement.
+Every injection is a chain of 3 decisions: how memory is allocated in the target, how its written into and how execution starts. The library exposes all layers, so operators can assemble combinations for each engagement. Injection techniques can be registered during payload generation, or configured at runtime. 
 
-| Layer | Technique | What it does |
-|---|---|---|
-| Fullchain | CreateRemoteThread | Allocates memory, writes the payload and starts a new thread in the target. |
-| Fullchain | EarlyBird | Starts a suspended process, places the payload, queues APC and resumes it. |
-| Fullchain | ThreadHijack | Redirects an existing thread to the payload. |
-| Fullchain | SectionMap | Maps a section into the target and executes from that view. |
-| Fullchain | TimerCallback | Runs the payload through a Windows timer queue callback. |
-
-
-| Layer | Technique | What it does |
-|---|---|---|
-| Allocation | VirtualAllocEx | Standard Win32 remote allocation. |
-| Allocation | NtAllocateVirtualMemory | Native allocation call for lower-level execution chains. |
-| Allocation | SectionMap | Allocates through a shared section instead of a private region. |
-| Allocation | RWX allocation | Allocates one region with read, write and execute rights. |
-
-| Layer | Technique | What it does |
-|---|---|---|
-| Execution | CreateRemoteThread | Starts a new thread through the Win32 API. |
-| Execution | NtCreateThreadEx | Native thread creation with more control over flags. |
-| Execution | EarlyBirdAPC | Queues an APC to a thread before the process entry point runs. |
-| Execution | ThreadHijack | Reuses an existing thread instead of creating one. |
-| Execution | TimerCallback | Runs the payload through a timer queue callback. |
-| Execution | RtlCreateUserThread | Creates a thread through an ntdll helper. |
-
-Some names appear in more than one layer because the same primitive can serve as a complete technique or as one step inside another. 
-
-Injection techniques can be registered during payload generation, or configured at runtime. 
-
-When a team has a technique outside this set, a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. This keeps your proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts.  
+When a team has a technique outside our built-in injection techniques; a custom provider gives complete freedom to integrate it. The provider can replace the allocation step, the execution step, or the entire chain with a BOF built in house. Providers are registered using the Phantom Scripting Engine. This keeps your proven techniques in use. A team does not have to wait for a vendor release to run a technique it already trusts.  
 
 A demonstrated example here, used an example `test-simple` BOF provider to perform custom injection with a Windows shellcode. The extension script is loaded on the teamserver (Phantom Scripting Engine) to register the new custom provider, then the operator parsed `--provider test-simple` flag to the `postex` command to override the default injection methods in favor of the `test-simple` injection BOF. This can be used for any injection operations like shellcode injection, .NET explicit/fork-and-run injection. 
 
@@ -107,9 +80,7 @@ Everything is configurated at payload generation's evasion profile and also cont
 
 Teams that already maintain a sleepmask can keep it, using our `phantom-sleepmask-sdk` which provides the C ABI, a shared `Gate.h`, and an example that exports `sleep_mask`. 
 
-![phantom-sleepmask-sdk](/assets/blog/tradecraft/phantom-beacon-gate2.png)
-
-The mask can call back into the agent for stack-spoofed execution and can still reach the built-in Timer, Ekko, Zilean and Foliage techniques when it needs them.
+The mask can call back into the agent for stack-spoofed execution and can still reach the built-in sleep techniques when it needs them.
 
 ![BeaconGate showing gate state and routed API calls on a live Eclipse agent](/assets/blog/tradecraft/phantom-beacon-gate.png)
 
@@ -124,13 +95,9 @@ The result is the same tradecraft continuity as the other surfaces: a technique 
 
 ### 4. Seccomp-Notify Injection on Linux
 
-Spectre, Phantom's Linux agent, supports shellcode injection through seccomp user notifications. The agent starts a target under a filter, then returns a shared object to the target's dynamic linker through `SECCOMP_IOCTL_NOTIF_ADDFD`.
+Spectre supports shellcode injection through seccomp user notifications. The agent starts a target under a filter and delivers the payload through the kernel's notification mechanism without relying on `ptrace` or process memory writes. It works on dynamically linked targets running a supported kernel.
 
-The path avoids `ptrace`, `/proc/<pid>/mem` and `process_vm_writev`. The shellcode arrives through an inherited file descriptor. The loader runs the payload inside the target before its main function.
-
-Linux playbook gain a modern injection primitive that leaves no file on disk and no suspended thread behind. It works on dynamically linked targets running a supported kernel, which covers most Linux services in production.
-
-As we can see from the demonstration below, we got a callback by injecting a Linux implant shellcode into a target `/usr/bin/id`
+The demonstration injects Linux implant shellcode into `/usr/bin/id`.
 
 ![Seccomp-notify injection from the Spectre agent](/assets/blog/tradecraft/phantom-seccomp-inject.png)
 
@@ -138,11 +105,7 @@ As we can see from the demonstration below, we got a callback by injecting a Lin
 
 ### 5. Linux Sleep Masking
 
-An agent that sleeps in the clear leaves its code and strings open to memory scanners for the entire sleep window. Our Windows agent offers multiple sleepmasking algorithms. In order to improve Linux evasion tradecraft, our Linux agent - Spectre masks itself also on every sleep.
-
-With Spectre's `mask_beacon` enabled, the agent encrypts its executable image and any resident UDC2 module. Signature scans over the live image see ciphertext, and cross-process reads through `process_vm_readv` fail on protected pages.
-
-![Spectre image and UDC2 module protected while sleeping](/assets/blog/tradecraft/phantom-spectre-sleepmasking2.png)
+Sleep masking protects agent memory during the sleep window, matching the model used by the Windows agent. With Spectre's `mask_beacon` enabled, the agent masks its executable image and any resident UDC2 module on every sleep.
 
 ---
 
@@ -156,7 +119,11 @@ Phantom is built for teams that want a capable framework without leaving their t
 
 ## Request Access / Demo
 
-Phantom is available under pre-release to vetted security professionals and teams. Access is subject to application, review and approval. Contact `phantom@herculessuite.io`
+Phantom was still under pre-release at this article's published date. 
+
+> At the time of this publication, Phantom was still in its pre-release phase. Following months of closed alpha testing and continued development, Phantom has since progressed to v0.1. The capabilities and implementation details described in this article reflect the state of the framework at that time and should not be taken as a representation of the current release. Phantom has since evolved considerably, with expanded capabilities and significant engineering improvements beyond what is covered here.
+
+Access is controlled and sold exclusively to vetted security professionals and teams, subject to application, review and approval. Contact `phantom@herculessuite.io`
 
 **Phantom by Hercules Suite**  
 *Purpose-Built for Modern Tradecraft*

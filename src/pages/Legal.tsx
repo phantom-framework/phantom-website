@@ -1,5 +1,6 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   FileText,
@@ -585,7 +586,19 @@ function PrivacyNotice() {
 }
 
 export default function Legal() {
-  const [active, setActive] = useState<DocumentId>("terms");
+  const [searchParams] = useSearchParams();
+  const docParam = searchParams.get("doc");
+  const [active, setActive] = useState<DocumentId>(() =>
+    documents.some((doc) => doc.id === docParam)
+      ? (docParam as DocumentId)
+      : "terms",
+  );
+
+  useEffect(() => {
+    if (docParam && documents.some((doc) => doc.id === docParam)) {
+      setActive(docParam as DocumentId);
+    }
+  }, [docParam]);
 
   const current = documents.find((item) => item.id === active)!;
 
