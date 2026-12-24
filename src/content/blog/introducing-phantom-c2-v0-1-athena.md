@@ -21,7 +21,7 @@ The common thread is control. Each capability exposes a documented setting or co
 
 ### More v0.1 capabilities, covered in earlier articles
 
-The v0.1 release also includes the capabilities covered in the earlier articles. They are listed here for completeness, with links to the detailed write-ups.
+v0.1 also includes the capabilities covered in the earlier articles, but the pre-release write-ups are not a measure of what ships today. Based on private preview feedback, these areas have received substantial improvements and added capability, so current capability should not be judged by those earlier versions. They are listed here for completeness, with links to the detailed write-ups.
 
 | Capability | What it covers | Read |
 |---|---|---|
