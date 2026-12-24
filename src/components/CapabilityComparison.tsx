@@ -75,7 +75,7 @@ const comparisons = [
   {
     capability: "BOF & BOF-PE EXECUTION",
     phantom: [
-      "Windows: COFF & BOF-PE loader with full Beacon API compatibility and async execution.",
+      "Windows: x64 COFF & BOF-PE loader with full Beacon API compatibility and async execution.",
       "Linux: ELF64 loader with broad libc symbol resolution.",
       "BOF API calls are routed through the agent's evasion layer.",
     ],
@@ -149,8 +149,8 @@ const comparisons = [
   {
     capability: "MODULE STOMPING",
     phantom: [
-      "Shellcode is planted into a legitimate module's memory range rather than privately allocated regions.",
-      "BOF execution and resident module execution originates from a signed module, blending into normal process memory layout.",
+      "BOF, RVM, UDC2, and loader-wrapped payloads can be hosted inside a chosen legitimate module rather than a separate allocation.",
+      "The placement policy is configurable per payload and can be updated on a live agent, taking effect on the next load.",
     ],
     other: [
       "Shellcode typically runs from privately allocated RWX memory, which is more visible to memory scanners and ETW telemetry.",
@@ -167,10 +167,10 @@ const comparisons = [
     ],
   },
   {
-    capability: "STACK SPOOFING",
+    capability: "STACK SPOOFING & CET-COMPATIBLE CALLS",
     phantom: [
-      "CET-compliant stack spoofing with a synthetic stack frame forgery fallback that presents a clean, legitimate-looking call chain.",
-      "Applied to every API call.",
+      "CET-compatible call path on Windows hosts enforcing Intel CET shadow stacks, with a direct-path fallback when CET is unavailable or the agent is impersonating another user.",
+      "BeaconGate synthetic stack frame forgery with agent-wide profiles and per-call frames for routed API calls.",
     ],
     other: [
       "Stack spoofing is often limited to sleep calls or a narrow set of APIs, leaving other calls exposed to stack-walking detections.",
@@ -207,11 +207,11 @@ const comparisons = [
     ],
   },
   {
-    capability: "VIRTUAL MACHINE EXECUTION",
+    capability: "RISC-V VIRTUAL MACHINE (RVM)",
     phantom: [
-      "Custom bytecode VM with a full instruction set and native function interop.",
-      "Server-side assembler compiles VM programs for deployment to agents.",
-      "Beacon API integration: output, token manipulation, and file downloads from VM programs.",
+      "Resident RISC-V VM interpreter on x64, mapped once per agent process with bounded guest memory.",
+      "Standard RISC-V ISA with a server-side assembler, plus a Beacon API compatibility layer covering output, formatting, argument parsing, heap/tokens, session values, and nested x64 COFF BOF execution.",
+      "The interpreter participates in the agent's sleep lifecycle and routes native calls through the normal call path.",
     ],
     other: [
       "Not commonly available. Post-exploitation logic typically runs as shellcode or BOFs with no abstraction layer.",
@@ -315,12 +315,12 @@ const comparisons = [
   {
     capability: "RULES OF ENGAGEMENT & GUARDRAILS",
     phantom: [
-      "Target validation by username, hostname, IP address, and domain.",
-      "Kill date with automatic agent self-termination.",
-      "Worktime restrictions to limit activity to defined hours.",
+      "Administrator-enforced Rules of Engagement policy checked on the teamserver before every task is queued or delivered.",
+      "Locked command patterns and blocked IPv4/IPv6 networks. Rejected tasks never reach the beacon, and every rejection is written to the audit log.",
+      "Target validation by username, hostname, IP address, and domain, plus kill date and worktime restrictions.",
     ],
     other: [
-      "Guardrails are often limited to kill dates. Target-aware execution constraints are uncommon.",
+      "Guardrails are often limited to kill dates. Target-aware execution constraints and server-side enforcement are uncommon.",
     ],
   },
 ];
