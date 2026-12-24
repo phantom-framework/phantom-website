@@ -2,7 +2,7 @@ const structural = [
   {
     title: "Relay-first, direct when you want it",
     detail:
-      "Relay mode keeps the teamserver unexposed: agents check in through stateless functions on AWS, Azure, or GCP, or an embedded local relay. Direct mode is native too: embedded HTTP and DoH listeners served straight from the teamserver, the traditional model, whenever the operator prefers it.",
+      "Relay mode keeps the teamserver unexposed: agents check in through stateless functions on AWS, Azure, or GCP, or an embedded local relay. Direct mode is native too: traditional agent-facing listeners served straight from the teamserver, the familiar model, whenever the operator prefers it.",
   },
   {
     title: "User-defined C2 channels (UDC2)",
