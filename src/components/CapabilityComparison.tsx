@@ -10,9 +10,9 @@ const structural = [
       "Transport logic lives in a COFF or ELF module implementing the UDC2 ABI. Embed it in the payload or load it into a live agent without regenerating the payload.",
   },
   {
-    title: "Loaders and stagers without rebuilds",
+    title: "Drop-in loaders and stagers",
     detail:
-      "UDRL, external-builder loaders, and delivery stagers are registered from drop-in extension kits without rebuilding the teamserver.",
+      "UDRL, external-builder loaders, and delivery stagers are registered from drop-in extension kits. No teamserver changes or vendor integration required.",
   },
   {
     title: "External agent plugin SDK",
@@ -49,7 +49,7 @@ const comparisons = [
       "Two deployment modes: embed the module in the payload, or load it into a running agent without regenerating the payload.",
     ],
     other: [
-      "Custom transports usually require modifying the implant or framework source and rebuilding. New protocols typically mean a new listener, a schema change, or a fork of the C2 chain, and live agents cannot switch transport without redeployment.",
+      "Custom transports usually require modifying the implant or framework itself, through source changes or a private fork. New protocols typically mean a new listener, a schema change, or a fork of the C2 chain, and live agents cannot switch transport without redeployment.",
     ],
   },
   {
@@ -69,7 +69,7 @@ const comparisons = [
       "The wire contract is plain JSON, so plugins can be written in any language.",
     ],
     other: [
-      "Adding a new implant family usually means patching framework internals, recompiling the teamserver, and maintaining a fork. Supported agents are limited to the vendor's own implementations.",
+      "Adding a new implant family usually means changing framework internals, through source modifications or a private fork. Supported agents are limited to the vendor's own implementations.",
     ],
   },
   {
