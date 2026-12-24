@@ -39,19 +39,26 @@ export default function Landing() {
           </div>
           <div className="site-container relative pointer-events-none py-16 md:py-24">
             <div className="relative max-w-[650px]">
-              <p className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground mb-7"><span className="h-1.5 w-1.5 bg-primary" /> EVASION FOCUSED. PURPOSE-BUILT.</p>
-              <div className="mb-5 flex flex-wrap items-center gap-3"><p className="text-[15px] font-semibold uppercase">Phantom <span className="text-primary">C2</span></p><span className="inline-flex items-center gap-1.5 rounded-sm border border-primary/40 bg-primary/10 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-primary"><span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />v0.1 — [ATHENA] Release</span></div>
+              <p className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground mb-7"><span className="h-1.5 w-1.5 bg-primary" /> EVASION-CAPABLE. ZERO-EXPOSURE.</p>
+              <div className="mb-5 flex flex-wrap items-center gap-3"><p className="text-[15px] font-semibold uppercase">Phantom <span className="text-primary">C2</span></p><span className="inline-flex items-center gap-1.5 rounded-sm border border-primary/40 bg-primary/10 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-primary"><span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />v0.1 [ATHENA] Release</span></div>
               <h1 className="hero-title">Adversarial Emulation Framework.<br /><span className="text-muted-foreground">Built for the Teams<br className="hidden sm:block" /> That Need It.</span></h1>
-              <p className="mt-7 text-[15px] leading-[1.8] max-w-[490px] text-muted-foreground">Phantom is a top-tier offensive core and is ahead of most frameworks in several structural ways: serverless cloud relays support with no exposed teamserver(runs uniformly on AWS, Azure, GCP, or embedded locally), first-class extension registries (loaders, stagers, custom channels, action providers, hooks, plugins, VM scripts), Windows-Linux agents with a deep modern evasion stack, rules-of-engagement engine, MIRE ATT&CK mapping, tamper-evident audit, telemetry forwarding, an MCP runtime.</p>
+              <p className="mt-7 text-[15px] leading-[1.8] max-w-[490px] text-muted-foreground">No exposed teamserver. Relays run as stateless functions on AWS, Azure, or GCP, or as embedded listeners locally. Every layer, from transport to loader to agent, is operator-extensible without rebuilding the server.</p>
               <div className="pointer-events-auto mt-8 flex flex-wrap items-center gap-4"><AccessButton /><Button asChild variant="ghost" className="h-11 px-2 text-[13px] group"><a href="#introducing">Explore Phantom<ArrowRight className="group-hover:translate-x-1 transition-transform" /></a></Button></div>
               <p className="mt-6 text-[11px] text-muted-foreground">A Hercules Suite product. <span className="mx-2 text-border">/</span> For authorised security operations.</p>
             </div>
           </div>
-          <div className="site-container relative pb-5 flex justify-end"><span className="text-[10px] text-muted-foreground font-mono">PHANTOM v0.1 [ATHENA] RELEASE <span className="mx-1 text-border">/</span> PURPOSE-BUILT FOR MODERN TRADECRAFT</span></div>
+          <div className="site-container relative pb-8">
+            <ul className="grid grid-cols-2 gap-3 border-t border-border pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground sm:grid-cols-4">
+              <li>Windows + Linux agents</li>
+              <li>Three clouds, one lifecycle</li>
+              <li>UDC2 custom channels</li>
+              <li>Plugin SDK</li>
+            </ul>
+          </div>
         </section>
 
         <section className="border-y border-border">
-          <div className="site-container py-6 flex flex-wrap items-center justify-between gap-5 text-[12px] text-muted-foreground"><span className="text-foreground font-medium">Built for legitimate security practitioners at fair-pricing</span><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />Authorised operations</span><span className="flex items-center gap-2"><Globe2 className="h-4 w-4 text-info" />Global South perspective</span><span className="flex items-center gap-2"><Fingerprint className="h-4 w-4" />Evasion focused</span><span className="flex items-center gap-2"><Headphones className="h-4 w-4 text-primary" />24/7 support</span></div>
+          <div className="site-container py-6 flex flex-wrap items-center justify-between gap-5 text-[12px] text-muted-foreground"><span className="text-foreground font-medium">Built for legitimate security practitioners at fair pricing</span><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" />Authorised operations</span><span className="flex items-center gap-2"><Globe2 className="h-4 w-4 text-info" />Global South perspective</span><span className="flex items-center gap-2"><Fingerprint className="h-4 w-4" />Evasion focused</span><span className="flex items-center gap-2"><Headphones className="h-4 w-4 text-primary" />24/7 support</span></div>
         </section>
 
         <section id="access-gap" className="section-space border-b border-border">
@@ -59,7 +66,7 @@ export default function Landing() {
         </section>
 
         <section id="introducing" className="section-space border-b border-border">
-          <div className="site-container"><Eyebrow number="02">Introducing Phantom</Eyebrow><div className="grid md:grid-cols-2 gap-8 md:gap-20 items-start"><div className="flex flex-wrap items-center gap-x-4 gap-y-2"><h2 className="section-title max-w-[480px]">Purpose-Built for Modern Tradecraft.</h2><span className="inline-flex items-center gap-1.5 rounded-sm border border-primary/40 bg-primary/10 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-primary"><span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />v0.1 — [ATHENA] Release</span></div><p className="text-[14px] text-muted-foreground leading-[1.85]">Phantom is an highly customizable and extendible adversary emulation framework designed from an OPSEC-first perspective. Zero-exposure by architecture: The teamserver in relay mode never exposes an agent-facing port. Relays are stateless cloud functions or embedded listeners; no redirectors to build, no teamserver to harden, no public infra to stand up. </p></div><ProductVisual /><div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[11px] text-muted-foreground">{["Professional red teams", "Penetration testing companies", "Enterprise security teams", "Managed security providers", "Authorised security researchers"].map(audience => <span key={audience} className="flex items-center gap-2"><Check className="h-3 w-3 text-primary" />{audience}</span>)}</div></div>
+          <div className="site-container"><Eyebrow number="02">Introducing Phantom</Eyebrow><div className="grid md:grid-cols-2 gap-8 md:gap-20 items-start"><h2 className="section-title max-w-[480px]">Purpose-Built for Modern Tradecraft.</h2><p className="text-[14px] text-muted-foreground leading-[1.85]">Phantom is a highly customizable and extensible adversarial emulation framework designed from an OPSEC-first perspective. Zero-exposure by architecture: the teamserver in relay mode never exposes an agent-facing port. Relays are stateless cloud functions or embedded listeners. There are no redirectors to build, no teamserver to harden, and no public infrastructure to stand up.</p></div><ProductVisual /><div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[11px] text-muted-foreground">{["Professional red teams", "Penetration testing companies", "Enterprise security teams", "Managed security providers", "Authorised security researchers"].map(audience => <span key={audience} className="flex items-center gap-2"><Check className="h-3 w-3 text-primary" />{audience}</span>)}</div></div>
         </section>
 
         <CapabilityComparison />
