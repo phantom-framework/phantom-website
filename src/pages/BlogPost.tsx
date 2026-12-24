@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { formatBlogDate, getBlogPost } from "@/lib/blog";
+
+const legacyPostSlugs: Record<string, string> = {
+  "beyond-execution-pipeline": "introducing-phantom-c2-v0-1-athena",
+};
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
@@ -30,6 +34,10 @@ export default function BlogPost() {
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [lightbox]);
+
+  if (slug && legacyPostSlugs[slug]) {
+    return <Navigate to={`/blog/${legacyPostSlugs[slug]}`} replace />;
+  }
 
   if (!post) {
     return (
