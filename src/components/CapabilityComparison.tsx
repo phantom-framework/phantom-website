@@ -1,8 +1,8 @@
 const structural = [
   {
-    title: "Zero-exposure relay model",
+    title: "Relay-first, direct when you want it",
     detail:
-      "The teamserver exposes no agent-facing port. Relays run as stateless functions on AWS, Azure, or GCP, or as embedded listeners locally, so there is no public listener infrastructure to stand up and harden.",
+      "Relay mode keeps the teamserver unexposed: agents check in through stateless functions on AWS, Azure, or GCP, or an embedded local relay. Direct mode is native too: embedded HTTP and DoH listeners served straight from the teamserver, the traditional model, whenever the operator prefers it.",
   },
   {
     title: "User-defined C2 channels (UDC2)",
@@ -33,13 +33,14 @@ const structural = [
 
 const comparisons = [
   {
-    capability: "SERVERLESS INFRASTRUCTURE",
+    capability: "RELAY AND DIRECT MODES",
     phantom: [
-      "Native support for AWS, Azure, and GCP with full Terraform IaC.",
-      "Cloud infrastructure deployment is ephemeral by design. Tear down and redeploy in minutes.",
+      "Relay mode: stateless AWS, Azure, or GCP relay functions, or an embedded local relay. The teamserver has no agent-facing port.",
+      "Direct mode: embedded HTTP and DoH listeners served directly by the teamserver, the traditional listener model, built in for operators who prefer it.",
+      "Full Terraform IaC for cloud relay infrastructure, with ephemeral deployment that can be torn down and redeployed in minutes.",
     ],
     other: [
-      "Other frameworks require you to stand up, expose, and harden your own listener infrastructure. Serverless relay hosting is not native to the framework.",
+      "Other frameworks typically require you to stand up, expose, and harden your own listener infrastructure. Serverless relay hosting is not native to the framework.",
     ],
   },
   {
