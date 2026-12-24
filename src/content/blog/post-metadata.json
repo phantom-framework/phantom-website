@@ -1,8 +1,8 @@
 [
   {
     "slug": "beyond-execution-pipeline",
-    "title": "Beyond the Execution Pipeline: Capabilities in Phantom v0.1 [ATHENA]",
-    "excerpt": "A technical look at Phantom's latest execution controls: BeaconGate frame profiles, the resident RV64 VM interpreter, BOF-PE loading, configurable module stomping, the Rules of Engagement engine and CET-compliant stack spoofing.",
+    "title": "Phantom C2 v0.1 [ATHENA]: Beyond the Execution Pipeline",
+    "excerpt": "Phantom C2 v0.1 [ATHENA] is the first official release of Phantom. This technical look covers the new execution layer: BeaconGate frame profiles, the RISC-V VM, BOF-PE loading, module stomping, Rules of Engagement and CET-compatible calls.",
     "category": "Engineering",
     "author": "ODUNAYO ALO",
     "date": "2026-12-13",

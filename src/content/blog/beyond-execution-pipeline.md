@@ -1,18 +1,31 @@
-# Beyond the Execution Pipeline: Capabilities in Phantom v0.1 [ATHENA]
+# Phantom C2 v0.1 [ATHENA]: Beyond the Execution Pipeline
 
 ## Introduction
 
-Since its initial private preview, Phantom has undergone significant development, with new execution capabilities, expanded operator tradecraft and improvements to its operational security architecture. Phantom **v0.1 release** marks its transition from private preview to its first official release.
+Phantom C2 v0.1 [ATHENA] is the first official release of Phantom, an adversary emulation framework built on a serverless relay architecture: the teamserver never exposes an agent-facing port, relays run as stateless functions on AWS, Azure, or GCP (or as embedded listeners locally), and every layer from transport to loader to agent is operator-extensible through drop-in kits and plugins.
 
-Earlier pre-release articles covered Phantom's serverless architecture and the ways teams keep existing tradecraft. This article covers the **v0.1** execution layer: call routing, the RISC-V virtual machine, BOF loading, module placement policy, engagement controls, CET-compatible call handling and the scripting runtimes that automate the teamserver and browser console.
+v0.1 ships Windows x64 (Eclipse) and Linux x64 (Spectre) agents. Since the private preview, Phantom has gained new execution capabilities, expanded operator tradecraft, and a reworked operational security architecture. Earlier pre-release articles covered the [serverless architecture](/blog/inside-phantom) and the [bring-your-own-tradecraft model](/blog/bring-your-tradecraft); this article covers the v0.1 execution layer: call routing, the RISC-V VM, BOF loading, module placement policy, engagement controls, CET-compatible call handling, and the scripting runtimes that automate the teamserver and browser console.
 
 The common thread is control. Each capability exposes a documented setting or command, applies at runtime where possible, and defines fallback behaviour when a host or configuration does not support it.
+
+### Release highlights
+
+- **BeaconGate:** operator-defined stack frame profiles and per-call frames.
+- **RISC-V VM (RVM):** a resident interpreter on a standard ISA.
+- **BOF-PE:** x64 PE images loaded through the existing BOF command.
+- **Stomp policy:** configurable module placement, updatable on live agents.
+- **Rules of Engagement:** server-side command and network controls with audited rejections.
+- **CET-compatible call path:** shadow-stack aware calls with automatic fallback.
+- **Scripting runtimes:** server-side and browser-side JavaScript with a typed bridge.
+- **Model Context Protocol:** `phantom-mcp` with server-authoritative policy.
 
 > Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
 
 ---
 
 ## 1. BeaconGate: Custom Stack Frames
+
+*Why it matters: operators can tailor call framing per agent or per call without waiting on a fixed vendor-provided stack implementation.*
 
 BeaconGate routes selected API calls through a resident COFF module supplied by the operator. The module is commonly called a sleepmask because sleep obfuscation was its first use, but it runs for any routed call, whether the agent is sleeping or awake.
 
@@ -36,11 +49,13 @@ Frame profiles do not change which calls are routed. Route creation, removal, hi
 
 ---
 
-## 2. RISC-VM: A Resident Interpreter and a Standard ISA
+## 2. RISC-V VM (RVM): A Resident Interpreter and a Standard ISA
 
-The pre-release VM used a custom instruction set owned end to end by Phantom. Using the standard RISC-V ISA broadens C coverage, and moves front-end, assembler and encoder maintenance to the compiler toolchain. Phantom owns only the interpreter and host ABI. 
+*Why it matters: post-exploitation logic gets a standard, toolchain-supported ISA while the framework owns only the interpreter and host ABI.*
 
-On x64 the interpreter ships as a resident module mapped once per agent process rather than embedded in the payload, and participates in the agent's normal sleep lifecycle. 
+The pre-release VM used a custom instruction set owned end to end by Phantom. Using the standard RISC-V ISA broadens C coverage, and moves front-end, assembler and encoder maintenance to the compiler toolchain. Phantom owns only the interpreter and host ABI.
+
+On x64 the interpreter ships as a resident module mapped once per agent process rather than embedded in the payload, and participates in the agent's normal sleep lifecycle.
 
 ```text
 rvm load
@@ -50,11 +65,13 @@ rvm unload
 
 The interpreter runs scripts as data within bounded guest memory and routes native calls through the agent's normal call path. A Beacon API compatibility layer covers output, formatting, argument parsing, heap/tokens, session values and nested x64 COFF BOF execution; APIs outside the subset stay in a native BOF.
 
-Shared declarations live with the VM kit under the **Headers** section of the RISC-V VM tab and are consumed on the teamserver at compile time. 
+Shared declarations live with the VM kit under the **Headers** section of the RISC-V VM tab and are consumed on the teamserver at compile time.
 
 ---
 
 ## 3. BOF-PE Support
+
+*Why it matters: existing x64 PE tooling can run through the BOF pipeline without another execution command or wire format.*
 
 Eclipse loads x64 PE files through the same BOF command. A BOF-PE is an ordinary PE image that exports `go(const char *data, int len)` and imports the Beacon API. The agent distinguishes it from a COFF object by its image header; the command and wire format are unchanged.
 
@@ -69,11 +86,15 @@ The loader binds the Beacon API to the agent's implementation, resolves imports,
 
 ## 4. Stomp Technique Configuration
 
+*Why it matters: placement policy can adapt to the target environment during an engagement, across every resident execution path.*
+
 Module stomping lets a BOF or resident module be hosted inside a chosen module rather than a separate allocation. The payload generator and live agent expose the placement policy as a setting that can be updated without rebuilding the payload. The same policy applies across BOF, RVM, UDC2 and loader-wrapped payload mappings, and changes take effect on the next load.
 
 ---
 
 ## 5. Rules of Engagement
+
+*Why it matters: consultancies and enterprise teams can enforce engagement scope server-side and keep an auditable record of every rejected task.*
 
 The Rules of Engagement engine is an administrator control on the teamserver. It checks every task before serialization or delivery. The web console, command aliases, pre-hooks, script editor, scheduled scripts and extension commands all pass through the same check. A rejected task never reaches the beacon or appears as queued; the operator receives the configured rejection message.
 
@@ -113,6 +134,8 @@ Changes apply to the next task; in-flight tasks are unaffected. Administrators a
 
 ## 6. CET-Compliant Stack Spoofing
 
+*Why it matters: on CET-enabled hosts the agent uses a shadow-stack-compatible path where possible and falls back predictably where it cannot.*
+
 Windows hosts with Intel CET enabled enforce shadow-stack checks on return addresses. Phantom includes a CET-compatible call path for calls that can use it.
 
 On x64 the engine is included by default. The `auto` policy enables it when the CPU and Windows report an active user-mode shadow stack for the process. Calls that cannot use the CET path, and calls made while the agent is impersonating another user, use the direct call path. If host capability information is unavailable, the agent selects a path that works with or without a shadow stack and reports the policy as unknown.
@@ -128,6 +151,8 @@ config stack cet
 ---
 
 ## 7. Scripting: Server and Client Runtimes
+
+*Why it matters: teams can automate operator workflows and extend the console in JavaScript without changing server code.*
 
 Phantom scripting runs JavaScript (ES5.1) in two places. **Server scripts** run inside the teamserver and automate operator work. **Client UI scripts** run in each operator's browser inside a Web Worker and build UI pieces such as panels, menus and dialogs. The teamserver stores and serves client scripts but never runs them.
 
@@ -180,6 +205,8 @@ Exposed handlers run as the calling operator, so a read-only operator can read b
 
 ## 8. Model Context Protocol (MCP) Integration
 
+*Why it matters: AI assistants can work against the operator API while server-side roles, Rules of Engagement, licensing and audit stay authoritative.*
+
 Phantom ships an optional MCP server, `phantom-mcp`, so AI applications that support the Model Context Protocol can inspect engagement data and, when allowed, act through the same operator API as the web console.
 
 The integration opens no inbound port. The AI client launches `phantom-mcp` as a local process and speaks MCP over standard input/output; `phantom-mcp` connects out to the teamserver. The teamserver remains authoritative for operator roles, read-only state, licensing, Rules of Engagement and audit.
@@ -209,21 +236,21 @@ The MCP service identity is a fixed, non-admin operator identity authenticated b
 | Capability | Operator control | Scope |
 |---|---|---|
 | BeaconGate frame profiles | `gate frames.*`, SDK `CallFrames` | Per agent or per routed call |
-| RVM interpreter | `rvm load`, `rvm status`, `rvm unload` | Per agent process on x64 |
+| RISC-V VM (RVM) interpreter | `rvm load`, `rvm status`, `rvm unload` | Per agent process on x64 |
 | BOF-PE | `execute bof` with a PE image | Per task |
-| Stomp policy | Build options, `config stomp.*` | BOF, RVM, UDC2, injection providers |
+| Stomp policy | Build options, `config stomp.*` | BOF, RISC-V VM, UDC2, injection providers |
 | Rules of Engagement | Web UI | Teamserver-wide |
 | CET-compatible call path | `auto`, `config stack cet` | Per agent on CET hosts |
 | Scripting | `.pfs` metadata, `pf.*`, `ui.*`, `pf.ui.*` bridge | Teamserver and each operator browser |
 | Model Context Protocol (MCP) | Runtime Settings, service token, local `phantom-mcp` policy | AI client over stdio, server-side policy enforced on teamserver |
 
-The execution layer has separate controls for how a call is framed, how a script is interpreted, how an object is placed, which commands are allowed and how stack handling is selected. Each control can change without rebuilding the framework, and each has a recorded fallback when the environment does not allow it.
+The execution layer has separate controls for how a call is framed, how a script is interpreted, how an object is placed, which commands are allowed and how stack handling is selected. Each control is available at runtime or at payload generation, and each has a recorded fallback when the environment does not allow it.
 
 ---
 
 ## Request Access / Demo
 
-Phantom has marked the end of its pre-release private preview phase and moved into a **v0.1** release. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact `phantom@herculessuite.io`.
+Phantom has marked the end of its pre-release private preview phase and moved into a **v0.1** release. Access is available to vetted security professionals and teams, subject to application, review and approval. To request access, contact [phantom@herculessuite.io](mailto:phantom@herculessuite.io), or review the architecture and capability overview on the [Phantom C2 website](/#comparison).
 
-**Phantom by Hercules Suite**  
+**Phantom by Hercules Suite**
 *Purpose-Built for Modern Tradecraft*
