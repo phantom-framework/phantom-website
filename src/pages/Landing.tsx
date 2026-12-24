@@ -48,8 +48,9 @@ export default function Landing() {
             </div>
           </div>
           <div className="site-container relative pb-8">
-            <ul className="grid grid-cols-2 gap-3 border-t border-border pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground sm:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-3 border-t border-border pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground sm:grid-cols-5">
               <li>Windows + Linux agents</li>
+              <li>EDR evasion stack</li>
               <li>Three clouds, one lifecycle</li>
               <li>UDC2 custom channels</li>
               <li>Plugin SDK</li>
@@ -66,7 +67,7 @@ export default function Landing() {
         </section>
 
         <section id="introducing" className="section-space border-b border-border">
-          <div className="site-container"><Eyebrow number="02">Introducing Phantom</Eyebrow><div className="grid md:grid-cols-2 gap-8 md:gap-20 items-start"><h2 className="section-title max-w-[480px]">Purpose-Built for Modern Tradecraft.</h2><p className="text-[14px] text-muted-foreground leading-[1.85]">Phantom is a highly customizable and extensible adversarial emulation framework designed from an OPSEC-first perspective. It natively supports two deployment modes. In relay mode the teamserver has no agent-facing port: relays are stateless cloud functions on AWS, Azure, or GCP, or an embedded local relay, so there are no redirectors to build and no public infrastructure to stand up. In direct mode, traditional agent-facing listeners are hosted directly by the teamserver, the familiar model, whenever an operator chooses it over relays.</p></div><ProductVisual /><div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[11px] text-muted-foreground">{["Professional red teams", "Penetration testing companies", "Enterprise security teams", "Managed security providers", "Authorised security researchers"].map(audience => <span key={audience} className="flex items-center gap-2"><Check className="h-3 w-3 text-primary" />{audience}</span>)}</div></div>
+          <div className="site-container"><Eyebrow number="02">Introducing Phantom</Eyebrow><div className="grid md:grid-cols-2 gap-8 md:gap-20 items-start"><h2 className="section-title max-w-[480px]">Purpose-Built for Modern Tradecraft.</h2><p className="text-[14px] text-muted-foreground leading-[1.85]">Phantom is a highly customizable and extensible adversarial emulation framework designed from an OPSEC-first perspective. It natively supports two deployment modes. In relay mode the teamserver has no agent-facing port: relays are stateless cloud functions on AWS, Azure, or GCP, or an embedded local relay, so there are no redirectors to build and no public infrastructure to stand up. In direct mode, traditional agent-facing listeners are hosted directly by the teamserver, the familiar model, whenever an operator chooses it over relays. Both agents ship with an EDR evasion stack built through the call path: BeaconGate call routing and stack frames, direct and indirect syscalls, AMSI/ETW bypass, module stomping, heap masking, and sleep obfuscation on Windows and Linux.</p></div><ProductVisual /><div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[11px] text-muted-foreground">{["Professional red teams", "Penetration testing companies", "Enterprise security teams", "Managed security providers", "Authorised security researchers"].map(audience => <span key={audience} className="flex items-center gap-2"><Check className="h-3 w-3 text-primary" />{audience}</span>)}</div></div>
         </section>
 
         <CapabilityComparison />
