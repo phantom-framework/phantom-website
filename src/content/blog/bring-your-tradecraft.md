@@ -64,19 +64,7 @@ The handler is not limited to sleep: it runs for any routed call, whether or not
 
 > Inspired by Cobalt Strike BeaconGate introduced in [4.10](https://www.cobaltstrike.com/blog/cobalt-strike-410-through-the-beacongate)
 
-Everything is configurated at payload generation's evasion profile and also controllable on a live agent:
-
-| Command | Purpose |
-|---|---|
-| `gate info` | Show gate state, route count and sleepmask status |
-| `gate enable on\|off` | Turn call routing on or off |
-| `gate sleep builtin\|operator` | Use the built-in masks or the operator sleepmask |
-| `gate fail open\|closed` | Run unhandled calls normally, or return zero |
-| `gate serialize on\|off` | Serialize routed calls through the gate lock |
-| `gate route.add <module!api> [hint]` | Route an API through the sleepmask |
-| `gate route.remove <module!api>` | Remove a route |
-| `gate route.clear` / `gate route.list` | Clear or list the route table |
-| `gate load` / `gate unload` | Load or unload an operator sleepmask COFF |
+The gate is configured through the payload generator's evasion profile and can also be adjusted on a live agent.
 
 Teams that already maintain a sleepmask can keep it, using our `phantom-sleepmask-sdk` which provides the C ABI, a shared `Gate.h`, and an example that exports `sleep_mask`. 
 

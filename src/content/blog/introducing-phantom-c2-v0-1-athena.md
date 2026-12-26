@@ -53,16 +53,7 @@ BeaconGate offers two independent controls:
 
 Custom profiles are not available when the CET-compatible call path is active. Requests in that mode fall back to the engine default with a one-time operator notice.
 
-| Command | Purpose |
-|---|---|
-| `gate frames set <name> <spec>...` | Create or replace a profile |
-| `gate frames use <name\|default>` | Activate a profile or restore the default |
-| `gate frames list` | List profiles and fallback counts |
-| `gate frames show <name\|default>` | Show the resolved chain |
-| `gate frames remove <name>` | Delete a profile |
-| `gate frames clear` | Remove all profiles |
-
-Frame profiles do not change which calls are routed. Route creation, removal, hint selection and fail mode remain under `gate route.*` and `gate fail`.
+Frame profiles do not change which calls are routed; routing and fail behaviour remain separate controls.
 
 ---
 
@@ -269,14 +260,7 @@ The MCP service identity is a fixed, non-admin operator identity authenticated b
 
 *Why it matters: operators can see what security tooling is present and how it is watching the host before deciding the next step.*
 
-The `edr` command gives the operator a read-only view from the agent. It surfaces loaded security modules, a hook inventory, registered ETW providers and open handles, with per-process and system-wide views. Nothing is changed on the target; results are plain text in the agent console.
-
-| Command | Shows |
-|---|---|
-| `edr modules` | Loaded modules, including AV/EDR components |
-| `edr hooks` | Hook inventory |
-| `edr etw` | ETW providers and logging state |
-| `edr handles` | Open handles, including suspicious ones |
+The `edr` command gives the operator a read-only view from the agent. It surfaces loaded AV/EDR modules, a hook inventory, registered ETW providers and suspicious handles, with per-process and system-wide views. Nothing is changed on the target; results are plain text in the agent console.
 
 ---
 
@@ -293,7 +277,7 @@ The `edr` command gives the operator a read-only view from the agent. It surface
 | EDR evasion stack | Evasion profile, gate routing, syscalls, AMSI/ETW, stomp, sleep masks | Per payload, per agent, per call |
 | Scripting | `.pfs` metadata, `pf.*`, `ui.*`, `pf.ui.*` bridge | Teamserver and each operator browser |
 | Model Context Protocol (MCP) | Runtime Settings, service token, local `phantom-mcp` policy | AI client over stdio, server-side policy enforced on teamserver |
-| EDR situational awareness | `edr modules`, `edr hooks`, `edr etw`, `edr handles` | Read-only, per process or system-wide |
+| EDR situational awareness | Read-only EDR checks | Per process or system-wide |
 
 The execution layer has separate controls for how a call is framed, how a script is interpreted, how an object is placed, which commands are allowed and how stack handling is selected. Each control is available at runtime or at payload generation, and each has a recorded fallback when the environment does not allow it.
 
