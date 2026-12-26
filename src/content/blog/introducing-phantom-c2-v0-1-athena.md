@@ -19,6 +19,7 @@ The common thread is control. Each capability exposes a documented setting or co
 - **CET-compatible call path:** shadow-stack aware calls with automatic fallback.
 - **Scripting runtimes:** server-side and browser-side JavaScript with a typed bridge.
 - **Model Context Protocol:** `phantom-mcp` with server-authoritative policy.
+- **EDR situational awareness:** operator-facing, read-only visibility into loaded security modules, hooks, ETW providers and handles.
 
 ### More v0.1 capabilities, covered in earlier articles
 
@@ -264,6 +265,21 @@ The MCP service identity is a fixed, non-admin operator identity authenticated b
 
 ---
 
+## 10. EDR Situational Awareness
+
+*Why it matters: operators can see what security tooling is present and how it is watching the host before deciding the next step.*
+
+The `edr` command gives the operator a read-only view from the agent. It surfaces loaded security modules, a hook inventory, registered ETW providers and open handles, with per-process and system-wide views. Nothing is changed on the target; results are plain text in the agent console.
+
+| Command | Shows |
+|---|---|
+| `edr modules` | Loaded modules, including AV/EDR components |
+| `edr hooks` | Hook inventory |
+| `edr etw` | ETW providers and logging state |
+| `edr handles` | Open handles, including suspicious ones |
+
+---
+
 ## Summary
 
 | Capability | Operator control | Scope |
@@ -277,6 +293,7 @@ The MCP service identity is a fixed, non-admin operator identity authenticated b
 | EDR evasion stack | Evasion profile, gate routing, syscalls, AMSI/ETW, stomp, sleep masks | Per payload, per agent, per call |
 | Scripting | `.pfs` metadata, `pf.*`, `ui.*`, `pf.ui.*` bridge | Teamserver and each operator browser |
 | Model Context Protocol (MCP) | Runtime Settings, service token, local `phantom-mcp` policy | AI client over stdio, server-side policy enforced on teamserver |
+| EDR situational awareness | `edr modules`, `edr hooks`, `edr etw`, `edr handles` | Read-only, per process or system-wide |
 
 The execution layer has separate controls for how a call is framed, how a script is interpreted, how an object is placed, which commands are allowed and how stack handling is selected. Each control is available at runtime or at payload generation, and each has a recorded fallback when the environment does not allow it.
 
