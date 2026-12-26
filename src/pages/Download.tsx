@@ -266,7 +266,7 @@ export default function Download() {
                   Your Field Manual, Included.
                 </h2>
                 <p className="mt-6 text-[14px] leading-[1.85] text-muted-foreground">
-                  Every distribution ships with an offline documentation bundle.
+                  Every distribution ships with a documentation bundle.
                   Open{" "}
                   <span className="font-mono text-[12px] text-foreground">
                     Phantom-Field-Manual.pdf
