@@ -233,11 +233,15 @@ const comparisons = [
   {
     capability: "MALLEABLE PROFILES",
     phantom: [
-      "JSON-based malleable HTTP profiles with per-URI client and server output configuration.",
-      "Output placement: body, header, cookie, or parameter.",
+      "JSON-based malleable HTTP profiles shared by Eclipse and Spectre, with per-URI client and server output configuration, direct and relay transport modes, and runtime profile swapping on live HTTP agents.",
+      "Output placement in body, query, header, cookie, or path carriers, encoded as raw, base64, base64url, base32, or hex, with prepend/append camouflage bytes and static query parameters.",
+      "Server response shaping per profile: staging path, extra response headers, and decoy not-found status, content type, and body.",
+      "String replacement, payload transforms, and PE header policy (compile time, Rich header, checksum) for build-time artifact control.",
+      "Cobalt Strike .profile import with transformed http-get/http-post, stager, stage transform/string, PE header, and post-ex transform directives.",
+      "Operational profile defaults for session timing, loader/stage selection, and agent build options layered beneath per-build choices.",
     ],
     other: [
-      "Profile systems vary in format and transform depth.",
+      "Profile systems vary in format and transform depth. Cobalt Strike-style profiles are common but usually lack native JSON profiles, runtime swapping, and declarative build-time transforms.",
     ],
   },
   {
