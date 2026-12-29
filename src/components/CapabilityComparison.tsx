@@ -233,7 +233,7 @@ const comparisons = [
   {
     capability: "MALLEABLE PROFILES",
     phantom: [
-      "JSON malleable HTTP profiles shared by Eclipse and Spectre: body, query, header, cookie, or path carriers; raw, base64, base64url, base32, or hex encoding; prepend/append camouflage; response shaping with headers, staging path, and decoy not-found.",
+      "JSON malleable HTTP profiles shared by Eclipse and Spectre: body, query, header, cookie, or path carriers; configurable output encoding; prepend/append camouflage; response shaping with headers, staging path, and decoy not-found.",
       "Build-time artifact control with string replacement, payload transforms, and PE header policy (compile time, Rich header, checksum).",
       "Cobalt Strike .profile import with transform translation, plus operational defaults for session timing, loader/stage selection, and build options, and runtime profile swapping on live HTTP agents.",
     ],
