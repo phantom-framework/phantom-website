@@ -18,7 +18,6 @@ function Eyebrow({ number, children }: { number: string; children: ReactNode }) 
 const licenses = [
   {
     name: "Single User License",
-    price: "2250",
     audience: "One named operator",
     description:
       "For individual security practitioners and independent researchers running authorised assessments from a single operator workstation.",
@@ -31,7 +30,6 @@ const licenses = [
   },
   {
     name: "Multi User License",
-    price: "2000",
     audience: "Small teams and collaborative engagements",
     description:
       "For security teams that need several operators working from the same teamserver across shared engagements and infrastructure.",
@@ -55,14 +53,16 @@ export default function Pricing() {
           <div className="site-container relative py-16 md:py-24">
             <Eyebrow number="01">Licensing</Eyebrow>
             <h1 className="max-w-[760px] text-4xl font-medium leading-[1.1] md:text-6xl">
-              Simple Pricing.
+              Commercial Licensing.
               <br />
               <span className="text-muted-foreground">Built for Real Teams.</span>
             </h1>
-            <p className="mt-7 max-w-[560px] text-[14px] leading-[1.9] text-muted-foreground md:text-[15px]">
-              Phantom is licensed to vetted organisations and security
-              professionals for authorised security operations. Choose the
-              licence that fits how your team works.
+            <p className="mt-7 max-w-[620px] text-[14px] leading-[1.9] text-muted-foreground md:text-[15px]">
+              Phantom is commercially licensed by Hercules Suite. Licensing is
+              available to vetted security professionals, consultancies and
+              organisations. Pricing and licensing terms are provided upon
+              enquiry, based on intended use, deployment requirements and our
+              commitment to fair pricing for teams in the Global South.
             </p>
           </div>
         </section>
@@ -83,17 +83,14 @@ export default function Pricing() {
                     {license.description}
                   </p>
 
-                  <div className="mt-8 flex items-baseline gap-2 border-t border-border pt-8">
-                    <span className="text-4xl font-medium tracking-tight">
-                      ${license.price}
-                    </span>
-                    <span className="text-[12px] font-mono uppercase text-muted-foreground">
-                      USD
-                    </span>
+                  <div className="mt-8 border-t border-border pt-8">
+                    <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-primary">
+                      Commercial Licence
+                    </p>
+                    <p className="mt-2 text-[13px] leading-[1.7] text-muted-foreground">
+                      Pricing and licensing terms provided upon enquiry.
+                    </p>
                   </div>
-                  <p className="mt-1 text-[11px] text-muted-foreground">
-                    One-time licence fee
-                  </p>
 
                   <ul className="mt-8 flex-1 space-y-3">
                     {license.features.map((feature) => (
@@ -125,7 +122,7 @@ export default function Pricing() {
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <p className="text-[13px] leading-[1.7] text-muted-foreground">
                   All licences are subject to review and the Phantom End
-                  User Licence Agreement. Contact us at{" "}
+                  User Licence Agreement. For licensing enquiries, contact{" "}
                   <a
                     href={`mailto:${siteConfig.contactEmail}`}
                     className="text-foreground underline decoration-border underline-offset-4 hover:text-primary"
