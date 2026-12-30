@@ -329,8 +329,8 @@ const comparisons = [
   {
     capability: "PAYLOAD HOSTING",
     phantom: [
-      "Upload and serve payloads directly from the operator console.",
-      "Host and unhost payloads on demand. Cloud storage lifecycle is fully managed by the teamserver.",
+      "Serve staged payloads directly from the operator console.",
+      "Lifecycle is fully managed by the teamserver.",
     ],
     other: [
       "Payload hosting is typically manual. Operators stage files on infrastructure they manage separately from the C2 framework.",
