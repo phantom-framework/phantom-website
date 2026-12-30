@@ -22,7 +22,7 @@ const productImages = [
   {
     src: siteConfig.assets.dashboardOverview || "/assets/product/phantom-dotnet.png",
     alt: ".NET execution",
-    label: "Stack spoofed .NET In-process CLR loading / Fork-and-run execution",
+    label: "Stack spoofed .NET In-process CLR loading / Fork-and-run execution, with AMSI/ETW bypass",
   },
   {
     src: "/assets/product/phantom-audit.png",
