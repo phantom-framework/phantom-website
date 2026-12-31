@@ -6,8 +6,6 @@
 
 **v0.1** ships Windows x64 (Eclipse) and Linux x64 (Spectre) agents. Since the private preview, Phantom has gained new execution capabilities, expanded operator tradecraft, and a reworked operational security architecture, including a unified EDR evasion stack. Earlier pre-release articles covered the [serverless architecture](/blog/inside-phantom) and the [bring-your-own-tradecraft model](/blog/bring-your-tradecraft); this article covers the v0.1 execution layer: call routing, the RISC-V VM, BOF loading, module placement policy, engagement controls, CET-compatible call handling, the EDR evasion stack, and the scripting runtimes that automate the teamserver and browser console.
 
-The common thread is control. Each capability exposes a documented setting or command, applies at runtime where possible, and defines fallback behaviour when a host or configuration does not support it.
-
 ### Release highlights
 
 - **BeaconGate:** operator-defined stack frame profiles and per-call frames.
