@@ -17,7 +17,7 @@
     "excerpt": "An in-depth look at Phantom's architecture, covering serverless deployment, communication channels, post-exploitation execution, RISC-V virtualisation, reflective loaders, OPSEC capabilities and developer extensibility through its SDKs and plugin system.",
     "category": "Engineering",
     "author": "ODUNAYO ALO",
-    "date": "2026-12-03",
+    "date": "2026-12-31",
     "readingTime": "10 min read",
     "coverImage": "/assets/blog/phantom-cover.png",
     "published": true,
